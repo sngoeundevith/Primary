@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>អ្នកផ្សងព្រេងគណិតវិទ្យា</title>
+<title>អ្នកផ្សងព្រេងចំណេះដឹង</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
@@ -121,12 +121,77 @@
   summary{cursor:pointer;font-weight:700;color:var(--navy)}
   #review li{margin:8px 0 0 22px}
   #review svg{display:block;max-width:220px;max-height:150px;width:100%;height:auto;margin:4px 0}
-  .grades{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+  .grades{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
   .grades .chip{padding:10px 2px;font-size:1.05rem;white-space:nowrap}
+  @media (max-width:420px){ .grades{grid-template-columns:repeat(3,1fr)} }
+  .grades .chip b{display:block;font-size:1.7rem;line-height:1.3}
+  .subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+  .subjects .chip{padding:6px 2px;font-size:.9rem;line-height:1.6}
+  .subjects .chip i{display:block;font-style:normal;font-size:2rem;line-height:1.35}
+  #subjectBox[hidden]{display:none}
+  @media (max-width:480px){ .subjects{grid-template-columns:repeat(3,1fr)} }
   #gradeInfo{margin-top:8px;font-weight:700;color:var(--navy)}
-  #lessonBox{margin-top:4px;text-align:left;font-size:.92rem}
-  #lessonBox ol{list-style:none;columns:2 240px;margin-top:6px}
+  #lessonBox{margin-top:8px}
+  #lessonList{display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;gap:6px;max-height:min(46vh,330px);overflow-y:auto;padding:6px;margin-top:6px;background:#f3ead3;border-radius:14px;text-align:left}
+  @media (min-width:560px){ #lessonList{grid-template-columns:1fr 1fr} }
+  .lesson{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;background:#fff;border:2px solid #d8cba8;color:var(--navy);font-weight:700;font-size:.92rem;line-height:1.5;text-align:left}
+  .lesson .no{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem}
+  .lesson .name{flex:1;min-width:0}
+  .lesson .done{flex:none;font-size:.75rem;color:#1d7a3e;text-align:center;line-height:1.3}
+  .lesson[aria-pressed="true"]{background:var(--navy);border-color:var(--gold);color:#fff}
+  .lesson[aria-pressed="true"] .no{background:var(--gold);color:var(--navy)}
+  .lesson[aria-pressed="true"] .done{color:#bff5cd}
+  #rulesBox{margin-top:12px;text-align:left}
+  #rulesBox summary{text-align:center}
+  #nextBtn[hidden]{display:none}
   .note{font-size:.85rem;color:var(--red);margin-top:6px}
+  /* សញ្ញាគណិតវិទ្យា ៖ ឫស លីមីត អាំងតេក្រាល ប្រព័ន្ធ ម៉ាទ្រីស វ៉ិចទ័រ */
+  #question sup,#question sub,.choice sup,.choice sub,#qHint sup,#qHint sub,#review sup,#review sub{font-size:.68em;line-height:0}
+  .x{white-space:nowrap}
+  .rt{white-space:nowrap}
+  .rt>span{border-top:.09em solid currentColor;padding:0 .1em}
+  .rt>sup{margin-right:-.4em;vertical-align:.7em}
+  .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.2em}
+  .lim i{font-style:normal}
+  .lim i+i{font-size:.62em}
+  .int{display:inline-flex;align-items:center;vertical-align:middle;font-size:1.3em;line-height:1;margin-right:.12em}
+  .int>span{display:inline-flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-size:.58em;height:2.5em;margin-left:.08em}
+  .int>span sup,.int>span sub{font-size:1em!important;line-height:1!important;position:static;vertical-align:baseline}
+  .sys{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:flex-start;position:relative;padding-left:.8em;line-height:1.35}
+  .sys::before{content:'{';position:absolute;left:0;top:50%;transform:translateY(-52%) scaleY(1.15);font-size:2.1em;font-weight:400;line-height:1}
+  .mat{display:inline-grid;vertical-align:middle;gap:0 .6em;padding:.06em .4em;margin:0 .15em;line-height:1.3;text-align:center;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em/1.2em}
+  .mat.det{border-radius:0}
+  .mat i{font-style:normal}
+  .vec{position:relative;display:inline-block}
+  .vec::before{content:'→';position:absolute;left:0;right:0;top:-.5em;font-size:.65em;text-align:center;line-height:1}
+  #question .qin{padding-top:2px}
+  #choices.tallc .choice{font-size:.95rem;line-height:1.3;padding:3px}
+  #choices.tallc .choice small{display:none}
+  @media (min-height:521px) and (max-height:600px){ #panel.tall{height:380px} #panel.tall #qHint{display:none} }
+  @media (max-height:520px){ #choices.tallc .choice{font-size:.8rem;min-height:36px;padding:1px} }
+  /* រូបភាពក្នុងចម្លើយ និងអក្សរធំសម្រាប់ថ្នាក់ទាប */
+  .lesson .ico{flex:none;font-size:1.6rem;line-height:1.2}
+  #lessonList.young .lesson{min-height:60px;font-size:1rem}
+  #lessonList.young .ico{font-size:2.3rem}
+  .choice>span{display:block;width:100%;min-width:0}
+  .choice svg{display:block;margin:0 auto;width:100%;max-width:180px;height:auto;max-height:62px}
+  #choices.pic .choice{padding:4px}
+  #choices.emo .choice{font-size:2.3rem;line-height:1.3;padding:2px}
+  #choices.huge .choice{font-size:2.1rem;line-height:1.35;padding:2px 4px}
+  #choices.rows{grid-template-columns:1fr;gap:5px}
+  #choices.rows .choice{min-height:46px;padding:2px 16px}
+  #choices.rows .choice svg{max-width:340px;max-height:42px}
+  #panel.young #question{font-size:clamp(1.5rem,6.5vw,2.3rem)}
+  #panel.young #question.math{font-size:clamp(1.8rem,7.5vw,2.6rem)}
+  #panel.young #qHint{font-size:1.15rem}
+  #qHint svg{display:inline-block;vertical-align:middle;height:2.1em;width:auto;max-width:60%;background:#fff;border-radius:6px}
+  @media (max-width:560px){ #panel.tall #choices.pic .choice svg{max-height:52px} }
+  @media (max-width:560px) and (min-height:521px){ #choices.xlong{grid-template-columns:1fr;gap:5px} #choices.long.xlong .choice{min-height:38px;padding:1px 14px;font-size:.86rem;line-height:1.45} #panel.tall.xtall{height:min(400px,66vh);height:min(400px,66dvh)} #panel.xtall #qHint{display:none} }
+  @media (max-height:520px){
+    #choices.rows{grid-template-columns:repeat(3,1fr)} #choices.rows .choice{min-height:40px;padding:2px 4px}
+    .choice svg{max-height:34px} #choices.emo .choice{font-size:1.6rem} #choices.huge .choice{font-size:1.5rem}
+    #panel.young #question{font-size:1.35rem} #panel.young #question.math{font-size:1.6rem} #panel.young #qHint{font-size:.9rem} #qHint svg{height:1.6em}
+  }
 </style>
 </head>
 <body>
@@ -134,7 +199,7 @@
   <div id="hud">
     <span class="stat">✅ <span id="hudCorrect">0</span></span>
     <span class="stat">⭐ <span id="hudScore">0</span></span>
-    <span class="stat">🗺 វគ្គ <span id="hudStage">១</span></span>
+    <span class="stat">📘 មេរៀន <span id="hudStage">១</span></span>
     <span class="stat">🏁 <span id="hudDist">0</span> ម</span>
     <span class="stat" id="powerStat">🍄 គ្មានថាមពល</span>
     <div id="hudButtons">
@@ -160,27 +225,37 @@
     <img class="logo" alt="ឡូហ្គោសាលា">
     <div class="school" data-school></div>
     <h1 data-game></h1>
-    <div>លំហាត់គណិតវិទ្យាបឋមសិក្សា ថ្នាក់ទី២ ដល់ទី៦</div>
-    <div class="label">ជ្រើសថ្នាក់របស់អ្នក</div>
+    <div>សំណួរគ្រប់មុខវិជ្ជា ថ្នាក់ទី១ ដល់ទី៦</div>
+    <div class="label">🏫 ជ្រើសថ្នាក់</div>
     <div class="grades" id="grades" role="group" aria-label="ថ្នាក់"></div>
+    <div id="subjectBox" hidden>
+      <div class="label">📚 ជ្រើសមុខវិជ្ជា</div>
+      <div class="subjects" id="subjects" role="group" aria-label="មុខវិជ្ជា"></div>
+    </div>
     <div id="gradeInfo"></div>
-    <details id="lessonBox" hidden><summary>មើលមេរៀនក្នុងថ្នាក់នេះ</summary><ol id="lessonList"></ol></details>
+    <div id="lessonBox" hidden>
+      <div class="label">📘 ជ្រើសមេរៀន</div>
+      <div id="lessonList" role="group" aria-label="មេរៀន"></div>
+    </div>
     <div class="field">
       <input id="nameInput" maxlength="40" placeholder="ត្រកូល និងនាមខ្លួន (ឧ. សុខ ដារ៉ា)" autocomplete="name">
       <input id="classInput" maxlength="6" placeholder="បន្ទប់ (ឧ. ក) មិនចាំបាច់">
     </div>
-    <ul class="rules">
-      <li><b data-hero>អ្នក</b> ដើរទៅមុខជានិច្ច។ ពេលជួបឧបសគ្គ ចូរជ្រើសចម្លើយត្រឹមត្រូវមុនពេលវាទៅដល់ ដើម្បីលោតឆ្លង។</li>
-      <li><b>មួយមេរៀន ជាមួយវគ្គ</b> តាមលំដាប់មេរៀនក្នុងថ្នាក់របស់អ្នក។</li>
-      <li>ឆ្លើយត្រូវ <b>២០ សំណួរ</b> បញ្ចប់មួយវគ្គ ហើយទទួលបាន <b>ពាន និងលិខិតបញ្ជាក់</b>របស់វគ្គនោះ។</li>
-      <li>ផ្សិតមាសបង្ហាញ <b>តែម្ដងក្នុងមួយវគ្គ</b> ហើយវគ្គដែលអ្នកមានថាមពលរួចហើយ គ្មានផ្សិតទេ។ ឆ្លើយត្រូវពេលឃើញវា នោះ <b data-hero>អ្នក</b> ទទួលបានថាមពល ធំជាងមុន ហើយប៉ះឧបសគ្គបានម្ដងដោយមិនស្លាប់។</li>
-      <li>ប៊ូតុង <b>⏩ x1</b> នៅខាងលើ សម្រាប់ជ្រើសល្បឿនលេង x1 ដល់ x2។ ល្បឿនកាន់តែលឿន ពេលសម្រាប់ឆ្លើយក៏កាន់តែខ្លី។</li>
-      <li>មានជីវិតតែមួយប៉ុណ្ណោះ។ ចុចចម្លើយ ឬប្រើគ្រាប់ចុច 1–4។</li>
-    </ul>
     <div class="note" id="previewNote" hidden></div>
     <div id="error" role="alert"></div>
     <button class="big" id="startBtn">▶ ចាប់ផ្ដើមលេង</button>
     <div class="board" data-board></div>
+    <details id="rulesBox"><summary>របៀបលេង</summary>
+    <ul class="rules">
+      <li>ជ្រើស <b>ថ្នាក់</b> រួចជ្រើស <b>មុខវិជ្ជា</b> និង <b>មេរៀន</b>ដែលចង់លេង។</li>
+      <li><b data-hero>អ្នក</b> ដើរទៅមុខជានិច្ច។ ពេលជួបឧបសគ្គ ចូរជ្រើសចម្លើយត្រឹមត្រូវមុនពេលវាទៅដល់ ដើម្បីលោតឆ្លង។</li>
+      <li>ឆ្លើយត្រូវ <b>២០ សំណួរ</b> បញ្ចប់មេរៀន ហើយទទួលបាន <b>ពាន និងលិខិតបញ្ជាក់</b>របស់មេរៀននោះ។</li>
+      <li>ផ្សិតមាសបង្ហាញ <b>តែម្ដងក្នុងមួយមេរៀន</b>។ ឆ្លើយត្រូវពេលឃើញវា នោះ <b data-hero>អ្នក</b> ទទួលបានថាមពល ធំជាងមុន ហើយប៉ះឧបសគ្គបានម្ដងដោយមិនស្លាប់។ បើបន្តទៅមេរៀនបន្ទាប់ដោយនៅមានថាមពល មេរៀននោះគ្មានផ្សិតទេ។</li>
+      <li><b>Top 10 តាមមេរៀន</b> ៖ អ្នកឆ្លើយត្រូវច្រើនជាងនៅលើគេ ; បើត្រូវស្មើគ្នា អ្នកឆ្លើយលឿនជាង (ពិន្ទុខ្ពស់ជាង) នៅលើ។</li>
+      <li>ប៊ូតុង <b>⏩ x1</b> នៅខាងលើ សម្រាប់ជ្រើសល្បឿនលេង x1 ដល់ x2។ ល្បឿនកាន់តែលឿន ពេលសម្រាប់ឆ្លើយក៏កាន់តែខ្លី។</li>
+      <li>មានជីវិតតែមួយប៉ុណ្ណោះ។ ចុចចម្លើយ ឬប្រើគ្រាប់ចុច 1–4។</li>
+    </ul>
+    </details>
   </div>
 </div>
 
@@ -205,12 +280,12 @@
       <div class="box">ពិន្ទុ<b id="rScore"></b></div>
     </div>
     <div id="tierBox"><b id="tierTitle"></b><div id="tierStage"></div><div id="tierNext"></div></div>
-    <div id="shelf" aria-label="ពានដែលទទួលបាន"></div>
     <canvas id="certPreview" width="2000" height="1414" aria-label="លិខិតបញ្ជាក់"></canvas>
     <div class="note" id="certNote"></div>
     <button class="big" id="downloadBtn">⬇ ទាញយកលិខិតបញ្ជាក់</button>
-    <button class="big alt" id="replayBtn">↻ លេងម្ដងទៀត</button>
-    <button class="big alt" id="homeBtn">ប្ដូរឈ្មោះអ្នកលេង</button>
+    <button class="big" id="nextBtn" hidden>➡ លេងមេរៀនបន្ទាប់</button>
+    <button class="big alt" id="replayBtn">↻ លេងមេរៀននេះម្ដងទៀត</button>
+    <button class="big alt" id="homeBtn">📚 ជ្រើសមេរៀនផ្សេង ឬប្ដូរឈ្មោះ</button>
     <div class="board" data-board></div>
     <details id="reviewBox"><summary>មើលលំហាត់ដែលឆ្លើយខុស</summary><ol id="review"></ol></details>
   </div>
@@ -221,7 +296,7 @@
 
 /* ===================== ការកំណត់ (អាចកែបាន) ===================== */
 const SCHOOL_NAME = 'វិទ្យាល័យ សម្ដេចក្រឡាហោម ស ខេង តាគ្រាម';
-const GAME_NAME   = 'អ្នកផ្សងព្រេងគណិតវិទ្យា';
+const GAME_NAME   = 'អ្នកផ្សងព្រេងចំណេះដឹង';
 const TEACHER_NAME = 'លោកគ្រូ ស្ងឿន ដេវីត';   // ឈ្មោះគ្រូ (អ្នកបង្កើត game) បង្ហាញលើលិខិតបញ្ជាក់
 const LOGO_FILES  = ['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp', 'Logo.png'];
 
@@ -230,6 +305,7 @@ const LOGO_FILES  = ['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp', 'Logo.png
    បើទុកទទេ តារាងចំណាត់ថ្នាក់នឹងរក្សាទុកតែលើឧបករណ៍នីមួយៗ */
 const FIREBASE_URL = 'https://mario-43758-default-rtdb.asia-southeast1.firebasedatabase.app/';
 
+/* ===================== បង្កើតសំណួរ random (ថ្នាក់ទី១-៦ គ្រប់មុខវិជ្ជា) ===================== */
 /* ===================== លំហាត់បឋមសិក្សា (ថ្នាក់ទី ២ ដល់ ៦) =====================
    លំហាត់ទាំងអស់ random ហើយគ្មានលទ្ធផលអវិជ្ជមានទេ។
    KHMER_DIGITS ៖ true = លេខខ្មែរ (០១២…) ; false = លេខ 012…
@@ -299,10 +375,10 @@ const CMP = (left, right, a, b, o = {}) => {
 /* ---------- ឈ្មោះ និងវត្ថុសម្រាប់ចំណោទ ---------- */
 const KIDS = ['សុខ', 'ដារ៉ា', 'ស្រីពៅ', 'វិចិត្រ', 'ចន្ថា', 'ពិសី', 'រតនា', 'មករា', 'បូរ៉ា', 'ស្រីនាង'];
 const ITEMS = [['ប៊ិច', 'ដើម'], ['ខ្មៅដៃ', 'ដើម'], ['សៀវភៅ', 'ក្បាល'], ['ផ្លែស្វាយ', 'ផ្លែ'], ['ផ្លែក្រូច', 'ផ្លែ'], ['ផ្កា', 'ទង'], ['ឃ្លី', 'គ្រាប់'], ['ស្ករគ្រាប់', 'គ្រាប់']];
-const wordAdd = (a, b) => { const k = pick(KIDS), [it, u] = pick(ITEMS); return NQ(`${k}មាន${it} ${N(a)} ${u} ម្ដាយឱ្យ ${N(b)} ${u}ទៀត។ តើ${k}មាន${it}សរុបប៉ុន្មាន${u}?`, a + b, { t: 55, traps: [Math.abs(a - b)] }); };
-const wordSub = (a, b) => { const k = pick(KIDS), [it, u] = pick(ITEMS); return NQ(`${k}មាន${it} ${N(a)} ${u} ហើយឱ្យមិត្ត ${N(b)} ${u}។ តើ${k}នៅសល់${it}ប៉ុន្មាន${u}?`, a - b, { t: 55, traps: [a + b] }); };
-const wordMul = (a, b) => { const [it, u] = pick(ITEMS); return NQ(`មានប្រអប់ ${N(a)} ក្នុងមួយប្រអប់មាន${it} ${N(b)} ${u}។ តើមាន${it}សរុបប៉ុន្មាន${u}?`, a * b, { t: 55, traps: [a + b, a * b + b, a * b - a] }); };
-const wordDiv = (each, d) => { const [it, u] = pick(ITEMS); return NQ(`ចែក${it} ${N(each * d)} ${u} ឱ្យសិស្ស ${N(d)} នាក់ស្មើៗគ្នា។ តើម្នាក់បានប៉ុន្មាន${u}?`, each, { t: 55, traps: [each * d - d, d] }); };
+let wordAdd = (a, b) => { const k = pick(KIDS), [it, u] = pick(ITEMS); return NQ(`${k}មាន${it} ${N(a)} ${u} ម្ដាយឱ្យ ${N(b)} ${u}ទៀត។ តើ${k}មាន${it}សរុបប៉ុន្មាន${u}?`, a + b, { t: 55, traps: [Math.abs(a - b)] }); };
+let wordSub = (a, b) => { const k = pick(KIDS), [it, u] = pick(ITEMS); return NQ(`${k}មាន${it} ${N(a)} ${u} ហើយឱ្យមិត្ត ${N(b)} ${u}។ តើ${k}នៅសល់${it}ប៉ុន្មាន${u}?`, a - b, { t: 55, traps: [a + b] }); };
+let wordMul = (a, b) => { const [it, u] = pick(ITEMS); return NQ(`មានប្រអប់ ${N(a)} ក្នុងមួយប្រអប់មាន${it} ${N(b)} ${u}។ តើមាន${it}សរុបប៉ុន្មាន${u}?`, a * b, { t: 55, traps: [a + b, a * b + b, a * b - a] }); };
+let wordDiv = (each, d) => { const [it, u] = pick(ITEMS); return NQ(`ចែក${it} ${N(each * d)} ${u} ឱ្យសិស្ស ${N(d)} នាក់ស្មើៗគ្នា។ តើម្នាក់បានប៉ុន្មាន${u}?`, each, { t: 55, traps: [each * d - d, d] }); };
 
 /* ---------- ការគណនា ---------- */
 const eq = (expr) => `${expr} = ?`;
@@ -1087,22 +1163,1116 @@ const G6 = [
   lesson('ពីជគណិត', () => algebra(2), () => algebra(2), likeTerms, () => growPattern('fib'), () => growPattern('square'))
 ];
 
-/* ---------- ជ្រើសលំហាត់តាមថ្នាក់ និងមេរៀន ---------- */
-const LESSONS = { 2: G2, 3: G3, 4: G4, 5: G5, 6: G6 };
+
+/* ===================== សំណួរចំណេះដឹង ៖ មុខងាររួម ===================== */
+let CUR_GRADE = 1;                                    // ថ្នាក់ដែលកំពុងបង្កើតសំណួរ
+const nOpt = () => CUR_GRADE === 1 ? 3 : 4;           // ថ្នាក់ទី១ មានចម្លើយជ្រើស ៣
+const kTime = () => CUR_GRADE <= 2 ? 40 : 35;
+const LS = (icon, title, ...qs) => ({ icon, title, qs });
+const words2 = s => s.trim().split(/\s+/);
+/* "ក=ខ; គ=ឃ" → [['ក','ខ'],['គ','ឃ']] */
+const rows = s => s.split(';').map(x => x.trim()).filter(Boolean).map(x => x.split('=').map(y => y.trim()));
+
+/* ---------- រូបភាព ---------- */
+function figE(items, o = {}) {                         // តារាងរូប emoji ; cross = ចំនួនរូបខាងចុងដែលគូសចោល
+  const cols = o.cols || Math.min(5, items.length), cell = o.cell || 52, n = Math.ceil(items.length / cols);
+  let s = '';
+  items.forEach((e, i) => {
+    const x = (i % cols) * cell + cell / 2 + 6, y = Math.floor(i / cols) * cell + 5;
+    s += `<text x="${x}" y="${y + cell * .76}" font-size="${cell * .7}" text-anchor="middle">${e}</text>`;
+    if (o.cross && i >= items.length - o.cross) s += ln(x - cell * .36, y + cell * .14, x + cell * .36, y + cell * .86, '#d1342f', 5) + ln(x + cell * .36, y + cell * .14, x - cell * .36, y + cell * .86, '#d1342f', 5);
+  });
+  return svg(cols * cell + 12, n * cell + 12, s);
+}
+const figBig = e => figE([e], { cell: 130 });
+const rep_ = (e, n) => Array(n).fill(e);
+/* ពាក្យ ឬអក្សរធំក្នុងប្រអប់រូបភាព */
+const figWord = (w, size = 54) => { const wd = Math.max(150, [...w].length * size * .72 + 40); return svg(wd, size * 2, tx(wd / 2, size * 1.35, w, size)); };
+/* ចម្លើយជាក្រុមរូប ( ប្រើសម្រាប់ថ្នាក់ទី១ ) */
+const rowSvg = s => s.replace('<svg ', '<svg data-row="1" ');   // ចម្លើយរូបភាពដែលត្រូវរៀបមួយជួរមួយ ដើម្បីប្រៀបធៀបងាយ
+const picGroup = (e, n) => rowSvg(svg(322, 38, rep_(e, n).map((x, i) => `<text x="${18 + i * 31 + (i > 4 ? 10 : 0)}" y="29" font-size="26" text-anchor="middle">${x}</text>`).join('')));   // ទំហំដូចគ្នាគ្រប់ចម្លើយ
+function figColor(hex) { return svg(90, 60, rect(5, 5, 80, 50, hex, '#14325c', 3, 10)); }
+function miniShape(kind, color = '#9ed0f5') {
+  const body = kind === 'circle' ? circ(40, 32, 27, color, '#14325c', 3)
+    : kind === 'square' ? pg([[14, 6], [66, 6], [66, 58], [14, 58]], color)
+    : kind === 'rectangle' ? pg([[4, 14], [76, 14], [76, 50], [4, 50]], color)
+    : kind === 'triangle' ? pg([[40, 5], [72, 58], [8, 58]], color)
+    : kind === 'star' ? pg(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 13 : 30; return [40 + r * Math.cos(a), 34 + r * Math.sin(a)]; }), color)
+    : '';
+  return svg(80, 64, body);
+}
+
+/* ---------- ប្រភេទសំណួរ ---------- */
+const KQ = (text, answer, pool, o = {}) => Q(text, answer, shuffle([...pool]), { size: o.size || nOpt(), t: o.t || kTime(), fig: o.fig || '', key: o.key });
+/* គូពាក្យ ៖ បង្ហាញជួរ from សួររកជួរ to ; ចម្លើយខុសមិនអាចត្រូវនឹងសំណួរដដែលទេ ; @ ក្នុង text ជំនួសដោយតម្លៃសួរ */
+function ask(data, from, to, text, o = {}) {
+  return () => {
+    const it = pick(data), k = it[from], ans = it[to];
+    const ok = new Set(data.filter(d => d[from] === k).map(d => d[to]));
+    const pool = [...new Set(data.map(d => d[to]))].filter(v => !ok.has(v));
+    const show = o.show || (v => v);
+    const body = typeof text === 'function' ? text(it) : text.split('@').join(k);
+    return KQ(body, show(ans), pool.map(show), { fig: o.fig ? o.fig(k, it) : '', key: `${body}|${k}>${ans}`, t: o.t, size: o.size });
+  };
+}
+const both = (data, t1, t2, o1, o2) => [ask(data, 0, 1, t1, o1), ask(data, 1, 0, t2, o2)];
+/* ក្រុម ៖ groups = [[ឈ្មោះក្រុម, [សមាជិក…]], …] ; សមាជិកមួយនៅតែក្នុងក្រុមមួយ */
+const inGroup = (groups, text) => () => {
+  const [name, list] = pick(groups), ans = pick(list);
+  return KQ(typeof text === 'function' ? text(name) : text.split('@').join(name), ans, groups.filter(g => g[0] !== name).flatMap(g => g[1]), { key: `in|${name}|${ans}` });
+};
+const notGroup = (groups, text) => () => {
+  const big = groups.filter(g => g[1].length >= nOpt() - 1), [name, list] = pick(big);
+  const ans = pick(groups.filter(g => g[0] !== name).flatMap(g => g[1]));
+  return KQ(typeof text === 'function' ? text(name) : text.split('@').join(name), ans, list, { key: `not|${name}|${ans}` });
+};
+const whichGroup = (groups, text, o = {}) => () => {
+  const [name, list] = pick(groups), m = pick(list);
+  return KQ(typeof text === 'function' ? text(m) : text.split('@').join(m), name, groups.map(g => g[0]).filter(n => n !== name),
+    { key: `which|${m}|${name}`, size: Math.min(nOpt(), groups.length), fig: o.fig ? o.fig(m) : '' });
+};
+/* ក្រុមដែលមានសំណួរផ្ទាល់ខ្លួន ៖ asks[i] = សំណួររកសមាជិកក្រុមទី i ; which = សំណួរ «@ ស្ថិតក្នុងក្រុមណា» */
+const cat = (g, asks, which, o) => [() => { const i = rand(0, g.length - 1), ans = pick(g[i][1]);
+  return KQ(asks[i], ans, g.filter((_, k) => k !== i).flatMap(x => x[1]), { key: `cat|${asks[i]}|${ans}` }); }, ...(which ? [whichGroup(g, which, o)] : [])];
+/* លំដាប់ ៖ អ្វីបន្ទាប់ / អ្វីនៅមុន / អ្វីដែលបាត់ */
+function order(list, texts = {}) {
+  const near = i => [i + 2, i - 2, i + 3, i - 1, i + 1, i - 3, i + 4, i + 5].filter(j => j >= 0 && j < list.length && j !== i).map(j => list[j]);
+  const q = (body, i, key) => KQ(body, list[i], near(i), { key });
+  return [
+    () => { const i = rand(1, list.length - 1); return q((texts.next || 'បន្ទាប់ពី «@» គឺអ្វី?').split('@').join(list[i - 1]), i, 'next' + i); },
+    () => { const i = rand(0, list.length - 2); return q((texts.prev || 'មុន «@» គឺអ្វី?').split('@').join(list[i + 1]), i, 'prev' + i); },
+    () => { const i = rand(1, list.length - 2); return q(`${list[i - 1]} , ☐ , ${list[i + 1]}`, i, 'mid' + i); }
+  ];
+}
+/* សំណួរសរសេរដោយផ្ទាល់ ៖ "សំណួរ | ចម្លើយត្រូវ | ខុស | ខុស | ខុស" មួយជួរមួយសំណួរ */
+function facts(block) {
+  const list = block.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.split('|').map(y => y.trim()));
+  const f = () => { const r = pick(list); return KQ(r[0], r[1], r.slice(2), { key: `f|${r[0]}|${r[1]}` }); };
+  f.rows = list;
+  return f;
+}
+
+/* ===================== គណិតវិទ្យា ថ្នាក់ទី១ (ប្រើរូបភាព) ===================== */
+const THINGS = ['🍎', '🍌', '🐟', '⭐', '🎈', '🌸', '⚽', '🐥', '🍊', '🚗', '🐸', '🍓'];
+const g1 = (text, ans, wrongs, o = {}) => Q(text, ans, wrongs, { size: 3, t: o.t || 40, fig: o.fig || '', key: o.key });
+const nums = (v, lo, hi) => shuffle([v - 2, v - 1, v + 1, v + 2, v + 3, v - 3].filter(x => x >= lo && x <= hi)).map(N);
+const countQ = (lo, hi) => () => { const n = rand(lo, hi), e = pick(THINGS); return g1(`${e} = ?`, N(n), nums(n, 1, hi + 2), { fig: figE(rep_(e, n)), key: `cnt${e}${n}` }); };
+const pickGroupQ = (lo, hi) => () => { const n = rand(lo, hi), e = pick(THINGS);
+  const others = sample([n - 2, n - 1, n + 1, n + 2].filter(x => x >= 1 && x <= Math.min(10, hi + 1)), 2);
+  return g1(`${N(n)} = ?`, picGroup(e, n), others.map(v => picGroup(e, v)), { fig: figWord(N(n), 70), key: `grp${e}${n}` }); };
+const moreQ = (hi, more) => () => { const set = sample(Array.from({ length: hi }, (_, i) => i + 1), 3), e = pick(THINGS);
+  const ans = more ? Math.max(...set) : Math.min(...set);
+  return g1(more ? `${e} ច្រើនជាងគេ?` : `${e} តិចជាងគេ?`, picGroup(e, ans), set.filter(v => v !== ans).map(v => picGroup(e, v)), { key: `m${more}${e}${[...set].sort((a, b) => a - b)}` }); };
+const bigNumQ = (hi, more) => () => { const set = sample(Array.from({ length: hi + 1 }, (_, i) => i), 3), ans = more ? Math.max(...set) : Math.min(...set);
+  return g1(more ? 'ធំជាងគេ?' : 'តូចជាងគេ?', N(ans), set.filter(v => v !== ans).map(N), { key: `bn${more}${[...set].sort((a, b) => a - b)}` }); };
+const cmpG1 = hi => () => { const a = rand(1, hi), b = Math.random() < .2 ? a : rand(1, hi), ans = a > b ? '>' : a < b ? '<' : '=', e = pick(THINGS);
+  return g1(`${N(a)} ☐ ${N(b)}`, ans, ['>', '<', '='].filter(s => s !== ans), { fig: a <= 10 && b <= 10 ? svgPair(e, a, b) : '', key: `cmp${a},${b}` }); };
+function svgPair(e, a, b) {                              // រូបពីរក្រុមដាក់ទន្ទឹមគ្នា
+  let s = rect(4, 4, 156, 78, '#fff7e0', '#c99a2e', 2, 12) + rect(188, 4, 156, 78, '#fff7e0', '#c99a2e', 2, 12);
+  [[a, 4], [b, 188]].forEach(([n, x0]) => { for (let i = 0; i < n; i++) s += `<text x="${x0 + 18 + (i % 5) * 30}" y="${38 + Math.floor(i / 5) * 34}" font-size="24" text-anchor="middle">${e}</text>`; });
+  s += rect(163, 31, 22, 22, '#fff', '#14325c', 2, 4);
+  return svg(348, 86, s);
+}
+const addPic = hi => () => { const a = rand(1, hi - 1), b = rand(1, hi - a), e = pick(THINGS), v = a + b;
+  const body = [...rep_(e, a), '➕', ...rep_(e, b)];
+  return g1(`${N(a)} + ${N(b)} = ?`, N(v), nums(v, 0, hi + 2), { fig: figE(body, { cols: body.length > 6 ? 6 : body.length }), key: `a${a}+${b}` }); };
+const subPic = hi => () => { const a = rand(2, hi), b = rand(1, a - 1), e = pick(THINGS), v = a - b;
+  return g1(`${N(a)} − ${N(b)} = ?`, N(v), nums(v, 0, hi), { fig: figE(rep_(e, a), { cross: b }), key: `s${a}-${b}` }); };
+const addNum = (lo, hi) => () => { const v = rand(lo, hi), a = rand(1, v - 1), b = v - a; return g1(`${N(a)} + ${N(b)} = ?`, N(v), nums(v, 0, hi + 2), { key: `a${a}+${b}` }); };
+const subNum = (lo, hi) => () => { const a = rand(lo, hi), b = rand(1, a - 1), v = a - b; return g1(`${N(a)} − ${N(b)} = ?`, N(v), nums(v, 0, hi), { key: `s${a}-${b}` }); };
+const hole1 = hi => () => { const v = rand(3, hi), a = rand(1, v - 1), b = v - a, e = pick(THINGS); return g1(`${N(a)} + ☐ = ${N(v)}`, N(b), nums(b, 0, hi), { fig: v <= 10 ? figE(rep_(e, v), {}) : '', key: `h${a},${v}` }); };
+const nextNum = (lo, hi) => () => { const n = rand(lo + 1, hi - 1), t = rand(0, 2);
+  if (t === 0) return g1(`${N(n - 1)} , ☐ , ${N(n + 1)}`, N(n), nums(n, 0, hi), { key: `mid${n}` });
+  if (t === 1) return g1(`${N(n)} ➡ ☐`, N(n + 1), nums(n + 1, 0, hi), { key: `nx${n}` });
+  return g1(`☐ ➡ ${N(n)}`, N(n - 1), nums(n - 1, 0, hi), { key: `pv${n}` }); };
+const digitsQ = hi => () => { const n = rand(1, hi), e = pick(THINGS), toAr = Math.random() < .5;
+  const alt = shuffle(Array.from({ length: hi }, (_, i) => i + 1).filter(v => v !== n));
+  return toAr ? g1('= ?', String(n), alt.map(String), { fig: figWord(khn(n), 70), key: `dA${n}` }) : g1('= ?', khn(n), alt.map(khn), { fig: figWord(String(n), 70), key: `dK${n}` }); };
+/* ដប់ និងរាយ ៖ ក្រឡាដប់ពេញ ១ និងចំណុចរាយ */
+function figTen(n) {
+  const frame = (x, k) => { let s = rect(x, 4, 150, 62, '#fff', '#14325c', 2.5, 6); for (let i = 0; i < 10; i++) { const cx = x + 15 + (i % 5) * 30, cy = 20 + Math.floor(i / 5) * 30; s += circ(cx, cy, 11, i < k ? '#e2574c' : '#eef1f6', 'none', 0); } return s; };
+  return svg(n > 10 ? 320 : 160, 70, frame(5, Math.min(10, n)) + (n > 10 ? frame(165, n - 10) : ''));
+}
+const tenQ = () => { const n = rand(11, 20); return g1('សរុប?', N(n), nums(n, 10, 20), { fig: figTen(n), key: `ten${n}` }); };
+const tenSplit = () => { const n = rand(11, 19); return g1(`១០ + ${N(n - 10)} = ?`, N(n), nums(n, 10, 20), { fig: figTen(n), key: `tsp${n}` }); };
+
+const SHAPES1 = [['circle', 'រង្វង់'], ['square', 'ការេ'], ['triangle', 'ត្រីកោណ'], ['rectangle', 'ចតុកោណកែង']];
+const SHADE = ['#9ed0f5', '#ffd166', '#9fdc9f', '#f6a6a6', '#cdb4ee'];
+const shapeNameQ = () => { const [k, n] = pick(SHAPES1), c = pick(SHADE); return g1('រូបអ្វី?', n, shuffle(SHAPES1.map(s => s[1]).filter(x => x !== n)), { fig: svg(180, 150, `<g transform="translate(10,11) scale(2)">${miniShape(k, c).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`), key: `sn${k}${c}` }); };
+const shapePickQ = () => { const c = pick(SHADE), [k, n] = pick(SHAPES1); return g1(`${n}?`, miniShape(k, c), shuffle(SHAPES1.filter(s => s[0] !== k)).map(s => miniShape(s[0], c)), { key: `sp${k}${c}` }); };
+const shapeOddQ = () => { const [a, b] = sample(SHAPES1, 2), c = pick(SHADE);
+  return g1('ខុសគេ?', miniShape(b[0], c), [miniShape(a[0], c), miniShape(a[0], pick(SHADE.filter(x => x !== c)))], { key: `so${a[0]}${b[0]}${c}` }); };
+const COLOR1 = [['ក្រហម', '#e2574c'], ['ខៀវ', '#3f86e0'], ['បៃតង', '#3aa869'], ['លឿង', '#f7d038'], ['ស', '#ffffff'], ['ខ្មៅ', '#22262e']];
+const colorQ = () => { const [n, h] = pick(COLOR1); return g1(`ពណ៌${n}?`, figColor(h), shuffle(COLOR1.filter(c => c[0] !== n)).map(c => figColor(c[1])), { key: `col${n}` }); };
+const patternQ = () => { const [a, b, c] = sample(['🔴', '🔵', '⭐', '🌸', '🍎', '🍌', '⚽', '🐟'], 3), type = pick(['ab', 'aab', 'abb', 'abc']);
+  const unit = type === 'ab' ? [a, b] : type === 'aab' ? [a, a, b] : type === 'abb' ? [a, b, b] : [a, b, c];
+  const seq = Array.from({ length: 7 }, (_, i) => unit[i % unit.length]), ans = seq[6];
+  return g1('បន្ទាប់?', ans, [a, b, c].filter(x => x !== ans), { fig: figE([...seq.slice(0, 6), '❓'], { cols: 7, cell: 46 }), key: `pat${seq.join('')}` }); };
+function figLen(w, color) { return rowSvg(svg(130, 34, rect(4, 8, w, 18, color, '#14325c', 2.5, 6))); }
+const lengthQ = () => { const set = sample([30, 55, 80, 105, 122], 3), long = Math.random() < .5, c = pick(SHADE), v = long ? Math.max(...set) : Math.min(...set);
+  return g1(long ? 'វែងជាងគេ?' : 'ខ្លីជាងគេ?', figLen(v, c), set.filter(x => x !== v).map(x => figLen(x, c)), { key: `len${long}${c}${[...set].sort()}` }); };
+const sizeQ = () => { const e = pick(['🐘', '🐟', '🍎', '🌳', '🐈', '⚽', '🏠', '⭐']), set = [34, 58, 88], big = Math.random() < .5;
+  const pic = s => svg(100, 96, `<text x="50" y="${48 + s * .36}" font-size="${s}" text-anchor="middle">${e}</text>`);
+  return g1(big ? 'ធំជាងគេ?' : 'តូចជាងគេ?', pic(big ? 88 : 34), set.filter(s => s !== (big ? 88 : 34)).map(pic), { key: `size${big}${e}` }); };
+const WEIGHT = ['🐘', '🐄', '🐕', '🐈', '🐜'];            // ពីធ្ងន់ទៅស្រាល
+const weightQ = () => { const set = sample([0, 1, 2, 3, 4], 3), heavy = Math.random() < .5, i = heavy ? Math.min(...set) : Math.max(...set);
+  return g1(heavy ? 'ធ្ងន់ជាងគេ?' : 'ស្រាលជាងគេ?', WEIGHT[i], set.filter(x => x !== i).map(x => WEIGHT[x]), { key: `w${heavy}${[...set].sort()}` }); };
+const hourQ = () => { const h = rand(1, 12); return g1('ម៉ោងប៉ុន្មាន?', N(h), shuffle(Array.from({ length: 12 }, (_, i) => i + 1).filter(v => v !== h)).map(N), { fig: figClock(h, 0), key: `hr${h}` }); };
+const hourNext = () => { const h = rand(1, 11); return g1('១ ម៉ោងទៀត?', N(h + 1), nums(h + 1, 1, 12), { fig: figClock(h, 0), key: `hn${h}` }); };
+const money1 = () => { const list = Array.from({ length: rand(2, 5) }, () => 100), v = list.length * 100;
+  if (Math.random() < .5) { const l = pick([[500, 100], [500, 100, 100], [500, 500], [1000, 500], [100, 100, 100], [500, 100, 100, 100], [1000, 100], [1000, 100, 100], [100, 100], [1000, 1000], [500, 500, 100]]); const t = l.reduce((a, b) => a + b);
+    return g1('សរុប?', `${N(t)} ៛`, shuffle([t + 100, t - 100, t + 500, t + 200].filter(x => x > 0)).map(x => `${N(x)} ៛`), { fig: figMoney(l), key: `mo${l}` }); }
+  return g1('សរុប?', `${N(v)} ៛`, [v + 100, v - 100, v + 200].map(x => `${N(x)} ៛`), { fig: figMoney(list), key: `mo${list.length}` }); };
+const moneyNote1 = () => { const v = pick([100, 500, 1000, 2000, 5000]); return g1('ប៉ុន្មានរៀល?', `${N(v)} ៛`, shuffle([100, 500, 1000, 2000, 5000].filter(x => x !== v)).map(x => `${N(x)} ៛`), { fig: figMoney([v]), key: `mn${v}` }); };
+
+const G1MATH = [
+  LS('🍎', 'រាប់ ១ ដល់ ៥', countQ(1, 5), pickGroupQ(1, 5), countQ(1, 5)),
+  LS('⭐', 'រាប់ ៦ ដល់ ១០', countQ(6, 10), pickGroupQ(6, 9), countQ(4, 10)),
+  LS('⚖️', 'ច្រើន ឬ តិច', moreQ(9, true), moreQ(9, false), cmpG1(10), bigNumQ(10, true), bigNumQ(10, false)),
+  LS('➕', 'បូកក្នុង ៥', addPic(5), addPic(5), hole1(5)),
+  LS('➕', 'បូកក្នុង ១០', addPic(10), addNum(3, 10), hole1(10)),
+  LS('➖', 'ដកក្នុង ៥', subPic(5), subPic(5), subNum(2, 5)),
+  LS('➖', 'ដកក្នុង ១០', subPic(10), subNum(4, 10)),
+  LS('🔢', 'លំដាប់លេខ', nextNum(0, 10), nextNum(0, 20)),
+  LS('🔟', 'លេខ ១១ ដល់ ២០', tenQ, tenSplit, countQ(11, 20), nextNum(9, 20)),
+  LS('🧮', 'បូកដកក្នុង ២០', addNum(11, 20), subNum(11, 20), hole1(20)),
+  LS('🔷', 'រូបរាង', shapeNameQ, shapePickQ, shapeOddQ),
+  LS('🎨', 'ពណ៌ និងលំនាំ', patternQ, patternQ, colorQ),
+  LS('📏', 'វែង ធំ ធ្ងន់', lengthQ, sizeQ, weightQ),
+  LS('🕐', 'ម៉ោង និងប្រាក់', hourQ, hourNext, money1, moneyNote1),
+  LS('✏️', 'លេខខ្មែរ និងលេខ 123', digitsQ(10), digitsQ(20))
+];
+
+const KHM = (() => {
+/* ===================== ភាសាខ្មែរ ===================== */
+/* [រូប, ពាក្យ] — ព្យញ្ជនៈដើមពាក្យ = តួអក្សរទីមួយ */
+const KPIC = rows(`🐸=កង្កែប; 🐊=ក្រពើ; 🚲=កង់; 🦀=ក្ដាម; 🔔=កណ្ដឹង; ✏️=ខ្មៅដៃ; 👖=ខោ; 🐅=ខ្លា; 🐄=គោ; 🐝=ឃ្មុំ; 🍌=ចេក; 👃=ច្រមុះ; 🍽️=ចាន;
+🐕=ឆ្កែ; 🐈=ឆ្មា; ☂️=ឆ័ត្រ; 🐖=ជ្រូក; 🦶=ជើង; 🐘=ដំរី; 🥥=ដូង; ✋=ដៃ; 🌳=ដើមឈើ; 🐟=ត្រី; 👂=ត្រចៀក; 🥒=ត្រសក់; 🦆=ទា; ⛵=ទូក; ⏰=នាឡិកា;
+⚽=បាល់; 🍚=បាយ; 🌸=ផ្កា; 🏠=ផ្ទះ; ⭐=ផ្កាយ; 🐍=ពស់; 🌽=ពោត; 👁️=ភ្នែក; ⛰️=ភ្នំ; 🌧️=ភ្លៀង; 🔥=ភ្លើង; 🐔=មាន់; 🦋=មេអំបៅ; 👒=មួក; 👄=មាត់; 🍍=ម្នាស់;
+🐒=ស្វា; 🐜=ស្រមោច; 📖=សៀវភៅ; 🐎=សេះ; 🥄=ស្លាបព្រា; 🚗=ឡាន; 🐢=អណ្ដើក; 👕=អាវ`);
+const KFIRST = KPIC.map(([e, w]) => [e, [...w][0], w]);
+const kpicA = KFIRST.filter(x => 'កខគឃចឆជដ'.includes(x[1]));
+const kpicB = KFIRST.filter(x => !'កខគឃចឆជដ'.includes(x[1]));
+const firstLetter = data => ask(data, 0, 1, 'អក្សរអ្វី?', { fig: e => figBig(e) });
+const letterPic = data => ask(data, 1, 0, '«@» ?', { fig: k => figWord(k, 80) });
+const ALPHA = [...'កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ'];
+const sameLetter = list => () => { const a = pick(list); return KQ('ដូចគ្នា?', a, shuffle(ALPHA.filter(x => x !== a)), { fig: figWord(a, 80), key: 'same' + a }); };
+const pictureWord = data => ask(data, 0, 1, 'ពាក្យអ្វី?', { fig: e => figBig(e) });
+const wordPicture = data => ask(data, 1, 0, '@', {});
+const A_SERIES = [...'កខចឆដឋណតថបផសហឡអ'], O_SERIES = [...'គឃងជឈញឌឍទធនពភមយរលវ'];
+const SERIES = [['ពួកអ (អឃោសៈ)', A_SERIES], ['ពួកអ៊ (ឃោសៈ)', O_SERIES]];
+/* [ពាក្យ, ស្រៈ, រូប] */
+const KVOWEL = [['មាន់', 'ា', '🐔'], ['ចាន', 'ា', '🍽️'], ['ស្វា', 'ា', '🐒'], ['ដំរី', 'ី', '🐘'], ['ត្រី', 'ី', '🐟'], ['ក្របី', 'ី', '🐃'], ['ទឹក', 'ឹ', '💧'], ['ស្លឹក', 'ឹ', '🍃'],
+  ['តុ', 'ុ', ''], ['ទូក', 'ូ', '⛵'], ['ដូង', 'ូ', '🥥'], ['ជ្រូក', 'ូ', '🐖'], ['ក្រូច', 'ូ', '🍊'], ['មួក', 'ួ', '👒'], ['ភ្លើង', 'ើ', '🔥'], ['ជើង', 'ើ', '🦶'],
+  ['ភ្លៀង', 'ៀ', '🌧️'], ['ចេក', 'េ', '🍌'], ['សេក', 'េ', '🦜'], ['ភ្នែក', 'ែ', '👁️'], ['ឆ្កែ', 'ែ', '🐕'], ['ពពែ', 'ែ', '🐐'], ['ដៃ', 'ៃ', '✋'], ['គោ', 'ោ', '🐄'], ['ពោត', 'ោ', '🌽'],
+  ['ផ្កា', 'ា', '🌸'], ['ខ្លា', 'ា', '🐅'], ['ឆ្មា', 'ា', '🐈'], ['ចៅ', 'ៅ', ''], ['ក្ដៅ', 'ៅ', ''], ['ខ្មៅ', 'ៅ', ''], ['ឪពុក', 'ុ', '']];
+const vowelShow = v => '◌' + v;
+const vowelQ = ask(KVOWEL.filter(x => x[0] !== 'ឪពុក'), 0, 1, '«@» មានស្រៈអ្វី?', { show: vowelShow, fig: (w, it) => it[2] ? figBig(it[2]) : '' });
+const vowelWordQ = () => { const [w, v] = pick(KVOWEL.filter(x => x[0] !== 'ឪពុក')); return KQ(`ពាក្យណាមានស្រៈ ${vowelShow(v)} ?`, w, KVOWEL.filter(x => !x[0].includes(v)).map(x => x[0]), { key: 'vw' + w }); };
+/* [ពាក្យ, ជើងអក្សរ] */
+const KSUB = rows(`ត្រី=រ; ផ្កា=ក; ស្វា=វ; ឆ្មា=ម; ជ្រូក=រ; ឆ្កែ=ក; ខ្លា=ល; ឃ្មុំ=ម; ភ្នំ=ន; ផ្ទះ=ទ; ខ្មៅ=ម; ស្លឹក=ល; ក្របី=រ; ស្ពាន=ព; ថ្ម=ម; ក្បាល=ប; ភ្លើង=ល; ភ្នែក=ន; ច្រមុះ=រ; ម្នាស់=ន; ផ្សារ=ស; ល្ពៅ=ព; ស្ករ=ក; ថ្ងៃ=ង; ខ្យល់=យ; ព្រៃ=រ; ក្មេង=ម; ឆ្លាម=ល; ស្មៅ=ម; ផ្លែ=ល; ក្អម=អ; ទ្វារ=វ`);
+const subShow = c => '◌្' + c;
+const subQ = ask(KSUB, 0, 1, '«@» មានជើងអក្សរអ្វី?', { show: subShow });
+const subWordQ = () => { const [w, c] = pick(KSUB); return KQ(`ពាក្យណាមានជើង ${subShow(c)} ?`, w, KSUB.filter(x => !x[0].includes('្' + c)).map(x => x[0]), { key: 'sw' + w }); };
+
+const OPP1 = rows(`ធំ=តូច; ខ្ពស់=ទាប; វែង=ខ្លី; ស=ខ្មៅ; ក្ដៅ=ត្រជាក់; ថ្ងៃ=យប់; លឿន=យឺត; ធ្ងន់=ស្រាល; ជិត=ឆ្ងាយ; ច្រើន=តិច; ស្អាត=កខ្វក់; បើក=បិទ; ឡើង=ចុះ; ចូល=ចេញ; មុន=ក្រោយ; ឆ្វេង=ស្ដាំ; លើ=ក្រោម; ក្នុង=ក្រៅ; រឹង=ទន់; ពេញ=ទទេ; ស្ងួត=សើម; ក្រាស់=ស្ដើង; ល្អ=អាក្រក់; សើច=យំ`);
+const OPP2 = rows(`ក្លាហាន=កំសាក; ឧស្សាហ៍=ខ្ជិល; ឆ្លាត=ល្ងង់; សប្បាយ=កើតទុក្ខ; ជោគជ័យ=បរាជ័យ; មាន=ក្រ; រីក=ស្វិត; ទូលាយ=ចង្អៀត; ជ្រៅ=រាក់; ងាយ=ពិបាក; ស្រលាញ់=ស្អប់; ចាំ=ភ្លេច; ទិញ=លក់; ឱ្យ=យក; ដេក=ភ្ញាក់; កើត=ស្លាប់; ចាប់ផ្ដើម=បញ្ចប់; ឈ្នះ=ចាញ់; ពិត=មិនពិត; សន្សំ=ខ្ជះខ្ជាយ; ស្លូត=កាច; ភ្លឺ=ងងឹត; ត្រង់=វៀច; ផ្អែម=ល្វីង`);
+const opp = data => { const d = data.concat(data.map(([a, b]) => [b, a])); return ask(d, 0, 1, 'ពាក្យផ្ទុយនឹង «@» ?'); };
+const SYN1 = rows(`ផ្ទះ=គេហដ្ឋាន; ព្រះអាទិត្យ=សុរិយា; ព្រះចន្ទ=ចន្ទ្រា; ភ្នំ=គិរី; ផ្កា=បុប្ផា; សត្វស្លាប=បក្សី; ត្រី=មច្ឆា; ដំរី=គជសារ; ផ្លូវ=មាគ៌ា; ម្ដាយ=មាតា; ឪពុក=បិតា; ស្ត្រី=នារី; ព្រៃ=អរញ្ញ; ភ្លើង=អគ្គី; ទឹក=ជល; ភ្នែក=នេត្រា`);
+const SYN2 = rows(`ដើមឈើ=ព្រឹក្សា; ខ្យល់=វាយោ; ដី=ធរណី; មេឃ=អាកាស; សេះ=អស្សា; ស្ដេច=ក្សត្រ; កូនប្រុស=បុត្រា; កូនស្រី=បុត្រី; ដៃ=ហត្ថ; ជើង=បាទា; ខ្លា=ព្យគ្ឃ; ផ្កាយ=តារា; សមុទ្រ=សាគរ; ទន្លេ=នទី; គ្រូ=អាចារ្យ`);
+const syn = data => [ask(data, 0, 1, 'ពាក្យណាមានន័យដូច «@» ?'), ask(data, 1, 0, '«@» មានន័យដូចពាក្យណា?')];
+const POS3 = [['នាម', words2('សាលារៀន ដំរី សៀវភៅ ម្ដាយ ភ្នំ ទូក ផ្ទះ គ្រូ ផ្កា ក្រុង')], ['កិរិយាសព្ទ', words2('រត់ ដើរ អាន សរសេរ ហូប ដេក ហែល លោត ច្រៀង លាង')], ['គុណនាម', words2('ស្អាត ខ្ពស់ ក្រហម ឆ្ងាញ់ វែង ត្រជាក់ ឆ្លាត ធ្ងន់ ស្លូត មូល')]];
+const POS5 = [...POS3, ['សព្វនាម', words2('ខ្ញុំ យើង អ្នក គាត់ វា ពួកគេ ពួកយើង នាង')], ['ឈ្នាប់', words2('ហើយ ឬ ប៉ុន្តែ ព្រោះ ទោះបី ដូច្នេះ ពីព្រោះ')], ['ឧទានសព្ទ', words2('អូ! អូហ៍! យី! អើហ្ន៎! ឱ! អាម៉ែអើយ!')]];
+const posQ = g => [whichGroup(g, 'ពាក្យ «@» ជាប្រភេទអ្វី?'), inGroup(g, 'ពាក្យណាជា@ ?'), notGroup(g, 'ពាក្យណា មិនមែនជា@ ?')];
+/* បំណាកនាម ៖ [អ្វី, ពាក្យរាប់] */
+const COUNTERS = rows(`សិស្ស=នាក់; គ្រូ=នាក់; គោ=ក្បាល; ឆ្មា=ក្បាល; មាន់=ក្បាល; ត្រី=ក្បាល; សៀវភៅ=ក្បាល; ខ្មៅដៃ=ដើម; ប៊ិច=ដើម; ដើមស្វាយ=ដើម; ផ្ទះ=ខ្នង; រថយន្ត=គ្រឿង; ទូរទស្សន៍=គ្រឿង; កុំព្យូទ័រ=គ្រឿង; ផ្លែក្រូច=ផ្លែ; ផ្លែស្វាយ=ផ្លែ; ក្រដាស=សន្លឹក; ព្រះសង្ឃ=អង្គ; ស្បែកជើង=គូ`);
+const counterQ = ask(COUNTERS, 0, 1, 'គេរាប់ «@» ជាអ្វី?');
+const counterWho = ask(COUNTERS, 1, 0, 'អ្វីដែលគេរាប់ជា «@» ?');
+const SIGNS = rows(`។=ខណ្ឌ; ?=សញ្ញាសួរ; !=សញ្ញាឧទាន; ៗ=លេខទោ; ៖=ចំណុចពីរគូស; « »=សញ្ញាសម្រង់; ( )=វង់ក្រចក; ៕=ខណ្ឌបរិយោសាន; ,=ក្បៀស; ។ល។=លៈ`);
+const DIAC = rows(`◌់=បន្តក់; ◌៉=មូសិកទន្ត; ◌៊=ត្រីស័ព្ទ; ◌៍=ទណ្ឌឃាត; ◌័=សំយោគសញ្ញា; ◌៏=អស្តា; ◌៌=របាទ; ◌ំ=និគ្គហិត; ◌ះ=រះមុខ`);
+const signQ = data => [ask(data, 0, 1, 'សញ្ញា «@» ហៅថាអ្វី?'), ask(data, 1, 0, 'សញ្ញាណាហៅថា «@» ?')];
+/* រាជសព្ទ និងសង្ឃសព្ទ ៖ [ពាក្យធម្មតា, សម្រាប់ព្រះសង្ឃ, សម្រាប់ព្រះមហាក្សត្រ] */
+const ROYAL = [['ហូបបាយ', 'ឆាន់', 'សោយព្រះស្ងោយ'], ['ដេក', 'សឹង', 'ផ្ទំ'], ['ទៅ', 'និមន្តទៅ', 'ស្ដេចយាងទៅ'], ['ស្លាប់', 'មរណភាព', 'សុគត'], ['ងូតទឹក', 'ស្រង់ទឹក', 'ស្រង់ព្រះសុគន្ធ'],
+  ['និយាយ', 'មានសង្ឃដីកា', 'មានព្រះបន្ទូល'], ['ជំងឺ (ឈឺ)', 'អាពាធ', 'ប្រឈួន'], ['ផ្ទះ', 'កុដិ', 'ព្រះរាជវាំង'], ['សំបុត្រ', 'លិខិតនិមន្ត', 'ព្រះរាជសារ']];
+const monkT = ROYAL.slice(0, 7).map(r => [r[0], r[1]]), kingT = ROYAL.slice(0, 7).map(r => [r[0], r[2]]);
+const WHO_SAY = [['សម្រាប់ព្រះសង្ឃ', ['ឆាន់', 'សឹង', 'និមន្ត', 'មរណភាព', 'មានសង្ឃដីកា', 'អាពាធ', 'កុដិ', 'ចង្ហាន់']], ['សម្រាប់ព្រះមហាក្សត្រ', ['ផ្ទំ', 'ស្ដេចយាង', 'សុគត', 'មានព្រះបន្ទូល', 'ប្រឈួន', 'ព្រះរាជវាំង', 'ព្រះរាជឱង្ការ', 'ទ្រង់ព្រះសណ្ដាប់']], ['សម្រាប់មនុស្សសាមញ្ញ', ['ហូបបាយ', 'ដេក', 'ងូតទឹក', 'និយាយ', 'ឈឺ', 'ផ្ទះ', 'ទៅលេង', 'ញ៉ាំ']]];
+const royalQ = [ask(monkT, 0, 1, 'ព្រះសង្ឃ ៖ «@» ហៅថាអ្វី?'), ask(kingT, 0, 1, 'ព្រះមហាក្សត្រ ៖ «@» ហៅថាអ្វី?'), ask(monkT, 1, 0, '«@» មានន័យថាអ្វី?'), ask(kingT, 1, 0, '«@» មានន័យថាអ្វី?'), whichGroup(WHO_SAY, 'ពាក្យ «@» ប្រើសម្រាប់អ្នកណា?')];
+/* អក្ខរាវិរុទ្ធ ៖ ត្រូវ | ខុស | ខុស | ខុស */
+const SPELL1 = `សាលារៀន|សាលារៀណ|សាឡារៀន|សាលាររៀន
+សៀវភៅ|សៀវភៅរ៍|សៀរភៅ|សៀវភៅ់
+គ្រូបង្រៀន|គ្រូបងរៀន|គ្រូបង្រៀណ|គ្រូបង់រៀន
+សិស្ស|សិស|សិស្ស៍|សឹស្ស
+កុមារ|កុម៉ារ|កូមារ|កុមា
+ប្រទេស|ប្រទេស៍|ប្រទែស|ប្រទេស់
+ភាសាខ្មែរ|ភាសាខ្មែ|ភាសាខ្មេរ|ភាសារខ្មែរ
+គ្រួសារ|គ្រួសា|គ្រូសារ|គ្រួរសារ
+សុខភាព|សុខភាប|សុកភាព|សុខៈភាប
+អនាម័យ|អនាមៃ|អណាម័យ|អនាម័យ៍
+ពេលវេលា|ពេលវែលា|ពេលវេឡា|ពេលវេរា
+ធម្មជាតិ|ធម្មជាត|ធំមជាតិ|ធម្មជាតិ៍
+បរិស្ថាន|បរិស្ថាណ|បរិស្តាន|បរិស្ឋាន
+ចំណេះដឹង|ចំនេះដឹង|ចំណេះដឺង|ចំណែះដឹង
+សប្បាយ|សប្បាយ៍|សបាយ្យ|សប្ពាយ
+អរគុណ|អរគុន|អគុណ|អរគូណ`;
+const SPELL2 = `វិទ្យាសាស្ត្រ|វិទ្យាសាស្រ្ដ៍|វិទ្យាសាស្ត|វិជ្ជាសាស្រ
+គណិតវិទ្យា|គណិតវិទ្ធា|គណិត្តវិទ្យា|គនិតវិទ្យា
+ប្រវត្តិសាស្ត្រ|ប្រវត្តសាស្ត្រ|ប្រវត្ដិសាស្ត|ប្រវត្តិសាស្ត្រ៍
+ភូមិសាស្ត្រ|ភូមសាស្ត្រ|ភូមិសាស្ត|ភូមិសាស្រ្ដ៍
+វប្បធម៌|វប្បធម|វប្បធម័|វបធម៌
+អក្សរសាស្ត្រ|អក្សសាស្ត្រ|អក្សរសាស្ត|អក្សរសាស្ត្រ៍
+សន្តិភាព|សន្តភាព|សន្តិភាប|សន្ទិភាព
+ឯករាជ្យ|ឯករ៉ាជ្យ|ឯករាច្យ|ឯកកេរាជ្យ
+ប្រជាពលរដ្ឋ|ប្រជាពលរដ្ដ|ប្រជាពលរដ្ឋ៍|ប្រជាពលរត្ឋ
+សង្គម|សង្គុំម|សង្គំ|សង្គម៍
+ទំនៀមទម្លាប់|ទំនៀមទំលាប|ទំនៀមទម្លាប|ទំនៀមទំម្លាប់
+សេដ្ឋកិច្ច|សេដ្ឋកិច|សេដ្ដកិច្ច|សេដ្ឋកិច្ច៍
+ការអភិវឌ្ឍ|ការអភិវឌ្ឌ|ការអភិវឌ|ការអវិវឌ្ឍ
+ព្រះមហាក្សត្រ|ព្រះមហាខ្សត្រ|ព្រះមហាក្សត|ព្រះមហាក្សាត្រ
+សិទ្ធិមនុស្ស|សិទ្ធមនុស្ស|សិទ្ធិមនុស|សិទិ្ធមនុស្ស៍
+ការគោរព|ការគោរប|ការគោរព្វ|ការគរោព`;
+const spellQ = block => { const f = facts(block.split('\n').map(l => { const p = l.split('|'); return ['ពាក្យណាសរសេរត្រឹមត្រូវ?', ...p].join('|'); }).join('\n')); return f; };
+/* សុភាសិត ៖ [ផ្នែកដើម, ផ្នែកចុង] */
+const PROVERB = rows(`ធ្វើល្អ=បានល្អ; ធ្វើអាក្រក់=បានអាក្រក់; ទូកទៅ=កំពង់នៅ; ចេះមកពីរៀន=មានមកពីរក; តក់ៗ=ពេញបំពង់; ធ្វើស្រែមើលស្មៅ=ដណ្ដឹងកូនមើលផៅ; ចូលស្ទឹងតាមបត់=ចូលស្រុកតាមប្រទេស`);
+const PMEAN = [['តក់ៗពេញបំពង់', 'ការសន្សំបន្តិចម្ដងៗ'], ['ចេះមកពីរៀន មានមកពីរក', 'ការខិតខំរៀន និងធ្វើការ'], ['ធ្វើល្អបានល្អ', 'អំពើល្អផ្ដល់ផលល្អ'], ['ធ្វើអាក្រក់បានអាក្រក់', 'អំពើអាក្រក់នាំមកនូវផលអាក្រក់'], ['ចូលស្ទឹងតាមបត់ ចូលស្រុកតាមប្រទេស', 'ការគោរពទម្លាប់នៃកន្លែងដែលយើងទៅ'], ['ធ្វើស្រែមើលស្មៅ ដណ្ដឹងកូនមើលផៅ', 'ការពិនិត្យឱ្យល្អិតល្អន់មុនសម្រេចចិត្ត']];
+const proverbQ = [ask(PROVERB, 0, 1, '«@ …» បន្តដូចម្ដេច?'), ask(PROVERB, 1, 0, '«… @» ផ្នែកដើមគឺអ្វី?'), ask(PMEAN, 0, 1, '«@» បង្រៀនអំពីអ្វី?'), ask(PMEAN, 1, 0, 'សុភាសិតណាបង្រៀនអំពី «@» ?')];
+const SENT = [['ល្បះសួរ', ['តើអ្នកឈ្មោះអ្វី?', 'អ្នកទៅណា?', 'ម៉ោងប៉ុន្មានហើយ?', 'តើសាលានៅឯណា?', 'ប្អូនអាយុប៉ុន្មាន?', 'អ្នកណាមក?', 'ហេតុអ្វីអ្នកយឺត?']],
+  ['ល្បះឧទាន', ['អូ! ផ្កានេះស្អាតណាស់!', 'យី! ភ្លៀងធ្លាក់ទៀតហើយ!', 'អស្ចារ្យណាស់!', 'អូហ៍! ភ្នំនេះខ្ពស់ណាស់!', 'ឱ! ក្ដៅខ្លាំងណាស់!', 'សប្បាយណាស់!', 'អើហ្ន៎! ភ្លេចទៀតហើយ!']],
+  ['ល្បះបញ្ជា', ['សូមអង្គុយចុះ។', 'ចូរបើកសៀវភៅ។', 'កុំនិយាយគ្នា។', 'បិទទ្វារផង។', 'សូមស្ងៀមស្ងាត់។', 'ចូរសរសេរមេរៀន។', 'កុំបោះសំរាម។']],
+  ['ល្បះប្រាប់', ['ខ្ញុំទៅសាលារៀន។', 'ម្ដាយខ្ញុំធ្វើម្ហូប។', 'ថ្ងៃនេះមេឃស្រឡះ។', 'ឪពុកខ្ញុំជាកសិករ។', 'ត្រីរស់នៅក្នុងទឹក។', 'ខ្ញុំចូលចិត្តអានសៀវភៅ។', 'ប្អូនខ្ញុំកំពុងដេក។']]];
+const sentQ = [whichGroup(SENT, '«@» ជាល្បះប្រភេទអ្វី?'), inGroup(SENT, 'ល្បះណាជា@ ?')];
+/* ផ្នែកនៃល្បះ ៖ ប្រធាន | កិរិយាសព្ទ | កម្មបទ */
+const SVO = [['សិស្ស', 'អាន', 'សៀវភៅ'], ['ម្ដាយ', 'ដាំ', 'បាយ'], ['ឪពុក', 'ភ្ជួរ', 'ស្រែ'], ['ឆ្មា', 'ចាប់', 'កណ្ដុរ'], ['គ្រូ', 'សរសេរ', 'មេរៀន'], ['គោ', 'ស៊ី', 'ស្មៅ'], ['ប្អូនស្រី', 'គូរ', 'រូបភាព'], ['តា', 'ដាំ', 'ដើមឈើ'], ['យាយ', 'ត្បាញ', 'ក្រមា'], ['ជាង', 'សង់', 'ផ្ទះ']];
+const svoQ = () => { const s = pick(SVO), i = rand(0, 2), names = ['ប្រធាន', 'កិរិយាសព្ទ', 'កម្មបទ'];
+  return Math.random() < .5 ? KQ(`ល្បះ «${s.join('')}» ៖ ពាក្យណាជា${names[i]}?`, s[i], [...s.filter((_, k) => k !== i), pick(SVO.filter(x => x !== s))[i]], { key: `svo${s[0]}${s[2]}${i}` })
+    : KQ(`ល្បះ «${s.join('')}» ៖ «${s[i]}» ជាអ្វី?`, names[i], names.filter((_, k) => k !== i), { size: 3, key: `svr${s[0]}${s[2]}${i}` }); };
+
+const half = (a, k) => a.filter((_, i) => i % 2 === k);
+return {
+  1: [LS('🐸', 'អក្សរ ក ដល់ ដ', firstLetter(kpicA), letterPic(kpicA), sameLetter(ALPHA.slice(0, 11))),
+      LS('🐟', 'អក្សរ ត ដល់ អ', firstLetter(kpicB), letterPic(kpicB), sameLetter(ALPHA.slice(15))),
+      LS('🔤', 'លំដាប់អក្សរ ក–ញ', ...order(ALPHA.slice(0, 10), { next: '@ ➡ ?', prev: '? ➡ @' }), sameLetter(ALPHA.slice(0, 10))),
+      LS('🔡', 'លំដាប់អក្សរ ដ–ម', ...order(ALPHA.slice(10, 25), { next: '@ ➡ ?', prev: '? ➡ @' })),
+      LS('🅰️', 'លំដាប់អក្សរ យ–អ', ...order(ALPHA.slice(23), { next: '@ ➡ ?', prev: '? ➡ @' }), sameLetter(ALPHA.slice(23))),
+      LS('🖼️', 'រូប និងពាក្យ', pictureWord(KPIC.filter(x => [...x[1]].length <= 4)), wordPicture(KPIC.filter(x => [...x[1]].length <= 4)))],
+  2: [LS('🖼️', 'រូប និងពាក្យ', pictureWord(KPIC), wordPicture(KPIC)),
+      LS('🅰️', 'ស្រៈក្នុងពាក្យ', vowelQ, vowelWordQ),
+      LS('🔡', 'ជើងអក្សរ', subQ, subWordQ),
+      LS('👥', 'ព្យញ្ជនៈពីរពួក', whichGroup(SERIES, '«@» ជាពួកអ្វី?'), inGroup(SERIES, 'អក្សរណាជា@ ?')),
+      LS('↔️', 'ពាក្យផ្ទុយ', opp(OPP1)),
+      LS('🔤', 'អក្សរដើមពាក្យ', firstLetter(KFIRST), letterPic(KFIRST))],
+  3: [LS('↔️', 'ពាក្យផ្ទុយ', opp(OPP1.concat(OPP2.slice(0, 8)))),
+      LS('🟰', 'ពាក្យន័យដូច', ...syn(SYN1)),
+      LS('🏷️', 'ប្រភេទពាក្យ', ...posQ(POS3)),
+      LS('🔢', 'ពាក្យសម្រាប់រាប់', counterQ, counterWho),
+      LS('❓', 'សញ្ញាវណ្ណយុត្តិ', ...signQ(SIGNS), ...signQ(DIAC.slice(0, 4))),
+      LS('✍️', 'សរសេរឱ្យត្រូវ', spellQ(SPELL1), subQ)],
+  4: [LS('🟰', 'ពាក្យន័យដូច', ...syn(SYN1.concat(half(SYN2, 0)))),
+      LS('↔️', 'ពាក្យផ្ទុយ', opp(OPP2)),
+      LS('🏷️', 'ប្រភេទពាក្យ', ...posQ(POS5.slice(0, 5))),
+      LS('✒️', 'សញ្ញាលើអក្សរ', ...signQ(DIAC), ...signQ(SIGNS)),
+      LS('👑', 'សង្ឃសព្ទ និងរាជសព្ទ', ...royalQ),
+      LS('✍️', 'អក្ខរាវិរុទ្ធ', spellQ(SPELL1 + '\n' + SPELL2.split('\n').slice(0, 8).join('\n')))],
+  5: [LS('👑', 'រាជសព្ទ', ...royalQ),
+      LS('✍️', 'អក្ខរាវិរុទ្ធ', spellQ(SPELL2 + '\n' + SPELL1.split('\n').slice(8).join('\n'))),
+      LS('💬', 'ប្រភេទល្បះ', ...sentQ),
+      LS('📜', 'សុភាសិតខ្មែរ', ...proverbQ),
+      LS('🟰', 'ពាក្យន័យដូច', ...syn(SYN2)),
+      LS('🏷️', 'ប្រភេទពាក្យ', ...posQ(POS5))],
+  6: [LS('🧩', 'ប្រធាន កិរិយា កម្មបទ', svoQ),
+      LS('📜', 'សុភាសិតខ្មែរ', ...proverbQ),
+      LS('✍️', 'អក្ខរាវិរុទ្ធ', spellQ(SPELL2 + '\n' + SPELL1)),
+      LS('🟰', 'ន័យដូច និងន័យផ្ទុយ', ...syn(SYN1.concat(SYN2)), opp(OPP2)),
+      LS('🏷️', 'ប្រភេទពាក្យ', ...posQ(POS5)),
+      LS('✒️', 'សញ្ញា និងវណ្ណយុត្តិ', ...signQ(DIAC), ...signQ(SIGNS), ...sentQ)]
+};
+
+})();
+const ENG = (() => {
+/* ===================== ភាសាអង់គ្លេស ===================== */
+const E = s => rows(s);                                       // "🍎=apple; …"
+const picWord = d => ask(d, 0, 1, CUR_PIC, { fig: e => figBig(e) });
+const CUR_PIC = 'What is it?';
+const wordPic = d => ask(d, 1, 0, '@');
+const picSet = d => [picWord(d), wordPic(d)];
+const missLetter = d => () => { const [e, w] = pick(d.filter(x => /^[a-z]{3,}$/.test(x[1]))); const i = rand(0, w.length - 1), ans = w[i];
+  const shown = w.slice(0, i) + '_' + w.slice(i + 1), lex = new Set(d.map(x => x[1]));
+  const bad = [...'abcdefghijklmnoprstuw'].filter(c => c !== ans && !lex.has(w.slice(0, i) + c + w.slice(i + 1)) && (/[aeiou]/.test(ans) ? /[aeiou]/.test(c) : !/[aeiou]/.test(c)));
+  return KQ(shown, ans, bad, { fig: figBig(e), key: `ml${w}${i}` }); };
+const ABC = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const smallQ = () => { const c = pick(ABC), up = Math.random() < .5, f = x => up ? x.toLowerCase() : x;
+  return KQ('= ?', f(c), shuffle(ABC.filter(x => x !== c)).map(f), { fig: figWord(up ? c : c.toLowerCase(), 80), key: `abc${c}${up}` }); };
+const ANIMALS = E(`🐕=dog; 🐈=cat; 🐟=fish; 🐦=bird; 🐘=elephant; 🐄=cow; 🐖=pig; 🐔=chicken; 🦆=duck; 🐸=frog; 🐍=snake; 🐒=monkey; 🐅=tiger; 🐎=horse; 🐢=turtle; 🐝=bee; 🐜=ant; 🐁=mouse; 🐇=rabbit; 🦁=lion`);
+const FRUITS = E(`🍎=apple; 🍌=banana; 🍊=orange; 🍉=watermelon; 🍇=grapes; 🍍=pineapple; 🥭=mango; 🥥=coconut; 🍓=strawberry; 🍋=lemon; 🍅=tomato; 🥕=carrot`);
+const APIC = E(`🍎=A; 🍌=B; 🐈=C; 🐕=D; 🥚=E; 🐟=F; 🍇=G; 🏠=H; 🍦=I; 🔑=K; 🦁=L; 🐒=M; 👃=N; 🍊=O; 🐖=P; 👑=Q; 🐇=R; ☀️=S; 🐅=T; ☂️=U; 🎻=V; 🍉=W; 🦓=Z`);
+const ANAME = { A: 'apple', B: 'banana', C: 'cat', D: 'dog', E: 'egg', F: 'fish', G: 'grapes', H: 'house', I: 'ice cream', K: 'key', L: 'lion', M: 'monkey', N: 'nose', O: 'orange', P: 'pig', Q: 'queen', R: 'rabbit', S: 'sun', T: 'tiger', U: 'umbrella', V: 'violin', W: 'watermelon', Z: 'zebra' };
+const abcPic = [ask(APIC, 0, 1, '?', { fig: e => figE([e], { cell: 110 }) }), ask(APIC, 1, 0, '@', {})];
+const NUM_EN = words2('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty');
+const numQ = (lo, hi) => [
+  () => { const n = rand(lo, hi); return KQ('?', NUM_EN[n], shuffle(NUM_EN.slice(lo, hi + 1).filter((_, i) => i + lo !== n)), { fig: figWord(String(n), 80), key: `n1${n}` }); },
+  () => { const n = rand(lo, hi); return KQ(NUM_EN[n], String(n), shuffle(Array.from({ length: hi - lo + 1 }, (_, i) => i + lo).filter(v => v !== n)).map(String), { key: `n2${n}` }); },
+  () => { const n = rand(Math.max(1, lo), Math.min(10, hi)), e = pick(['🍎', '⭐', '🐟', '🎈']); return KQ('How many?', NUM_EN[n], shuffle(NUM_EN.slice(1, 11).filter(w => w !== NUM_EN[n])), { fig: figE(rep_(e, n)), key: `n3${n}${e}` }); }];
+const COLORS_EN = [['red', '#e2574c'], ['blue', '#3f86e0'], ['green', '#3aa869'], ['yellow', '#f7d038'], ['white', '#ffffff'], ['black', '#22262e'], ['orange', '#f59331'], ['purple', '#9161c9'], ['pink', '#f492bd'], ['brown', '#8c5a32'], ['grey', '#9aa0a8']];
+const colorEN = [
+  () => { const [n, h] = pick(COLORS_EN); return KQ('What colour?', n, shuffle(COLORS_EN.filter(c => c[0] !== n)).map(c => c[0]), { fig: figColor(h), key: 'c1' + n }); },
+  () => { const [n, h] = pick(COLORS_EN); return KQ(n, figColor(h), shuffle(COLORS_EN.filter(c => c[0] !== n)).map(c => figColor(c[1])), { key: 'c2' + n }); }];
+const BODY = E(`👁️=eye; 👂=ear; 👃=nose; 👄=mouth; ✋=hand; 🦶=foot; 🦵=leg; 💪=arm; 🦷=tooth; 👅=tongue; ❤️=heart; 🧠=brain`);
+const FAMILY = rows(`ឪពុក=father; ម្ដាយ=mother; បងប្រុស=older brother; បងស្រី=older sister; ប្អូនប្រុស=younger brother; ប្អូនស្រី=younger sister; ជីតា=grandfather; ជីដូន=grandmother; ពូ=uncle; មីង=aunt; ទារក=baby; គ្រួសារ=family`);
+const SCHOOL = E(`📖=book; ✏️=pencil; 🖊️=pen; 📏=ruler; ✂️=scissors; 🎒=bag; 🏫=school; 📓=notebook; 🖍️=crayon; 📎=paper clip; ⏰=clock; 💻=computer`);
+const FOOD = E(`🍚=rice; 🍞=bread; 🥚=egg; 🥛=milk; 💧=water; 🍲=soup; 🍰=cake; 🍬=candy; 🐟=fish; 🍗=chicken; 🥩=meat; 🍵=tea; 🍦=ice cream; 🥗=salad; 🍜=noodles`);
+const CLOTHES = E(`👕=shirt; 👖=trousers; 👗=dress; 👟=shoes; 🧦=socks; 🧢=cap; 👒=hat; 👓=glasses; 🧤=gloves; 🧣=scarf; 🧥=coat; 👔=tie; 👜=handbag`);
+const JOBS = E(`👨‍🏫=teacher; 👨‍⚕️=doctor; 👨‍🌾=farmer; 👨‍🍳=cook; 👮=police officer; 👨‍🚒=firefighter; 👨‍✈️=pilot; 👷=builder; 👨‍🎨=painter; 🎤=singer; 💂=guard; 👨‍🔧=mechanic`);
+const VERBS = E(`🏃=run; 🚶=walk; 🏊=swim; 🚴=ride a bike; 🛌=sleep; 🍽️=eat; 📖=read; ✍️=write; 🎤=sing; 💃=dance; ⚽=play football; 🍳=cook; 🚿=take a shower; 😂=laugh; 😢=cry; 👂=listen; 👀=look`);
+const FEEL = E(`😀=happy; 😢=sad; 😠=angry; 😴=sleepy; 😨=scared; 😮=surprised; 🤒=sick; 🥵=hot; 🥶=cold`);
+const PLACES_EN = E(`🏫=school; 🏥=hospital; 🏦=bank; 🏨=hotel; 🏠=house; 🏪=shop; 🌳=park; 🏖️=beach; ⛰️=mountain; ✈️=airport; 🏭=factory; ⛽=petrol station`);
+const OPPE = rows(`big=small; long=short; hot=cold; happy=sad; new=old; fast=slow; high=low; good=bad; clean=dirty; open=close; up=down; in=out; day=night; full=empty; heavy=light; early=late; easy=difficult; rich=poor; strong=weak; wet=dry; thick=thin; near=far; before=after; same=different; right=wrong; young=elderly; loud=quiet; hard=soft`);
+const oppE = d => { const a = d.concat(d.map(([x, y]) => [y, x])); return ask(a, 0, 1, 'Opposite of "@"?'); };
+/* បុព្វបទ ៖ បាល់ និងប្រអប់ */
+function figPrep(p) {
+  const box = rect(100, 60, 90, 70, '#e8c99a', '#7a5326', 3, 4), ball = (x, y, o = 1) => circ(x, y, 18, '#e2574c', '#14325c', 3);
+  const pos = { on: [145, 40], under: [145, 152], 'next to': [225, 112], above: [145, 20] };
+  if (p === 'in') return svg(290, 180, box + circ(145, 96, 18, '#e2574c', '#14325c', 3));
+  if (p === 'between') return svg(290, 180, rect(20, 60, 80, 70, '#e8c99a', '#7a5326', 3, 4) + rect(190, 60, 80, 70, '#e8c99a', '#7a5326', 3, 4) + ball(145, 112));
+  if (p === 'under') return svg(290, 180, rect(100, 30, 90, 70, '#e8c99a', '#7a5326', 3, 4) + ball(145, 140) + ln(60, 160, 230, 160, '#555', 3));
+  return svg(290, 180, box + ball(...pos[p]) + (p === 'above' ? ln(160, 48, 160, 48) : ''));
+}
+const PREPS = ['in', 'on', 'under', 'next to', 'between'];
+const prepQ = () => { const p = pick(PREPS), noun = pick(['ball', 'red ball', 'toy']), many = p === 'between' ? 'boxes' : 'box';
+  return KQ(`The ${noun} is ___ the ${many}.`, p, shuffle(PREPS.filter(x => x !== p)), { fig: figPrep(p), key: `pr${p}${noun}` }); };
+const DAYS = words2('Monday Tuesday Wednesday Thursday Friday Saturday Sunday');
+const MONTHS = words2('January February March April May June July August September October November December');
+const DAYKH = [['ថ្ងៃចន្ទ', 'Monday'], ['ថ្ងៃអង្គារ', 'Tuesday'], ['ថ្ងៃពុធ', 'Wednesday'], ['ថ្ងៃព្រហស្បតិ៍', 'Thursday'], ['ថ្ងៃសុក្រ', 'Friday'], ['ថ្ងៃសៅរ៍', 'Saturday'], ['ថ្ងៃអាទិត្យ', 'Sunday']];
+const MONTHKH = words2('មករា កុម្ភៈ មីនា មេសា ឧសភា មិថុនា កក្កដា សីហា កញ្ញា តុលា វិច្ឆិកា ធ្នូ').map((m, i) => ['ខែ' + m, MONTHS[i]]);
+const orderEN = list => order(list, { next: 'What comes after "@"?', prev: 'What comes before "@"?' });
+const PLURAL = rows(`cat=cats; book=books; box=boxes; bus=buses; baby=babies; city=cities; child=children; man=men; woman=women; foot=feet; tooth=teeth; mouse=mice; leaf=leaves; knife=knives; tomato=tomatoes; class=classes; watch=watches; day=days; glass=glasses; sheep=sheep; life=lives; lady=ladies; dish=dishes; potato=potatoes`);
+const pluralQ = () => { const [s, p] = pick(PLURAL), bad = [...new Set([s + 's', s + 'es', s.replace(/y$/, 'ies'), s + "'s", p + 's', s, s.replace(/f e?$/, 'fs')])].filter(x => x !== p);
+  return KQ(`one ${s} → two ___`, p, shuffle(bad), { key: 'pl' + s }); };
+/* [ប្រយោគ, ចម្លើយត្រូវ, ខុស…] */
+const gap = block => facts(block);
+const BE = `I ___ a student. | am | is | are | be
+She ___ my sister. | is | am | are | be
+He ___ tall. | is | am | are | be
+They ___ happy. | are | is | am | be
+We ___ in class. | are | is | am | be
+You ___ my friend. | are | is | am | be
+It ___ a cat. | is | are | am | be
+Dara ___ ten years old. | is | are | am | be
+My parents ___ farmers. | are | is | am | be
+The books ___ on the table. | are | is | am | be
+___ you a teacher? | Are | Is | Am | Be
+___ she at home? | Is | Are | Am | Be
+___ they your friends? | Are | Is | Am | Be
+___ I late? | Am | Is | Are | Be
+The dog ___ under the chair. | is | are | am | be
+Sok and Sao ___ brothers. | are | is | am | be
+This ___ my pen. | is | are | am | be
+These ___ my shoes. | are | is | am | be
+I ___ not hungry. | am | is | are | be
+He ___ not at school. | is | are | am | be
+The weather ___ hot today. | is | are | am | be
+Our teacher ___ kind. | is | are | am | be
+Those ___ apples. | are | is | am | be
+That ___ a big house. | is | are | am | be`;
+const WH = `___ is your name? — Sokha. | What | Where | When | Who
+___ do you live? — In Battambang. | Where | What | When | Who
+___ is your birthday? — In May. | When | Where | What | Who
+___ is that man? — My uncle. | Who | Where | When | What
+___ old are you? — Ten. | How | What | Who | When
+___ are you sad? — Because I lost my pen. | Why | Who | Where | When
+___ colour is it? — It is blue. | What | Who | Where | Why
+___ is my bag? — On the chair. | Where | Who | When | Why
+___ many books do you have? — Five. | How | What | Who | Why
+___ do you get up? — At six o'clock. | When | Who | Where | What
+___ is your teacher? — Mrs. Chan. | Who | When | Where | How
+___ much is this pen? — 500 riel. | How | What | Who | Where
+___ are you today? — I am fine. | How | Who | When | Where
+___ do you go to school? — By bike. | How | Who | What | When
+___ day is it today? — Monday. | What | Who | Where | How
+___ are you running? — Because I am late. | Why | Who | What | Where
+___ can I buy rice? — At the market. | Where | Who | Why | What
+___ wrote this letter? — Dara did. | Who | Where | When | How
+___ time is it? — It is three o'clock. | What | Who | Where | Why
+___ does the school open? — At seven. | When | Who | Where | Why
+___ tall is he? — Very tall. | How | What | Who | When
+___ is in the box? — A toy. | What | Where | When | Why
+___ is the market? — Near my house. | Where | When | Who | Why
+___ do you like English? — Because it is fun. | Why | Who | Where | When`;
+const PRESENT = `He ___ to school every day. | goes | go | going | gone
+I ___ breakfast at 6. | eat | eats | eating | ate
+She ___ English very well. | speaks | speak | speaking | spoken
+They ___ football on Sunday. | play | plays | playing | is play
+My mother ___ dinner every evening. | cooks | cook | cooking | is cook
+We ___ in Cambodia. | live | lives | living | is live
+The sun ___ in the east. | rises | rise | rising | is rise
+Dogs ___ meat. | like | likes | liking | is like
+My father ___ TV at night. | watches | watch | watching | watchs
+I ___ not like coffee. | do | does | am | is
+She ___ not eat meat. | does | do | is | are
+___ you speak Khmer? | Do | Does | Is | Are
+___ he play chess? | Does | Do | Is | Are
+The baby ___ a lot. | sleeps | sleep | sleeping | is sleep
+Students ___ uniforms. | wear | wears | wearing | is wear
+Sophy ___ her teeth twice a day. | brushes | brush | brushing | brushs
+It ___ a lot in September. | rains | rain | raining | is rain
+We ___ our homework after dinner. | do | does | doing | is do
+The farmer ___ rice. | grows | grow | growing | is grow
+Birds ___ in the sky. | fly | flies | flying | is fly
+He ___ his bike to school. | rides | ride | riding | is ride
+My friends ___ near the river. | live | lives | living | is live
+The shop ___ at eight. | opens | open | opening | is open
+Water ___ at 100 degrees. | boils | boil | boiling | is boil`;
+const CONT = `Look! She ___ . | is running | runs | run | ran
+I ___ a book now. | am reading | read | reads | is reading
+They ___ football at the moment. | are playing | plays | is playing | play
+He ___ TV now. | is watching | watch | are watching | watches
+We ___ English now. | are learning | learns | is learning | learn
+The baby ___ now. | is sleeping | sleep | are sleeping | sleeps
+Listen! The birds ___ . | are singing | sings | is singing | sing
+My mother ___ rice now. | is cooking | cook | are cooking | cooks
+___ you doing your homework? | Are | Is | Do | Does
+___ he swimming now? | Is | Are | Do | Does
+I am ___ a letter. | writing | write | writes | wrote
+She is ___ to school now. | walking | walk | walks | walked
+The boys are ___ in the river. | swimming | swim | swims | swam
+Dad is ___ the car. | washing | wash | washes | washed
+The cat is ___ under the table. | sitting | sit | sits | sat
+It ___ now. Take an umbrella. | is raining | rain | are raining | rains
+What are you ___ ? | doing | do | does | did
+The students ___ to the teacher now. | are listening | listens | is listening | listen
+Grandma ___ now. | is resting | rest | are resting | rests
+I ___ not sleeping. | am | is | are | do
+He is ___ a bike. | riding | ride | rides | rode
+We are ___ lunch. | having | have | has | had
+The girls ___ now. | are dancing | dances | is dancing | dance
+Look! The dog ___ the cat. | is chasing | chase | are chasing | chases`;
+const COMPARE = `An elephant is ___ than a cat. | bigger | big | biggest | more big
+A car is ___ than a bike. | faster | fast | fastest | more fast
+This book is ___ than that one. | more interesting | interestinger | most interesting | interesting
+My bag is ___ than yours. | heavier | heavy | heaviest | more heavy
+Summer is ___ than winter. | hotter | hot | hottest | more hot
+A snake is ___ than a worm. | longer | long | longest | more long
+Dara is ___ than his sister. | taller | tall | tallest | more tall
+English is ___ than I thought. | easier | easy | easiest | more easy
+A flower is ___ than a stone. | more beautiful | beautifuler | most beautiful | beautiful
+Today is ___ than yesterday. | better | good | best | more good
+Her mark is ___ than mine. | worse | bad | worst | more bad
+A mouse is ___ than a dog. | smaller | small | smallest | more small
+Gold is ___ than silver. | more expensive | expensiver | most expensive | expensive
+The moon is ___ to us than the sun. | closer | close | closest | more close
+This road is ___ than that road. | wider | wide | widest | more wide
+An ant is ___ than a bee. | slower | slow | slowest | more slow
+Iron is ___ than wood. | harder | hard | hardest | more hard
+My grandfather is ___ than my father. | older | old | oldest | more old
+A pillow is ___ than a rock. | softer | soft | softest | more soft
+This test is ___ than the last one. | more difficult | difficulter | most difficult | difficult
+Night is ___ than day. | darker | dark | darkest | more dark
+A tree is ___ than a flower. | taller | tall | tallest | more tall
+Ice is ___ than water from a tap. | colder | cold | coldest | more cold
+I run ___ than my brother. | faster | fast | fastest | more fast`;
+const SUPER = `The elephant is the ___ land animal. | biggest | bigger | big | most big
+He is the ___ student in class. | tallest | taller | tall | most tall
+This is the ___ book I have. | most interesting | more interesting | interestingest | interesting
+Mount Everest is the ___ mountain. | highest | higher | high | most high
+The giraffe is the ___ animal. | tallest | taller | tall | most tall
+She is the ___ girl in the school. | most beautiful | more beautiful | beautifulest | beautiful
+It is the ___ day of the year. | hottest | hotter | hot | most hot
+He is my ___ friend. | best | better | good | goodest
+That was the ___ film of all. | worst | worse | bad | baddest
+The cheetah is the ___ land animal. | fastest | faster | fast | most fast
+This is the ___ question in the test. | most difficult | more difficult | difficultest | difficult
+My bag is the ___ of all. | heaviest | heavier | heavy | most heavy
+The Pacific is the ___ ocean. | largest | larger | large | most large
+Sunday is the ___ day for me. | happiest | happier | happy | most happy
+This pen is the ___ in the shop. | cheapest | cheaper | cheap | most cheap
+He runs the ___ in our team. | fastest | faster | fast | most fast
+It is the ___ room in the house. | smallest | smaller | small | most small
+Grandma is the ___ person in my family. | oldest | older | old | most old
+This is the ___ ring here. | most expensive | more expensive | expensivest | expensive
+The blue whale is the ___ animal. | largest | larger | large | most large
+It was the ___ night of the month. | darkest | darker | dark | most dark
+He is the ___ boy I know. | kindest | kinder | kind | most kind
+That is the ___ tree in the village. | oldest | older | old | most old
+This is the ___ way to school. | shortest | shorter | short | most short`;
+const PAST = rows(`go=went; eat=ate; see=saw; have=had; come=came; run=ran; write=wrote; read=read; buy=bought; make=made; take=took; give=gave; get=got; drink=drank; swim=swam; sleep=slept; speak=spoke; sing=sang; sit=sat; teach=taught; think=thought; find=found; know=knew; sell=sold; build=built; fly=flew; draw=drew; ride=rode; bring=brought; catch=caught`);
+const PASTR = rows(`play=played; walk=walked; study=studied; stop=stopped; watch=watched; clean=cleaned; cook=cooked; live=lived; like=liked; cry=cried; plan=planned; visit=visited; help=helped; dance=danced; open=opened; carry=carried`);
+const pastQ = data => () => { const [v, p] = pick(data), bad = [v + 'ed', v + 'd', v, v + 's', v + 'ing', p + 'ed'].filter(x => x !== p);
+  return KQ(`Yesterday: "${v}" → ___`, p, shuffle([...new Set(bad)]), { key: 'pa' + v }); };
+const FUTURE = `I ___ visit my grandma tomorrow. | will | did | was | am
+She will ___ a doctor. | be | is | was | being
+It ___ rain tonight. | will | did | was | does
+We will ___ football next week. | play | played | playing | plays
+He ___ not come tomorrow. | will | did | was | does
+___ you help me tomorrow? | Will | Did | Was | Are
+They are going to ___ a house. | build | built | building | builds
+I am going to ___ English. | study | studied | studying | studies
+She is going to ___ the market. | visit | visited | visiting | visits
+Next year, I ___ be in grade 7. | will | was | did | am
+Tomorrow ___ be Friday. | will | was | did | does
+We ___ going to swim. | are | is | am | will
+He ___ going to cook. | is | are | am | will
+I ___ going to read. | am | is | are | will
+Will it be hot? — Yes, it ___ . | will | is | does | did
+The bus will ___ at nine. | leave | left | leaving | leaves
+My father will ___ home soon. | come | came | coming | comes
+They will not ___ late. | be | are | were | being
+What will you ___ tonight? | do | did | doing | does
+I think she will ___ the game. | win | won | winning | wins
+Next Sunday, we ___ clean the school. | will | did | were | have
+Soon the rice will ___ ready. | be | is | was | being
+He will ___ ten next month. | be | is | was | being
+Are you going to ___ a bike? | buy | bought | buying | buys`;
+const SOMEANY = `I have ___ water. | some | a | an | many
+There is ___ apple on the table. | an | a | some | many
+She has ___ dog. | a | an | some | any
+Do you have ___ questions? | any | a | an | much
+There isn't ___ milk. | any | some | a | many
+How ___ books are there? | many | much | any | some
+How ___ rice do you want? | much | many | a | an
+I need ___ egg. | an | a | much | many
+He eats ___ banana every day. | a | an | many | much
+We don't have ___ money. | much | many | a | an
+There are ___ students in the room. | some | a | an | much
+I saw ___ elephant. | an | a | much | any
+Would you like ___ tea? | some | an | many | few
+There aren't ___ chairs. | any | some | a | much
+She drinks ___ water every day. | some | a | an | many
+It is ___ umbrella. | an | a | some | many
+This is ___ house. | a | an | any | many
+He has ___ uncle in town. | an | a | any | much
+I can see ___ birds. | many | much | a | an
+There is not ___ sugar left. | much | many | a | an
+Can I have ___ glass of water? | a | an | any | many
+Are there ___ fish in the pond? | any | much | a | an
+We bought ___ vegetables. | some | a | an | much
+It takes ___ hour. | an | a | any | many`;
+const PRON = `Sokha is a girl. ___ is my friend. | She | He | It | They
+Dara is a boy. ___ likes football. | He | She | It | They
+This is my dog. ___ is black. | It | He's | She's | They
+Dara and I are friends. ___ play together. | We | They | I | He
+The students are here. ___ are ready. | They | We | It | He
+I have a bag. It is ___ bag. | my | his | her | their
+She has a pen. It is ___ pen. | her | his | my | their
+He has a hat. It is ___ hat. | his | her | my | their
+They have a house. It is ___ house. | their | his | her | our
+We have a school. It is ___ school. | our | their | his | her
+You have a book. It is ___ book. | your | my | his | her
+The cat licks ___ paw. | its | his | their | our
+This book is ___ . | mine | my | me | I
+Give the ball to ___ . | me | I | my | mine
+I like Sophy. I like ___ . | her | she | hers | him
+I know Dara. I know ___ . | him | he | his | her
+Please help ___ . We are lost. | us | we | our | ours
+Look at the birds. Look at ___ . | them | they | their | theirs
+___ am ten years old. | I | Me | My | Mine
+That pencil is ___ . (of her) | hers | her | she | his
+Is this bag ___ ? (of you) | yours | your | you | you're
+The house is ___ . (of them) | theirs | their | them | they
+My mother and father love ___ children. | their | her | his | its
+Tom and I clean ___ room. | our | their | his | my`;
+const TIMEPREP = `I get up ___ 6 o'clock. | at | in | on | of
+School starts ___ Monday. | on | in | at | of
+My birthday is ___ May. | in | on | at | of
+We rest ___ the weekend. | at | in | of | to
+He was born ___ 2015. | in | on | at | of
+I read books ___ the evening. | in | on | at | of
+The party is ___ Sunday morning. | on | in | at | of
+I sleep ___ night. | at | in | on | of
+It rains a lot ___ September. | in | on | at | of
+We have lunch ___ noon. | at | in | on | of
+She swims ___ the morning. | in | on | at | of
+The test is ___ 5 June. | on | in | at | of
+Flowers grow ___ the rainy season. | in | on | at | of
+The film starts ___ half past seven. | at | in | on | of
+I visit grandma ___ Saturdays. | on | in | at | of
+We play ___ the afternoon. | in | on | at | of
+Khmer New Year is ___ April. | in | on | at | of
+Come ___ Friday. | on | in | at | of
+The bus leaves ___ 8:15. | at | in | on | of
+Independence Day is ___ 9 November. | on | in | at | of
+I will be there ___ ten minutes. | in | on | at | of
+Stars shine ___ night. | at | in | on | of
+We go to the pagoda ___ Pchum Ben day. | on | in | at | of
+The shop closes ___ midnight. | at | in | on | of`;
+const ROUTINE = E(`🌅=get up; 🚿=take a shower; 🍳=cook; 🍽️=have a meal; 🏫=go to school; 📖=read a book; ⚽=play football; 📺=watch TV; 🛌=go to bed; 🧹=sweep the floor; 🚴=ride a bike; ✍️=do homework`);
+const WEATHER = E(`☀️=sunny; 🌧️=rainy; ☁️=cloudy; ⛈️=stormy; 🌈=rainbow; ❄️=snowy; 🌬️=windy; 🔥=fire; 🌙=night; ⚡=lightning; 🌊=wave; ⛱️=beach umbrella`);
+const NATURE = E(`🌳=tree; 🌸=flower; ⛰️=mountain; 🌊=sea; ☀️=sun; 🌙=moon; ⭐=star; ☁️=cloud; 🔥=fire; 💧=water; 🍃=leaf; 🌾=rice plant; 🗑️=rubbish bin; ♻️=recycle`);
+const timeEN = () => { const h = rand(1, 12), m = pick([0, 15, 30, 45]), nx = h % 12 + 1;
+  const say = (h, m) => m === 0 ? `${h} o'clock` : m === 30 ? `half past ${h}` : m === 15 ? `a quarter past ${h}` : `a quarter to ${h % 12 + 1}`;
+  const bad = [say(h, (m + 15) % 60), say(h, (m + 30) % 60), say(nx, m), say((h + 10) % 12 + 1, m)];
+  return KQ('What time is it?', say(h, m), shuffle(bad), { fig: figClock(h, m), key: `t${h}:${m}` }); };
+
+return {
+  1: [LS('🔤', 'ABC', smallQ), LS('🍎', 'A is for Apple', ...abcPic), LS('🔢', 'Numbers 1–10', ...numQ(1, 10)),
+      LS('🎨', 'Colours', ...colorEN, ...colorEN, facts(`🍌 ? | yellow | blue | pink
+🍃 ? | green | red | black
+🔥 ? | orange | blue | white
+🥛 ? | white | black | green
+🌊 ? | blue | brown | pink
+🍅 ? | red | purple | grey
+🍇 ? | purple | yellow | white
+🐘 ? | grey | pink | yellow`)), LS('🐘', 'Animals', ...picSet(ANIMALS.slice(0, 14))), LS('🍌', 'Fruit', ...picSet(FRUITS))],
+  2: [LS('🔢', 'Numbers 11–20', ...numQ(11, 20)), LS('👃', 'My body', ...picSet(BODY), missLetter(BODY)),
+      LS('👨‍👩‍👧', 'Family', ...both(FAMILY, '«@» = ?', '"@" = ?')), LS('🎒', 'At school', ...picSet(SCHOOL), missLetter(SCHOOL)),
+      LS('🍚', 'Food and drink', ...picSet(FOOD), missLetter(FOOD)), LS('👕', 'Clothes', ...picSet(CLOTHES), missLetter(CLOTHES))],
+  3: [LS('📅', 'Days of the week', ...orderEN(DAYS), ...both(DAYKH, '«@» = ?', '"@" = ?')), LS('🐅', 'Animals', ...picSet(ANIMALS), missLetter(ANIMALS)),
+      LS('👷', 'Jobs', ...picSet(JOBS), missLetter(JOBS.filter(x => !x[1].includes(' ')))), LS('🏃', 'Action verbs', ...picSet(VERBS)),
+      LS('↔️', 'Opposites', oppE(OPPE.slice(0, 18))), LS('📦', 'in · on · under', prepQ, prepQ, ask(FEEL, 0, 1, 'He is …', { fig: e => figBig(e) }))],
+  4: [LS('🗓️', 'Months', ...orderEN(MONTHS), ...both(MONTHKH, '«@» = ?', '"@" = ?')), LS('👥', 'One and many', pluralQ),
+      LS('🙂', 'am · is · are', gap(BE)), LS('❓', 'Question words', gap(WH)),
+      LS('🏥', 'Places in town', ...picSet(PLACES_EN), missLetter(PLACES_EN.filter(x => !x[1].includes(' ')))), LS('🕒', 'Telling the time', timeEN)],
+  5: [LS('☀️', 'Present simple', gap(PRESENT)), LS('🏊', 'Present continuous', gap(CONT)),
+      LS('📏', 'Comparatives', gap(COMPARE)), LS('⏰', 'in · on · at', gap(TIMEPREP)),
+      LS('🛌', 'Daily routines', ...picSet(ROUTINE)), LS('🌧️', 'Weather and feelings', ...picSet(WEATHER), ask(FEEL, 0, 1, 'He is …', { fig: e => figBig(e) }))],
+  6: [LS('⏮️', 'Past simple', pastQ(PAST), pastQ(PASTR)), LS('🏆', 'Superlatives', gap(SUPER)),
+      LS('⏭️', 'The future', gap(FUTURE)), LS('🥚', 'a · an · some · any', gap(SOMEANY)),
+      LS('🙋', 'Pronouns', gap(PRON)), LS('♻️', 'Nature and opposites', ...picSet(NATURE), oppE(OPPE.slice(10)))]
+};
+
+})();
+const SCI = (() => {
+/* ===================== វិទ្យាសាស្ត្រ ===================== */
+const G = s => s.map(([n, m]) => [n, typeof m === 'string' ? words2(m) : m]);
+const big = (text, o) => ({ ...o, fig: m => figBig(m) });
+/* ក្រុមរូបភាព ៖ សួរ «ណាជា…» «ណាមិនមែន…» និង «រូបនេះជាអ្វី» */
+const picCats = (g, tIn, tNot, tWhich) => [inGroup(g, tIn), ...(tNot ? [notGroup(g, tNot)] : []), ...(tWhich ? [whichGroup(g, () => tWhich, { fig: m => figBig(m) })] : [])];
+
+/* [អំពើ, រូប, សរីរាង្គ] */
+const SENSEV = [['មើល', '🌈 📺 🎨 📖 🌟', '👁️'], ['ស្ដាប់', '🔔 🥁 🎵 📢 🎺', '👂'], ['ហិត', '🌹 🌼 🌷 🍲', '👃'], ['ភ្លក្ស', '🍬 🍋 🍯 🍭 🌶️ 🍦', '👅'], ['ស្ទាប', '🐈 🧸 🧊 🌵', '✋']]
+  .flatMap(([v, list, o]) => words2(list).map(e => [v, e, o]));
+const senseQ = () => { const [v, e, o] = pick(SENSEV); return KQ(`${v} ?`, o, shuffle(['👁️', '👂', '👃', '👅', '✋'].filter(x => x !== o)), { fig: figBig(e), key: `sen${v}${e}` }); };
+const LIVING = [['🌱 មានជីវិត', words2('🐕 🐟 🌳 🐘 🌸 🐦 🐜 🌾 🐸 👶 🦋 🐢')], ['🪨 គ្មានជីវិត', words2('🚗 📖 ⚽ 🏠 ✏️ 🥄 📺 🔑 🚲 ⛵ 👟 ⏰')]];
+const PLANTANI = [['🐾 សត្វ', words2('🐕 🐟 🐘 🐦 🐜 🐸 🐍 🐄 🐒 🐢 🦆 🐖')], ['🌿 រុក្ខជាតិ', words2('🌳 🌸 🌾 🌵 🌴 🍀 🌻 🌱 🌹 🎋 🌿 🌷')]];
+const FOODGOOD = [['👍 ល្អ', words2('🍎 🍌 🥕 🥛 🥚 🐟 🍚 🥭 🥒 🍊 🍉 🥦')], ['👎 ហូបតិចៗ', words2('🍬 🍭 🍩 🍫 🥤 🍟 🍰 🧁 🍪 🍨')]];
+const WEATHERK = rows(`☀️=ក្ដៅ; 🌧️=ភ្លៀង; ☁️=ពពក; ⛈️=ផ្គររន្ទះ; 🌈=ឥន្ទធនូ; 🌬️=ខ្យល់; 🌙=យប់`);
+const WEATHERF = `🌧️ ➡ ? | ☂️ | 🕶️ | 🔥
+☀️ ➡ ? | 👒 | 🧣 | ☂️❄️
+🥶 ➡ ? | 🧥 | 🩳 | 🍦
+🥵 ➡ ? | 🥤 | 🧥 | 🧣
+🌙 ➡ ? | 🛌 | 🏫 | ⚽
+🌅 ➡ ? | 🪥 | 🛌 | 🌙
+ពេលថ្ងៃ ? | ☀️ | 🌙 | 🌌
+ពេលយប់ ? | 🌙 | ☀️ | 🌈
+🌧️ ➕ ☀️ ➡ ? | 🌈 | 🌙 | 🔥
+ភ្លៀង ? | 🌧️ | ☀️ | 🌙
+ក្ដៅ ? | ☀️ | ❄️ | 🌧️
+ត្រជាក់ ? | ❄️ | ☀️ | 🔥`;
+const BODYK = rows(`👁️=ភ្នែក; 👂=ត្រចៀក; 👃=ច្រមុះ; 👄=មាត់; ✋=ដៃ; 🦶=ជើង; 🦷=ធ្មេញ; 👅=អណ្ដាត; 🧠=ខួរក្បាល; ❤️=បេះដូង; 💪=សាច់ដុំដៃ`);
+
+const HABITAT = [['💧 ក្នុងទឹក', words2('🐟 🐙 🐬 🐳 🦈 🦀 🦐 🐠 🦑 🐡')], ['🌳 លើគោក', words2('🐘 🐅 🐄 🐕 🐒 🐖 🐎 🐇 🐁 🦒 🐈 🦌')], ['☁️ ហើរបាន', words2('🐦 🦅 🦋 🐝 🦉 🕊️ 🦇 🦜')]];
+const HYGIENE = [['ទម្លាប់ល្អ', ['លាងដៃមុនហូបបាយ', 'ដុសធ្មេញពេលព្រឹក និងយប់', 'ងូតទឹករាល់ថ្ងៃ', 'កាត់ក្រចកឱ្យខ្លី', 'ពាក់ស្បែកជើង', 'ផឹកទឹកស្អាត', 'ខ្ទប់មាត់ពេលកណ្ដាស់', 'បោះសំរាមក្នុងធុង', 'គេងក្នុងមុង', 'លាងផ្លែឈើមុនហូប']], ['ទម្លាប់មិនល្អ', ['ហូបបាយដោយដៃកខ្វក់', 'ផឹកទឹកថ្លុក', 'បោះសំរាមពាសវាលពាសកាល', 'មិនដុសធ្មេញ', 'ដើរជើងទទេក្នុងភក់', 'ទុកក្រចកវែង', 'ហូបម្ហូបដែលរុយរោម', 'ស្ដោះទឹកមាត់ពាសវាលពាសកាល', 'បន្ទោបង់ក្រៅបង្គន់', 'ពាក់ខោអាវកខ្វក់']]];
+const PARTS = rows(`ឫស=ស្រូបទឹកពីដី; ដើម=ទ្រ និងនាំទឹកទៅលើ; ស្លឹក=ផលិតអាហារ; ផ្កា=ក្លាយជាផ្លែ; ផ្លែ=ផ្ទុកគ្រាប់; គ្រាប់=ដុះជាដើមថ្មី`);
+const EATPART = [['ហូបស្លឹក', ['ស្ពៃ', 'ត្រកួន', 'សាឡាត់', 'ផ្ទី', 'ជីរអង្កាម']], ['ហូបផ្លែ', ['ស្វាយ', 'ត្រសក់', 'ប៉េងប៉ោះ', 'ក្រូច', 'ត្រប់', 'ននោង']], ['ហូបឫស ឬមើម', ['ការ៉ុត', 'ដំឡូងមី', 'ដំឡូងជ្វា', 'ឆៃថាវ']], ['ហូបគ្រាប់', ['ស្រូវ', 'ពោត', 'សណ្ដែកដី', 'សណ្ដែកបាយ']]];
+const MATERIAL = [['ធ្វើពីឈើ', ['តុឈើ', 'កៅអីឈើ', 'ទូកឈើ', 'ក្ដារ', 'បន្ទាត់ឈើ']], ['ធ្វើពីលោហៈ', ['ដែកគោល', 'កូនសោ', 'កាំបិត', 'ពូថៅ', 'ញញួរ']], ['ធ្វើពីកែវ', ['កញ្ចក់បង្អួច', 'កែវទឹក', 'កញ្ចក់ឆ្លុះមុខ', 'អំពូលភ្លើង']], ['ធ្វើពីក្រណាត់', ['អាវ', 'ក្រមា', 'មុង', 'ភួយ', 'ទង់ជាតិ']]];
+const SEASON = [['រដូវវស្សា', ['ភ្លៀងធ្លាក់ញឹកញាប់', 'ទឹកទន្លេឡើង', 'កសិករស្ទូងស្រូវ', 'ពាក់អាវភ្លៀង', 'ផ្លូវមានភក់', 'មេឃស្រទំ']], ['រដូវប្រាំង', ['ក្ដៅ និងហួតហែង', 'ដីប្រេះ', 'ទឹកស្រះរីង', 'មានធូលីច្រើន', 'កសិករប្រមូលផលស្រូវ', 'ភ្លៀងមិនសូវធ្លាក់']]];
+
+const STATES = [['រឹង', ['ដុំថ្ម', 'ឈើ', 'ដែក', 'ទឹកកក', 'ឥដ្ឋ', 'សៀវភៅ', 'កែវ', 'ស្ករគ្រាប់']], ['រាវ', ['ទឹក', 'ទឹកដោះគោ', 'ប្រេងឆា', 'ទឹកត្រី', 'ទឹកខ្មេះ', 'សាំង', 'ទឹកក្រូច', 'ប្រេងកាត']], ['ឧស្ម័ន', ['ខ្យល់', 'ចំហាយទឹក', 'អុកស៊ីសែន', 'កាបូនិក', 'ឧស្ម័នចម្អិនអាហារ', 'អាសូត']]];
+const CHANGE = rows(`ទឹកកករលាយ=ពីរឹងទៅរាវ; ទឹកកកក=ពីរាវទៅរឹង; ទឹកពុះហួតជាចំហាយ=ពីរាវទៅឧស្ម័ន; ចំហាយទឹកកកជាតំណក់=ពីឧស្ម័នទៅរាវ`);
+const FOODG = [['ផ្ដល់ថាមពល', ['បាយ', 'នំប៉័ង', 'មី', 'ដំឡូង', 'ពោត', 'នំបញ្ចុក']], ['ជួយរាងកាយលូតលាស់', ['ត្រី', 'សាច់មាន់', 'ពងទា', 'សណ្ដែក', 'ទឹកដោះគោ', 'សាច់គោ']], ['ការពាររាងកាយពីជំងឺ', ['ស្ពៃ', 'ត្រកួន', 'ក្រូច', 'ស្វាយទុំ', 'ការ៉ុត', 'ល្ហុងទុំ']]];
+const DIET = [['ស៊ីរុក្ខជាតិ', ['គោ', 'ក្របី', 'ពពែ', 'ដំរី', 'ទន្សាយ', 'សេះ', 'ក្ដាន់', 'សត្វហ្សីរ៉ាហ្វ']], ['ស៊ីសាច់', ['ខ្លា', 'តោ', 'ក្រពើ', 'ពស់', 'ឥន្ទ្រី', 'ឆ្លាម', 'ចចក', 'ខ្លារខិន']], ['ស៊ីទាំងរុក្ខជាតិ និងសាច់', ['មនុស្ស', 'ជ្រូក', 'មាន់', 'ទា', 'ខ្លាឃ្មុំ', 'ស្វា', 'កណ្ដុរ', 'ក្អែក']]];
+const CYCLE = [['ពង', 'ដង្កូវ', 'ដឹកដឿ', 'មេអំបៅ'], ['ពងកង្កែប', 'កូនក្អុក', 'កូនក្អុកដុះជើង', 'កង្កែបពេញវ័យ'], ['គ្រាប់', 'ពន្លក', 'កូនឈើ', 'ដើមធំ', 'ចេញផ្កា', 'ចេញផ្លែ'], ['ពងមាន់', 'កូនមាន់', 'មាន់ជំទង់', 'មាន់ធំ']];
+const cycleQ = () => { const c = pick(CYCLE), next = Math.random() < .5, i = next ? rand(1, c.length - 1) : rand(0, c.length - 2), from = c[next ? i - 1 : i + 1];
+  return KQ(`${next ? 'បន្ទាប់ពី' : 'មុន'} «${from}» គឺអ្វី?`, c[i], shuffle(c.filter(x => x !== c[i] && x !== from).concat(pick(CYCLE.filter(x => x !== c)))), { key: `cy${next}${c[i]}` }); };
+const LIGHT = [['ប្រភពពន្លឺ', ['ព្រះអាទិត្យ', 'ទៀន', 'អំពូលភ្លើង', 'ពិល', 'ភ្លើងចង្ក្រាន', 'អំពិលអំពែក', 'ផ្កាយ', 'ចង្កៀង']], ['មិនមែនប្រភពពន្លឺ', ['ព្រះចន្ទ', 'កញ្ចក់', 'សៀវភៅ', 'ដុំថ្ម', 'ដើមឈើ', 'ស្បែកជើង', 'តុ', 'ផែនដី']]];
+
+const CLASSES = [['ថនិកសត្វ', ['គោ', 'ឆ្កែ', 'ដំរី', 'ផ្សោត', 'ប្រចៀវ', 'ស្វា', 'បាឡែន', 'ខ្លា']], ['បក្សី', ['មាន់', 'ទា', 'សេក', 'ឥន្ទ្រី', 'ត្រយ៉ង', 'ព្រាប', 'ចាប', 'ពេនគ្វីន']], ['ត្រី', ['ត្រីរ៉ស់', 'ត្រីអណ្ដែង', 'ត្រីឆ្ពិន', 'ត្រីឆ្លាម', 'ត្រីគល់រាំង', 'ត្រីក្រាញ់']], ['ល្មូន', ['ពស់', 'ក្រពើ', 'អណ្ដើក', 'ជីងចក់', 'តុកកែ', 'ត្រកួត']], ['ថលជលិក', ['កង្កែប', 'គីង្គក់', 'ហ៊ីង']], ['សត្វល្អិត', ['ស្រមោច', 'ឃ្មុំ', 'មេអំបៅ', 'មូស', 'រុយ', 'កន្ទុំរុយ', 'កណ្ដូប']]];
+const WATER = rows(`ទឹកហួតដោយកម្ដៅថ្ងៃ=រំហួត; ចំហាយទឹកត្រជាក់ក្លាយជាពពក=កំណក; ទឹកធ្លាក់ពីពពកមកដី=ទឹកភ្លៀង; ទឹកហូរចូលក្នុងដី=ការជ្រាបចូល`);
+const ORGAN = rows(`បេះដូង=បូមឈាម; សួត=ដកដង្ហើម; ក្រពះ=រំលាយអាហារ; ខួរក្បាល=គិត និងបញ្ជារាងកាយ; តម្រងនោម=ច្រោះកាកសំណល់ពីឈាម; ឆ្អឹង=ទ្រទ្រង់រាងកាយ; ភ្នែក=មើល; ត្រចៀក=ស្ដាប់; ស្បែក=គ្របការពាររាងកាយ; សាច់ដុំ=ធ្វើឱ្យរាងកាយមានចលនា; ពោះវៀនតូច=ស្រូបយកសារធាតុចិញ្ចឹម; ធ្មេញ=ទំពាអាហារ`);
+const MAGNET = [['មេដែកស្រូប', ['ដែកគោល', 'ម្ជុលដែក', 'ខ្ចៅដែក', 'ដែកកៀបក្រដាស', 'ញញួរដែក', 'សន្ទះដែក', 'ខ្សែលួសដែក', 'កន្ត្រៃដែក']], ['មេដែកមិនស្រូប', ['ក្រដាស', 'ឈើ', 'ជ័រ', 'កែវ', 'កៅស៊ូ', 'ក្រណាត់', 'ថ្មកំបោរ', 'ស្លឹកឈើ']]];
+const WATERSAFE = [['ជួយឱ្យទឹកស្អាត', ['ដាំទឹកឱ្យពុះ', 'ត្រងទឹក', 'គ្របពាងទឹក', 'ទុកបង្គន់ឱ្យឆ្ងាយពីអណ្ដូង', 'លាងធុងទឹកជាប្រចាំ', 'ប្រមូលសំរាមចេញពីស្រះ']], ['ធ្វើឱ្យទឹកកខ្វក់', ['បោះសំរាមចូលទន្លេ', 'ចាក់ថ្នាំពុលចូលស្រះ', 'ងូតទឹកឱ្យគោក្របីក្នុងស្រះទឹកផឹក', 'បន្ទោបង់ក្បែរអណ្ដូង', 'បង្ហូរប្រេងចូលទឹក', 'បោះសាកសពសត្វចូលទឹក']]];
+
+const SYSTEM = [['ប្រព័ន្ធរំលាយអាហារ', ['មាត់', 'បំពង់អាហារ', 'ក្រពះ', 'ពោះវៀនតូច', 'ពោះវៀនធំ', 'ថ្លើម']], ['ប្រព័ន្ធដង្ហើម', ['ច្រមុះ', 'សួត', 'បំពង់ខ្យល់', 'ទងសួត', 'សន្ទះទ្រូង']], ['ប្រព័ន្ធឈាមរត់', ['បេះដូង', 'សរសៃអាកទែ', 'សរសៃវ៉ែន', 'សរសៃឈាមតូចៗ']], ['ប្រព័ន្ធប្រសាទ', ['ខួរក្បាល', 'ខួរឆ្អឹងខ្នង', 'សរសៃប្រសាទ']]];
+const ENERGY = [['ថាមពលកើតឡើងវិញ', ['ពន្លឺព្រះអាទិត្យ', 'ខ្យល់', 'ទឹកហូរ', 'ជីវម៉ាស', 'កម្ដៅក្នុងផែនដី', 'រលកសមុទ្រ']], ['ថាមពលមិនកើតឡើងវិញ', ['ប្រេងកាត', 'ធ្យូងថ្ម', 'ឧស្ម័នធម្មជាតិ', 'សាំង', 'ម៉ាស៊ូត', 'អ៊ុយរ៉ាញ៉ូម']]];
+const PLANETS = words2('ពុធ សុក្រ ផែនដី អង្គារ ព្រហស្បតិ៍ សៅរ៍ អ៊ុយរ៉ានុស ណិបទូន');
+const PFACT = `ភពណានៅជិតព្រះអាទិត្យជាងគេ? | ពុធ | សុក្រ | អង្គារ | ណិបទូន
+ភពណានៅឆ្ងាយពីព្រះអាទិត្យជាងគេ? | ណិបទូន | ពុធ | សៅរ៍ | ផែនដី
+ភពណាធំជាងគេ? | ព្រហស្បតិ៍ | ផែនដី | ពុធ | អង្គារ
+ភពណាតូចជាងគេ? | ពុធ | ព្រហស្បតិ៍ | សៅរ៍ | ផែនដី
+ភពណាដែលយើងរស់នៅ? | ផែនដី | អង្គារ | សុក្រ | ពុធ
+ភពណាល្បីដោយសាររង្វង់វង់ធំជុំវិញ? | សៅរ៍ | ពុធ | សុក្រ | ផែនដី
+ភពណាគេហៅថា «ភពក្រហម»? | អង្គារ | សុក្រ | សៅរ៍ | ណិបទូន
+ភពណាក្ដៅជាងគេ? | សុក្រ | ណិបទូន | សៅរ៍ | ផែនដី
+ប្រព័ន្ធព្រះអាទិត្យមានភពប៉ុន្មាន? | ៨ | ៧ | ១០ | ១២
+ព្រះអាទិត្យជាអ្វី? | ផ្កាយ | ភព | ព្រះចន្ទ | អាចម៍ផ្កាយ`;
+const MIX = [['រលាយក្នុងទឹក', ['អំបិល', 'ស្ករ', 'ស្ករត្នោត', 'ទឹកខ្មេះ', 'ទឹកឃ្មុំ', 'ប៊ីចេង']], ['មិនរលាយក្នុងទឹក', ['ខ្សាច់', 'ប្រេងឆា', 'ដុំថ្ម', 'ជ័រ', 'ដែក', 'អាចម៍រណារ']]];
+const DISEASE = `ជំងឺគ្រុនចាញ់ចម្លងដោយអ្វី? | មូស | រុយ | កណ្ដុរ | ស្រមោច
+ជំងឺគ្រុនឈាមចម្លងដោយអ្វី? | មូសខ្លា | រុយ | កន្លាត | ស្រមោច
+ដើម្បីការពារជំងឺគ្រុនឈាម គួរធ្វើអ្វី? | បំផ្លាញជម្រកដង្កូវទឹក | ទុកទឹកក្នុងសំបកកង់ | បើកពាងទឹកចោល | គេងក្រៅមុង
+ជំងឺរាគរូសច្រើនកើតពីអ្វី? | ទឹក និងអាហារមិនស្អាត | ការអានសៀវភៅ | ការហាត់ប្រាណ | ការគេងលក់
+ជំងឺអ្វីចម្លងតាមខ្យល់ពេលក្អក ឬកណ្ដាស់? | ផ្ដាសាយ | ឈឺធ្មេញ | បាក់ឆ្អឹង | ទឹកនោមផ្អែម
+ជំងឺឆ្កែឆ្កួតចម្លងដោយរបៀបណា? | សត្វខាំ | ការមើល | ការស្ដាប់ | ការហូបបាយ
+ពេលឆ្កែខាំ គួរធ្វើអ្វីមុនគេ? | លាងរបួសនឹងសាប៊ូ រួចទៅពេទ្យ | ទុកចោល | លាបដី | លាក់មិនឱ្យគេដឹង
+វ៉ាក់សាំងជួយអ្វី? | ការពារជំងឺ | ធ្វើឱ្យឃ្លាន | ធ្វើឱ្យខ្ពស់ភ្លាម | ព្យាបាលរបួសបាក់ឆ្អឹង
+ដើម្បីកុំឱ្យពុកធ្មេញ គួរធ្វើអ្វី? | ដុសធ្មេញ និងហូបស្ករតិច | ហូបស្ករច្រើន | មិនលាងមាត់ | ខាំរបស់រឹង
+មុនហូបបាយ និងក្រោយចេញពីបង្គន់ គួរធ្វើអ្វី? | លាងដៃនឹងសាប៊ូ | ជូតដៃនឹងខោ | ផ្លុំដៃ | មិនបាច់ធ្វើអ្វី`;
+const CELL = rows(`ណ្វៃយ៉ូ=បញ្ជាសកម្មភាពកោសិកា; ភ្នាសកោសិកា=ត្រួតពិនិត្យសារធាតុចេញចូល; ស៊ីតូប្លាស=កន្លែងសរីរាង្គតូចៗអណ្ដែតនៅ; ភ្នាសសែលុយឡូស=ទ្រទ្រង់កោសិការុក្ខជាតិ; ក្លរ៉ូប្លាស=ធ្វើរស្មីសំយោគ; មីតូកុងឌ្រី=ផលិតថាមពល; វ៉ាគុយអូល=ស្តុកទឹក និងសារធាតុ`);
+const CELLF = `ឯកតាតូចបំផុតនៃភាវៈរស់គឺអ្វី? | កោសិកា | សរីរាង្គ | ជាលិកា | ប្រព័ន្ធ
+គេប្រើឧបករណ៍អ្វីមើលកោសិកា? | មីក្រូទស្សន៍ | តេឡេស្កុប | វ៉ែនតាខ្មៅ | ត្រីវិស័យ
+កោសិការុក្ខជាតិមានអ្វី ដែលកោសិកាសត្វគ្មាន? | ក្លរ៉ូប្លាស | ណ្វៃយ៉ូ | ស៊ីតូប្លាស | ភ្នាសកោសិកា
+ជាលិកាកើតឡើងពីអ្វី? | កោសិកាដូចគ្នាច្រើន | សរីរាង្គច្រើន | ឆ្អឹងច្រើន | ប្រព័ន្ធច្រើន
+សរីរាង្គកើតឡើងពីអ្វី? | ជាលិកាច្រើន | ប្រព័ន្ធច្រើន | សារពាង្គកាយ | ថ្មច្រើន
+ប្រព័ន្ធសរីរាង្គកើតឡើងពីអ្វី? | សរីរាង្គច្រើនធ្វើការរួមគ្នា | កោសិកាតែមួយ | ថ្ម និងដី | ខ្យល់
+បាក់តេរីមានកោសិកាប៉ុន្មាន? | ១ | ១០ | ១០០ | គ្មានសោះ
+កោសិកាថ្មីកើតចេញពីអ្វី? | ការបំបែកខ្លួនរបស់កោសិកាចាស់ | ដី | ទឹកភ្លៀង | ពន្លឺព្រះចន្ទ
+ផ្នែកណានៃកោសិកាផ្ទុកព័ត៌មានតពូជ? | ណ្វៃយ៉ូ | វ៉ាគុយអូល | ភ្នាសកោសិកា | ស៊ីតូប្លាស
+កោសិកាឈាមក្រហមដឹកនាំអ្វី? | អុកស៊ីសែន | អាហាររឹង | ខ្សាច់ | ពន្លឺ`;
+const PHOTO = `រុក្ខជាតិផលិតអាហារតាមរយៈអ្វី? | រស្មីសំយោគ | ការដកដង្ហើម | ការរំលាយ | រំហួត
+រស្មីសំយោគត្រូវការពន្លឺពីណា? | ព្រះអាទិត្យ | ព្រះចន្ទ | ដី | ខ្យល់
+ក្នុងរស្មីសំយោគ រុក្ខជាតិស្រូបឧស្ម័នអ្វី? | កាបូនឌីអុកស៊ីត | អុកស៊ីសែន | អាសូត | អ៊ីដ្រូសែន
+រស្មីសំយោគបញ្ចេញឧស្ម័នអ្វី? | អុកស៊ីសែន | កាបូនឌីអុកស៊ីត | អាសូត | ចំហាយសាំង
+សារធាតុពណ៌បៃតងក្នុងស្លឹកហៅថាអ្វី? | ក្លរ៉ូភីល | អេម៉ូក្លូប៊ីន | មេឡានីន | ការ៉ូទីន
+រស្មីសំយោគភាគច្រើនកើតនៅផ្នែកណា? | ស្លឹក | ឫស | គ្រាប់ | សំបក
+រុក្ខជាតិស្រូបទឹកតាមផ្នែកណា? | ឫស | ផ្កា | ផ្លែ | គ្រាប់
+អាហារដែលរុក្ខជាតិផលិតបានគឺអ្វី? | គ្លុយកូស | អំបិល | ប្រេងកាត | ដែក
+ការបូកផ្សំលំអងផ្កាអាចកើតដោយអ្វី? | ឃ្មុំ និងខ្យល់ | ដុំថ្ម | ព្រះចន្ទ | ដែក
+ប្រសិនបើគ្មានពន្លឺ រុក្ខជាតិបៃតងនឹងដូចម្ដេច? | លឿង ហើយខ្សោយ | លូតលាស់ល្អជាង | ក្លាយជាថ្ម | ចេញផ្លែច្រើន
+តើរស្មីសំយោគត្រូវការអ្វីពីដី? | ទឹក | ពន្លឺ | ភ្លើង | ផ្សែង
+សត្វ និងមនុស្សពឹងលើរុក្ខជាតិសម្រាប់អ្វី? | អាហារ និងអុកស៊ីសែន | អគ្គិសនី | ដែក | ប្រេង
+ផ្លូវតូចៗលើស្លឹកដែលឧស្ម័នចេញចូលហៅថាអ្វី? | ស្តូម៉ាត | ឫសកែវ | លំអង | គ្រាប់`;
+const CONDUCT = [['ចម្លងអគ្គិសនី', ['ទង់ដែង', 'ដែក', 'អាលុយមីញ៉ូម', 'មាស', 'ប្រាក់', 'ទឹកអំបិល', 'ដែកគោល', 'កូនសោដែក']], ['មិនចម្លងអគ្គិសនី', ['ជ័រ', 'ឈើស្ងួត', 'កៅស៊ូ', 'កែវ', 'ក្រដាសស្ងួត', 'ក្រណាត់ស្ងួត', 'សេរ៉ាមិច', 'ខ្យល់ស្ងួត']]];
+const SAFEE = [['មានសុវត្ថិភាព', ['ជូតដៃឱ្យស្ងួតមុនប៉ះកុងតាក់', 'ប្រាប់មនុស្សធំពេលឃើញខ្សែភ្លើងដាច់', 'បិទភ្លើងពេលមិនប្រើ', 'ដកឌុយដោយកាន់ក្បាលឌុយ', 'លេងខ្លែងឆ្ងាយពីខ្សែភ្លើង', 'ប្រើខ្សែភ្លើងដែលមានស្រោមល្អ']], ['គ្រោះថ្នាក់', ['ប៉ះកុងតាក់ពេលដៃសើម', 'ចាក់ដែកគោលចូលព្រីភ្លើង', 'ឡើងបង្គោលភ្លើង', 'បេះផ្លែឈើក្បែរខ្សែភ្លើង', 'ទាញខ្សែភ្លើងដាច់', 'សាកទូរសព្ទក្បែរទឹក']]];
+const ENV = [['ជួយការពារបរិស្ថាន', ['ដាំដើមឈើ', 'ញែកសំរាម', 'ប្រើថង់ក្រណាត់', 'សន្សំទឹក', 'បិទភ្លើងពេលមិនប្រើ', 'ជិះកង់', 'កែច្នៃដបប្លាស្ទិក', 'ការពារព្រៃឈើ']], ['បំផ្លាញបរិស្ថាន', ['កាប់ព្រៃឈើ', 'ដុតសំរាមប្លាស្ទិក', 'បោះសំរាមចូលទន្លេ', 'ឆក់ត្រី', 'បរបាញ់សត្វព្រៃ', 'ប្រើថ្នាំពុលហួសកម្រិត', 'ដុតព្រៃ', 'បង្ហូរទឹកកខ្វក់ចូលបឹង']]];
+const SKY = `ផែនដីវិលជុំវិញខ្លួនឯងមួយជុំ ប្រើពេលប្រហែលប៉ុន្មាន? | ២៤ ម៉ោង | ១២ ម៉ោង | ៣០ ថ្ងៃ | ៣៦៥ ថ្ងៃ
+ផែនដីវិលជុំវិញព្រះអាទិត្យមួយជុំ ប្រើពេលប្រហែលប៉ុន្មាន? | ៣៦៥ ថ្ងៃ | ២៤ ម៉ោង | ៣០ ថ្ងៃ | ៧ ថ្ងៃ
+អ្វីធ្វើឱ្យមានថ្ងៃ និងយប់? | ផែនដីវិលជុំវិញខ្លួនឯង | ព្រះចន្ទបាំងរាល់យប់ | ពពក | ខ្យល់
+ព្រះអាទិត្យរះនៅទិសណា? | ទិសខាងកើត | ទិសខាងលិច | ទិសខាងជើង | ទិសខាងត្បូង
+ព្រះចន្ទវិលជុំវិញអ្វី? | ផែនដី | ភពសុក្រ | ភពអង្គារ | ភពសៅរ៍
+ពន្លឺព្រះចន្ទបានមកពីណា? | ចាំងពន្លឺព្រះអាទិត្យ | ភ្លើងលើព្រះចន្ទ | ពន្លឺផ្កាយ | អគ្គិសនី
+សូរ្យគ្រាសកើតឡើងពេលណា? | ព្រះចន្ទនៅចន្លោះព្រះអាទិត្យ និងផែនដី | ផែនដីនៅចន្លោះព្រះអាទិត្យ និងព្រះចន្ទ | ពេលមានពពក | ពេលយប់
+ចន្ទគ្រាសកើតឡើងពេលណា? | ផែនដីនៅចន្លោះព្រះអាទិត្យ និងព្រះចន្ទ | ព្រះចន្ទនៅចន្លោះព្រះអាទិត្យ និងផែនដី | ពេលភ្លៀង | ពេលថ្ងៃត្រង់
+កម្លាំងអ្វីទាញវត្ថុធ្លាក់ចុះក្រោម? | ទំនាញផែនដី | កម្លាំងមេដែក | កម្លាំងខ្យល់ | អគ្គិសនី
+ផ្ទៃផែនដីភាគច្រើនគ្របដណ្ដប់ដោយអ្វី? | ទឹក | ព្រៃ | វាលខ្សាច់ | ភ្នំ
+ផែនដីមានរាងដូចអ្វី? | មូលដូចបាល់ | រាបស្មើ | ត្រីកោណ | ការេ
+ផ្កាយរណបធម្មជាតិរបស់ផែនដីគឺអ្វី? | ព្រះចន្ទ | ព្រះអាទិត្យ | ភពសុក្រ | អាចម៍ផ្កាយ
+ពេលផ្នែកមួយនៃផែនដីបែរទៅរកព្រះអាទិត្យ ផ្នែកនោះជាពេលអ្វី? | ថ្ងៃ | យប់ | គ្រាស | រដូវរងា
+អ្នកដែលធ្វើដំណើរទៅអវកាស ហៅថាអ្វី? | អវកាសយានិក | អ្នកបើកបរ | នាវិក | កសិករ`;
+const VITAMIN = rows(`វីតាមីន A=ជួយឱ្យភ្នែកមើលច្បាស់; វីតាមីន C=ជួយការពារជំងឺរលាកអញ្ចាញធ្មេញ; វីតាមីន D=ជួយរាងកាយស្រូបជាតិកាល់ស្យូម; ជាតិដែក=ជួយបង្កើតឈាម; ជាតិអ៊ីយ៉ូត=ការពារជំងឺពកក; ជាតិកាល់ស្យូម=បង្កើតឆ្អឹង និងធ្មេញ; ប្រូតេអ៊ីន=ជួយឱ្យរាងកាយលូតលាស់; ជាតិម្សៅ=ផ្ដល់ថាមពលចម្បង`);
+
+const PIC = { fig: m => figBig(m) };
+const EATQ = ['អ្វីដែលយើងហូបស្លឹក?', 'អ្វីដែលយើងហូបផ្លែ?', 'អ្វីដែលយើងហូបឫស ឬមើម?', 'អ្វីដែលយើងហូបគ្រាប់?'];
+const STATEQ = ['អ្វីជាសារធាតុរឹង?', 'អ្វីជាសារធាតុរាវ?', 'អ្វីជាឧស្ម័ន?'];
+const FOODQ = ['អាហារណាផ្ដល់ថាមពលចម្បង?', 'អាហារណាជួយរាងកាយលូតលាស់?', 'អាហារណាជួយការពារពីជំងឺ?'];
+const ENVQ = ['សកម្មភាពណាជួយការពារបរិស្ថាន?', 'សកម្មភាពណាបំផ្លាញបរិស្ថាន?'];
+return {
+  1: [LS('👀', 'វិញ្ញាណ', senseQ),
+      LS('🌱', 'មានជីវិត ឬគ្មាន', ...cat(LIVING, ['🌱 មានជីវិត ?', '🪨 គ្មានជីវិត ?'], '?', PIC)),
+      LS('🐘', 'សត្វ និងរុក្ខជាតិ', ...cat(PLANTANI, ['🐾 សត្វ ?', '🌿 រុក្ខជាតិ ?'], '?', PIC)),
+      LS('✋', 'រាងកាយខ្ញុំ', ask(BODYK, 0, 1, '?', { fig: e => figBig(e) }), ask(BODYK, 1, 0, '@ ?'), senseQ),
+      LS('🍎', 'អាហារ', ...cat(FOODGOOD, ['👍 អាហារល្អ ?', '👎 ហូបតិចៗ ?'], '?', PIC)),
+      LS('🌈', 'ធាតុអាកាស', ask(WEATHERK, 0, 1, '?', { fig: e => figBig(e) }), ask(WEATHERK, 1, 0, '@ ?'), facts(WEATHERF))],
+  2: [LS('🐟', 'ទីរស់នៅរបស់សត្វ', ...cat(HABITAT, ['រស់ក្នុងទឹក ?', 'រស់លើគោក ?', 'ហើរបាន ?'], '?', PIC)),
+      LS('🌻', 'ផ្នែករុក្ខជាតិ', ...both(PARTS, '«@» ធ្វើអ្វី?', 'ផ្នែកណា «@» ?'), ...cat(EATPART, EATQ)),
+      LS('🧼', 'អនាម័យ', ...cat(HYGIENE, ['ទម្លាប់ល្អ ?', 'ទម្លាប់មិនល្អ ?'], '«@» ?')),
+      LS('🥬', 'បន្លែ និងផ្លែឈើ', ...cat(EATPART, EATQ, '«@» ៖ ហូបផ្នែកណា?')),
+      LS('🪵', 'វត្ថុធ្វើពីអ្វី', ...cat(MATERIAL, ['ធ្វើពីឈើ ?', 'ធ្វើពីលោហៈ ?', 'ធ្វើពីកែវ ?', 'ធ្វើពីក្រណាត់ ?'], '«@» ?')),
+      LS('🌧️', 'រដូវ', ...cat(SEASON, ['រដូវវស្សា ?', 'រដូវប្រាំង ?'], '«@» ៖ រដូវណា?'))],
+  3: [LS('🧊', 'រឹង រាវ ឧស្ម័ន', ...cat(STATES, STATEQ, '«@» ស្ថិតក្នុងសភាពអ្វី?'), ask(CHANGE, 0, 1, '«@» ជាការប្ដូរពីអ្វី?')),
+      LS('🍚', 'ក្រុមអាហារ', ...cat(FOODG, FOODQ, '«@» ជួយអ្វីខ្លាំងជាងគេ?')),
+      LS('🐄', 'សត្វស៊ីអ្វី', ...cat(DIET, ['សត្វណាស៊ីតែរុក្ខជាតិ?', 'សត្វណាស៊ីសាច់?', 'មួយណាស៊ីទាំងរុក្ខជាតិ និងសាច់?'], '«@» ស៊ីអ្វី?')),
+      LS('🦋', 'វដ្តជីវិត', cycleQ),
+      LS('🌿', 'មុខងាររុក្ខជាតិ', ...both(PARTS, '«@» មានមុខងារអ្វី?', 'ផ្នែកណាមានមុខងារ «@» ?'), ...cat(EATPART, EATQ, '«@» ៖ ហូបផ្នែកណា?')),
+      LS('💡', 'ប្រភពពន្លឺ', ...cat(LIGHT, ['អ្វីជាប្រភពពន្លឺ?', 'អ្វីមិនមែនជាប្រភពពន្លឺ?'], '«@» ជាប្រភពពន្លឺឬទេ?'))],
+  4: [LS('🦎', 'ប្រភេទសត្វ', ...cat(CLASSES, CLASSES.map(c => `សត្វណាជា${c[0]}?`), '«@» ជាសត្វប្រភេទអ្វី?')),
+      LS('💧', 'វដ្តទឹក', ...both(WATER, '«@» ហៅថាអ្វី?', '«@» គឺជាអ្វី?'), ...cat(STATES, STATEQ, '«@» ស្ថិតក្នុងសភាពអ្វី?')),
+      LS('🫀', 'សរីរាង្គ', ...both(ORGAN, '«@» មានមុខងារអ្វី?', 'អ្វីមានមុខងារ «@» ?')),
+      LS('🧲', 'មេដែក', ...cat(MAGNET, ['មេដែកស្រូបវត្ថុណា?', 'មេដែកមិនស្រូបវត្ថុណា?'], '«@» ៖ មេដែកស្រូបឬទេ?')),
+      LS('🚰', 'ទឹកស្អាត', ...cat(WATERSAFE, ['សកម្មភាពណាជួយឱ្យទឹកស្អាត?', 'សកម្មភាពណាធ្វើឱ្យទឹកកខ្វក់?'], '«@» ៖ ផលចំពោះទឹក?')),
+      LS('🌍', 'បរិស្ថាន', ...cat(ENV, ENVQ, '«@» ៖ ផលចំពោះបរិស្ថាន?'))],
+  5: [LS('🫁', 'ប្រព័ន្ធក្នុងរាងកាយ', ...cat(SYSTEM, SYSTEM.map(c => `សរីរាង្គណាស្ថិតក្នុង${c[0]}?`), '«@» ស្ថិតក្នុងប្រព័ន្ធណា?')),
+      LS('⚡', 'ប្រភពថាមពល', ...cat(ENERGY, ['ណាជាថាមពលកើតឡើងវិញ?', 'ណាជាថាមពលមិនកើតឡើងវិញ?'], '«@» ជាថាមពលប្រភេទណា?')),
+      LS('🪐', 'ប្រព័ន្ធព្រះអាទិត្យ', facts(PFACT), ...order(PLANETS, { next: 'រាប់ពីព្រះអាទិត្យ ៖ បន្ទាប់ពីភព «@» ?', prev: 'រាប់ពីព្រះអាទិត្យ ៖ មុនភព «@» ?' }).slice(0, 2)),
+      LS('🧂', 'ការរលាយ', ...cat(MIX, ['អ្វីរលាយក្នុងទឹក?', 'អ្វីមិនរលាយក្នុងទឹក?'], '«@» ៖ រលាយក្នុងទឹកឬទេ?')),
+      LS('🦟', 'ជំងឺ និងការការពារ', facts(DISEASE), ...cat(HYGIENE, ['ទម្លាប់ណាជួយការពារជំងឺ?', 'ទម្លាប់ណានាំឱ្យកើតជំងឺ?'], '«@» ?')),
+      LS('🫀', 'សរីរាង្គ និងមុខងារ', ...both(ORGAN, '«@» មានមុខងារអ្វី?', 'អ្វីមានមុខងារ «@» ?'))],
+  6: [LS('🔬', 'កោសិកា', ...both(CELL, '«@» មានតួនាទីអ្វី?', 'អ្វីមានតួនាទី «@» ?'), facts(CELLF)),
+      LS('🍃', 'រស្មីសំយោគ', facts(PHOTO), ...both(PARTS, '«@» មានមុខងារអ្វី?', 'ផ្នែកណាមានមុខងារ «@» ?')),
+      LS('🔌', 'អគ្គិសនី', ...cat(CONDUCT, ['អ្វីចម្លងអគ្គិសនី?', 'អ្វីមិនចម្លងអគ្គិសនី?'], '«@» ចម្លងអគ្គិសនីឬទេ?'), ...cat(SAFEE, ['ទង្វើណាមានសុវត្ថិភាព?', 'ទង្វើណាគ្រោះថ្នាក់?'], '«@» ជាទង្វើបែបណា?')),
+      LS('♻️', 'បរិស្ថាន', ...cat(ENV, ENVQ, '«@» ៖ ផលចំពោះបរិស្ថាន?')),
+      LS('🌙', 'ផែនដី និងអវកាស', facts(SKY), facts(PFACT)),
+      LS('🥗', 'អាហារូបត្ថម្ភ', ...both(VITAMIN, '«@» ជួយអ្វី?', 'អ្វី «@» ?'), ...cat(FOODG, FOODQ, '«@» ជួយអ្វីខ្លាំងជាងគេ?'))]
+};
+
+})();
+const SOC = (() => {
+/* ===================== សិក្សាសង្គម ===================== */
+const FAM = rows(`👨=ឪពុក; 👩=ម្ដាយ; 👴=ជីតា; 👵=ជីដូន; 👦=ក្មេងប្រុស; 👧=ក្មេងស្រី; 👶=ទារក`);
+const FAMF = `ឪពុករបស់ឪពុក ? | 👴 | 👶 | 👧
+ម្ដាយរបស់ម្ដាយ ? | 👵 | 👦 | 👨
+អ្នកណាតូចជាងគេ ? | 👶 | 👨 | 👵
+ប្រពន្ធរបស់ជីតា ? | 👵 | 👧 | 👶
+ប្ដីរបស់ម្ដាយ ? | 👨 | 👵 | 👶
+កូនស្រី ? | 👧 | 👴 | 👨
+កូនប្រុស ? | 👦 | 👵 | 👩
+ប្អូនពៅក្នុងអង្រឹង ? | 👶 | 👨 | 👴
+ស្វាមីរបស់ជីដូន ? | 👴 | 👦 | 👧
+ម្ដាយរបស់កូន ? | 👩 | 👨 | 👴`;
+const MANNER = [['👍 ល្អ', ['🙏 សំពះគ្រូ', '🧹 បោសសម្អាត', '🗑️ ដាក់សំរាមក្នុងធុង', '🤝 ជួយមិត្ត', '📖 ខំរៀន', '💧 សន្សំទឹក', '🧼 លាងដៃ', '🌱 ដាំកូនឈើ', '😊 ញញឹមរាក់ទាក់', '🙇 គោរពចាស់ទុំ']], ['👎 មិនល្អ', ['👊 វាយមិត្ត', '😡 ជេរគេ', '🍬 បោះសំរាមចោល', '🌳 កាច់មែកឈើ', '✏️ គូសជញ្ជាំង', '📱 លេងក្នុងម៉ោងរៀន', '💧 ទុកទឹកហូរចោល', '🎒 យករបស់គេ', '🤥 និយាយកុហក', '🪨 គប់ដុំថ្ម']]];
+function figLight(on) { const C = { r: '#e0362f', y: '#f5c12e', g: '#2bb257' }; let s = rect(30, 5, 80, 190, '#22262e', '#000', 3, 16);
+  ['r', 'y', 'g'].forEach((k, i) => { s += circ(70, 40 + i * 60, 24, on === k ? C[k] : '#4b5058', 'none', 0); }); return svg(140, 200, s); }
+const TRAFFIC = [['r', '🛑 ឈប់'], ['y', '⚠️ ប្រយ័ត្ន'], ['g', '🚶 ទៅបាន']];
+const lightQ = () => { const [k, a] = pick(TRAFFIC); return KQ('?', a, TRAFFIC.filter(t => t[0] !== k).map(t => t[1]), { fig: figLight(k), key: 'tl' + k }); };
+const lightQ2 = () => { const [k, a] = pick(TRAFFIC); return KQ(`${a} ?`, figLight(k).replace('width="140" height="200"', 'width="45" height="64"'), TRAFFIC.filter(t => t[0] !== k).map(t => figLight(t[0]).replace('width="140" height="200"', 'width="45" height="64"')), { key: 'tl2' + k }); };
+const ROADF = `ឆ្លងផ្លូវ ? | 🦓 គំនូសឆ្លងផ្លូវ | 🏃 រត់កាត់ឡាន | 🙈 បិទភ្នែក
+ជិះម៉ូតូ ? | ⛑️ ពាក់មួកសុវត្ថិភាព | 🧢 ពាក់មួកកន្តិប | 📱 លេងទូរសព្ទ
+លេងបាល់នៅណា ? | 🏟️ ទីលាន | 🛣️ លើផ្លូវ | 🅿️ ក្រោមឡាន
+ដើរលើផ្លូវ ? | ⬅️ ដើរតាមគែមផ្លូវ | ⬆️ ដើរកណ្ដាលផ្លូវ | 🛌 អង្គុយលើផ្លូវ
+ជិះឡាន ? | 💺 ពាក់ខ្សែក្រវាត់ | 🙆 លូកក្បាលចេញក្រៅ | 🤸 លោតក្នុងឡាន
+ឃើញភ្លើងក្រហម ? | 🛑 ឈប់ | 🏃 រត់ | 🚴 ជិះលឿន
+ឃើញភ្លើងបៃតង ? | 🚶 ទៅបាន | 🛌 ដេក | 🛑 ឈប់ជារៀងរហូត
+ឃើញភ្លើងលឿង ? | ⚠️ ប្រយ័ត្ន | 🏎️ បង្កើនល្បឿន | 🙈 បិទភ្នែក
+មុនឆ្លងផ្លូវ ? | 👀 មើលឆ្វេងស្ដាំ | 📱 មើលទូរសព្ទ | 🏃 រត់ភ្លាម
+ពេលយប់ដើរលើផ្លូវ ? | 🔦 កាន់ពិល | 🕶️ ពាក់វ៉ែនតាខ្មៅ | 🛌 ដេកលើផ្លូវ
+ជិះកង់ ? | ➡️ ជិះខាងស្ដាំ | ⬅️ ជិះបញ្ច្រាស | 🙌 លែងដៃ
+ឡើងចុះឡាន ? | ✋ ចាំឡានឈប់សិន | 🏃 លោតពេលឡានរត់ | 🤸 ឡើងតាមបង្អួច
+ឆ្លងផ្លូវជាមួយក្មេងតូច ? | 🤝 ដឹកដៃ | 👋 ទុកចោល | 🏃 រត់មុន
+ក្បែរផ្លូវរថភ្លើង ? | 🚫 កុំលេង | ⚽ លេងបាល់ | 🛌 ដេក
+អ្នកបើកបរផឹកស្រា ? | 🚫 មិនត្រូវបើកបរ | 🏎️ បើកលឿន | 👍 បើកបានធម្មតា
+ជិះម៉ូតូបីនាក់លើស ? | 👎 គ្រោះថ្នាក់ | 👍 ល្អ | 😊 សុវត្ថិភាព
+ផ្លូវងងឹត ? | 💡 បើកភ្លើងកង់ | 🙈 បិទភ្នែក | 🏎️ ជិះលឿន
+រង់ចាំឡាននៅណា ? | 🚏 គែមផ្លូវ | 🛣️ កណ្ដាលផ្លូវ | 🌉 លើស្ពាន`;
+const JOBP = rows(`👨‍🏫=គ្រូបង្រៀន; 👨‍⚕️=គ្រូពេទ្យ; 👨‍🌾=កសិករ; 👨‍🍳=ចុងភៅ; 👮=ប៉ូលិស; 👨‍🚒=អ្នកពន្លត់អគ្គិភ័យ; 👨‍✈️=អ្នកបើកយន្តហោះ; 👷=ជាងសំណង់; 👨‍🎨=វិចិត្រករ; 🎤=អ្នកចម្រៀង; 👨‍🔧=ជាងម៉ាស៊ីន; 💂=ទាហាន`);
+const TOOL = rows(`👨‍🏫=📚; 👨‍⚕️=💉; 👨‍🌾=🌾; 👨‍🍳=🍳; 👮=🚓; 👨‍🚒=🚒; 👨‍✈️=✈️; 👷=🧱; 👨‍🎨=🎨; 👨‍🔧=🔧`);
+const VEHICLE = [['លើគោក', words2('🚗 🚌 🚲 🏍️ 🚚 🚑 🚂 🚜')], ['លើទឹក', words2('⛵ 🚤 🛶 🚢 ⛴️')], ['លើអាកាស', words2('✈️ 🚁 🚀 🎈 🛩️')]];
+const PLACEP = rows(`🏫=សាលារៀន; 🏥=មន្ទីរពេទ្យ; 🏦=ធនាគារ; 🏪=ហាង; 🌳=សួនច្បារ; ✈️=ព្រលានយន្តហោះ; 🏭=រោងចក្រ; 🛕=ប្រាសាទ; 🏠=ផ្ទះ; ⛽=ស្ថានីយសាំង; 🏨=សណ្ឋាគារ; 🏤=ប្រៃសណីយ៍`);
+const SCHOOLR = [['គួរធ្វើ', ['មកសាលាទាន់ពេល', 'ស្ដាប់គ្រូពន្យល់', 'ពាក់ឯកសណ្ឋាន', 'ថែរក្សាតុកៅអី', 'គោរពទង់ជាតិ', 'ជួយបោសសម្អាតថ្នាក់', 'ធ្វើកិច្ចការផ្ទះ', 'សុំច្បាប់ពេលឈប់', 'ចែករំលែកជាមួយមិត្ត', 'តម្រង់ជួរ']], ['មិនគួរធ្វើ', ['មកសាលាយឺត', 'គេចពីថ្នាក់', 'ឈ្លោះគ្នា', 'គូសលើតុ', 'បោះសំរាមក្នុងថ្នាក់', 'លួចចម្លងគេ', 'និយាយរំខានម៉ោងរៀន', 'បំផ្លាញផ្កា', 'ដណ្ដើមជួរគេ', 'ចំអកមិត្ត']]];
+const NATION = rows(`រាជធានី=ភ្នំពេញ; រូបិយវត្ថុ=រៀល; ភាសាផ្លូវការ=ភាសាខ្មែរ; ភ្លេងជាតិ=នគររាជ; ប្រាសាទលើទង់ជាតិ=ប្រាសាទអង្គរវត្ត; ពាក្យស្លោក=ជាតិ សាសនា ព្រះមហាក្សត្រ; សាសនារបស់រដ្ឋ=ព្រះពុទ្ធសាសនា; ទិវាឯករាជ្យជាតិ=៩ វិច្ឆិកា`);
+const NATF = `ទង់ជាតិកម្ពុជាមានពណ៌អ្វីខ្លះ? | ខៀវ ក្រហម ស | បៃតង លឿង ស | ក្រហម លឿង ខ្មៅ | ស្វាយ ផ្កាឈូក ស
+ពណ៌អ្វីនៅកណ្ដាលទង់ជាតិ? | ក្រហម | ខៀវ | បៃតង | លឿង
+រូបអ្វីស្ថិតនៅកណ្ដាលទង់ជាតិ? | ប្រាសាទអង្គរវត្ត | ប្រាសាទបាយ័ន | ដើមត្នោត | ផ្កាឈូក
+ពេលគោរពទង់ជាតិ គួរធ្វើដូចម្ដេច? | ឈរត្រង់ស្ងៀមស្ងាត់ | អង្គុយលេង | រត់ទៅមក | និយាយគ្នា
+ពណ៌ប្រាសាទលើទង់ជាតិគឺអ្វី? | ស | ក្រហម | លឿង | បៃតង
+ក្រដាសប្រាក់កម្ពុជាគិតជាអ្វី? | រៀល | បាត | ដុង | គីប
+ប្រទេសកម្ពុជាមានព្រះមហាក្សត្រឬទេ? | មាន | គ្មាន | មានតែប្រធានាធិបតី | គ្មានប្រមុខ
+គេគោរពទង់ជាតិ ព្រមជាមួយការច្រៀងអ្វី? | ភ្លេងជាតិ | ចម្រៀងរាំវង់ | ចម្រៀងការ | ចម្រៀងបំពេ
+ពណ៌អ្វីនៅខាងលើ និងខាងក្រោមទង់ជាតិ? | ខៀវ | ក្រហម | ស | លឿង
+ជាតិ សាសនា និងអ្វីទៀត ជាពាក្យស្លោកជាតិ? | ព្រះមហាក្សត្រ | កងទ័ព | សាលារៀន | ប្រជាជន
+ប្រទេសរបស់យើងឈ្មោះអ្វី? | ព្រះរាជាណាចក្រកម្ពុជា | សាធារណរដ្ឋប្រជាមានិត | សហព័ន្ធកម្ពុជា | រដ្ឋកម្ពុជាសេរី`;
+const NSYM = rows(`សត្វជាតិ (ថនិកសត្វ)=គោព្រៃ; បក្សីជាតិ=ត្រយ៉ង; ត្រីជាតិ=ត្រីគល់រាំង; ល្មូនជាតិ=អណ្ដើកហ្លួង; ផ្កាជាតិ=ផ្ការំដួល; ផ្លែឈើជាតិ=ចេកពងមាន់; រុក្ខជាតិជាតិ (ដើមឈើជាតិ)=ដើមត្នោត`);
+const nsym = NSYM.map(([a, b]) => [a.replace('រុក្ខជាតិជាតិ (ដើមឈើជាតិ)', 'ដើមឈើជាតិ'), b]);
+const DAYS_IMP = rows(`ថ្ងៃទី៧ ខែមករា=ទិវាជ័យជម្នះលើរបបប្រល័យពូជសាសន៍; ថ្ងៃទី៨ ខែមីនា=ទិវាអន្តរជាតិនារី; ថ្ងៃទី១ ខែឧសភា=ទិវាពលកម្មអន្តរជាតិ; ថ្ងៃទី១៤ ខែឧសភា=ព្រះរាជពិធីបុណ្យចម្រើនព្រះជន្មព្រះមហាក្សត្រ; ថ្ងៃទី១ ខែមិថុនា=ទិវាកុមារអន្តរជាតិ; ថ្ងៃទី២៤ ខែកញ្ញា=ទិវាប្រកាសរដ្ឋធម្មនុញ្ញ; ថ្ងៃទី៥ ខែតុលា=ទិវាគ្រូបង្រៀន; ថ្ងៃទី២៩ ខែតុលា=ព្រះរាជពិធីគ្រងព្រះបរមរាជសម្បត្តិ; ថ្ងៃទី៩ ខែវិច្ឆិកា=ពិធីបុណ្យឯករាជ្យជាតិ; ថ្ងៃទី៥ ខែមិថុនា=ទិវាបរិស្ថានពិភពលោក; ថ្ងៃទី៧ ខែមេសា=ទិវាសុខភាពពិភពលោក; ថ្ងៃទី២២ ខែមីនា=ទិវាទឹកពិភពលោក`);
+const FESTF = `ពិធីបុណ្យចូលឆ្នាំខ្មែរធ្វើនៅខែអ្វី? | មេសា | មករា | សីហា | ធ្នូ
+បុណ្យអុំទូកច្រើនធ្វើនៅខែអ្វី? | វិច្ឆិកា | មេសា | មិថុនា | មីនា
+បុណ្យភ្ជុំបិណ្ឌ គេធ្វើដើម្បីអ្វី? | ឧទ្ទិសកុសលដល់បុព្វការីជន | ប្រណាំងទូក | ដាំស្រូវ | ទទួលឆ្នាំថ្មី
+គេលេងល្បែងប្រជាប្រិយ ដូចជាបោះអង្គុញ ក្នុងពិធីបុណ្យណា? | ចូលឆ្នាំខ្មែរ | ភ្ជុំបិណ្ឌ | ឯករាជ្យជាតិ | ទិវាគ្រូ
+បុណ្យអុំទូកមានសកម្មភាពអ្វី? | ប្រណាំងទូក | ភ្នំខ្សាច់ | បោះបាយបិណ្ឌ | ស្រង់ព្រះ
+ការពូនភ្នំខ្សាច់ ច្រើនធ្វើក្នុងបុណ្យណា? | ចូលឆ្នាំខ្មែរ | អុំទូក | ឯករាជ្យ | ភ្ជុំបិណ្ឌ
+ការបោះបាយបិណ្ឌធ្វើក្នុងបុណ្យណា? | ភ្ជុំបិណ្ឌ | អុំទូក | ចូលឆ្នាំ | ឯករាជ្យ
+ព្រះរាជពិធីច្រត់ព្រះនង្គ័ល ទាក់ទងនឹងអ្វី? | កសិកម្ម | ការនេសាទ | ការសាងសង់ | ការជួញដូរ`;
+function figCompass(hl) { let s = circ(110, 110, 80, '#fff', '#14325c', 4);
+  const P = { N: [110, 22, '110,40 100,110 120,110'], E: [200, 117, '180,110 110,100 110,120'], S: [110, 212, '110,180 100,110 120,110'], W: [20, 117, '40,110 110,100 110,120'] };
+  Object.entries(P).forEach(([k, v]) => { s += `<polygon points="${v[2]}" fill="${k === hl ? '#e0362f' : '#c7cfdb'}"/>`; });
+  s += tx(110, 22, 'ជើង', 18); return svg(220, 220, s); }
+const DIRS = [['N', 'ទិសខាងជើង'], ['E', 'ទិសខាងកើត'], ['S', 'ទិសខាងត្បូង'], ['W', 'ទិសខាងលិច']];
+const compassQ = () => { const [k, n] = pick(DIRS); return KQ('ព្រួញក្រហមចង្អុលទៅទិសណា?', n, DIRS.filter(d => d[0] !== k).map(d => d[1]), { fig: figCompass(k), key: 'dir' + k }); };
+const DIRF = `ព្រះអាទិត្យរះនៅទិសណា? | ទិសខាងកើត | ទិសខាងលិច | ទិសខាងជើង | ទិសខាងត្បូង
+ព្រះអាទិត្យលិចនៅទិសណា? | ទិសខាងលិច | ទិសខាងកើត | ទិសខាងជើង | ទិសខាងត្បូង
+ទិសផ្ទុយពីទិសខាងជើងគឺអ្វី? | ទិសខាងត្បូង | ទិសខាងកើត | ទិសខាងលិច | ទិសឦសាន
+ទិសផ្ទុយពីទិសខាងកើតគឺអ្វី? | ទិសខាងលិច | ទិសខាងត្បូង | ទិសខាងជើង | ទិសអាគ្នេយ៍
+ទិសនៅចន្លោះខាងជើង និងខាងកើតគឺអ្វី? | ទិសឦសាន | ទិសអាគ្នេយ៍ | ទិសនិរតី | ទិសពាយ័ព្យ
+ទិសនៅចន្លោះខាងត្បូង និងខាងកើតគឺអ្វី? | ទិសអាគ្នេយ៍ | ទិសឦសាន | ទិសនិរតី | ទិសពាយ័ព្យ
+ទិសនៅចន្លោះខាងត្បូង និងខាងលិចគឺអ្វី? | ទិសនិរតី | ទិសអាគ្នេយ៍ | ទិសឦសាន | ទិសពាយ័ព្យ
+ទិសនៅចន្លោះខាងជើង និងខាងលិចគឺអ្វី? | ទិសពាយ័ព្យ | ទិសនិរតី | ទិសអាគ្នេយ៍ | ទិសឦសាន
+ពេលឈរបែរមុខទៅទិសខាងកើត ដៃឆ្វេងចង្អុលទៅទិសណា? | ទិសខាងជើង | ទិសខាងត្បូង | ទិសខាងលិច | ទិសខាងកើត
+ពេលឈរបែរមុខទៅទិសខាងកើត ដៃស្ដាំចង្អុលទៅទិសណា? | ទិសខាងត្បូង | ទិសខាងជើង | ទិសខាងលិច | ទិសខាងកើត
+ឧបករណ៍អ្វីប្រើសម្រាប់រកទិស? | ត្រីវិស័យ | ជញ្ជីង | នាឡិកា | ទែម៉ូម៉ែត្រ
+ពេលឈរបែរមុខទៅទិសខាងកើត ខាងក្រោយយើងជាទិសអ្វី? | ទិសខាងលិច | ទិសខាងកើត | ទិសខាងជើង | ទិសខាងត្បូង
+ពេលឈរបែរមុខទៅទិសខាងជើង ដៃស្ដាំចង្អុលទៅទិសណា? | ទិសខាងកើត | ទិសខាងលិច | ទិសខាងត្បូង | ទិសខាងជើង
+ពេលឈរបែរមុខទៅទិសខាងជើង ដៃឆ្វេងចង្អុលទៅទិសណា? | ទិសខាងលិច | ទិសខាងកើត | ទិសខាងត្បូង | ទិសខាងជើង
+ពេលព្រឹក ស្រមោលរបស់យើងដួលទៅទិសណា? | ទិសខាងលិច | ទិសខាងកើត | ទិសខាងលើ | គ្មានស្រមោល
+ពេលល្ងាច ស្រមោលរបស់យើងដួលទៅទិសណា? | ទិសខាងកើត | ទិសខាងលិច | ទិសខាងលើ | គ្មានស្រមោល
+ទិសធំៗមានប៉ុន្មាន? | ៤ | ២ | ៣ | ១០
+នៅលើផែនទី ផ្នែកខាងលើជាទូទៅតំណាងទិសណា? | ទិសខាងជើង | ទិសខាងត្បូង | ទិសខាងកើត | ទិសខាងលិច
+នៅលើផែនទី ផ្នែកខាងស្ដាំជាទូទៅតំណាងទិសណា? | ទិសខាងកើត | ទិសខាងលិច | ទិសខាងជើង | ទិសខាងត្បូង
+នៅលើផែនទី ផ្នែកខាងក្រោមជាទូទៅតំណាងទិសណា? | ទិសខាងត្បូង | ទិសខាងជើង | ទិសខាងកើត | ទិសខាងលិច
+នៅលើផែនទី ផ្នែកខាងឆ្វេងជាទូទៅតំណាងទិសណា? | ទិសខាងលិច | ទិសខាងកើត | ទិសខាងជើង | ទិសខាងត្បូង`;
+const NEED = [['តម្រូវការចាំបាច់', ['បាយ', 'ទឹកស្អាត', 'សម្លៀកបំពាក់', 'ផ្ទះស្នាក់នៅ', 'ថ្នាំពេលឈឺ', 'ខ្យល់ដកដង្ហើម', 'ការអប់រំ', 'ការគេង']], ['គ្រាន់តែចង់បាន', ['ប្រដាប់ក្មេងលេង', 'ស្ករគ្រាប់', 'ហ្គេមទូរសព្ទ', 'ទឹកក្រូច', 'ស្បែកជើងម៉ូដថ្មី', 'ប៉េងប៉ោង', 'គ្រឿងអលង្ការ', 'នំខេក']]];
+const MONEYF = `អ្នកដែលយកប្រាក់ទៅទិញទំនិញ ហៅថាអ្វី? | អ្នកទិញ | អ្នកលក់ | អ្នកផលិត | អ្នកដឹក
+អ្នកដែលផ្ដល់ទំនិញដើម្បីបានប្រាក់ ហៅថាអ្វី? | អ្នកលក់ | អ្នកទិញ | អ្នកខ្ចី | អ្នកអាន
+ការទុកប្រាក់សម្រាប់ពេលក្រោយ ហៅថាអ្វី? | ការសន្សំ | ការចំណាយ | ការខ្ចី | ការបាត់
+គួររក្សាប្រាក់សន្សំនៅណាឱ្យសុវត្ថិភាព? | ធនាគារ ឬកូនជ្រូកសន្សំ | លើផ្លូវ | ក្នុងស្មៅ | លើតុហាង
+ទីកន្លែងដែលគេទិញលក់ទំនិញគឺអ្វី? | ផ្សារ | វត្ត | សាលារៀន | មន្ទីរពេទ្យ
+ប្រាក់ដែលចំណូលដកចំណាយនៅសល់ គេគួរធ្វើអ្វី? | សន្សំ | បោះចោល | ដុត | ទិញអ្វីក៏បាន
+មុនទិញអ្វីមួយ គួរធ្វើអ្វី? | គិតថាចាំបាច់ឬទេ | ទិញភ្លាម | ខ្ចីគេទិញ | ទិញច្រើនជាងត្រូវការ`;
+const CAPT = rows(`បន្ទាយមានជ័យ=ក្រុងសិរីសោភ័ណ; ឧត្តរមានជ័យ=ក្រុងសំរោង; រតនគិរី=ក្រុងបានលុង; មណ្ឌលគិរី=ក្រុងសែនមនោរម្យ; ត្បូងឃ្មុំ=ក្រុងសួង; តាកែវ=ក្រុងដូនកែវ; កណ្ដាល=ក្រុងតាខ្មៅ; កំពង់ធំ=ក្រុងស្ទឹងសែន; កំពង់ស្ពឺ=ក្រុងច្បារមន; កោះកុង=ក្រុងខេមរភូមិន្ទ`);
+const PROVS = [['ខេត្តរបស់កម្ពុជា', words2('បាត់ដំបង សៀមរាប កំពត តាកែវ ព្រៃវែង ស្វាយរៀង ក្រចេះ ពោធិ៍សាត់ ប៉ៃលិន កែប កំពង់ចាម ស្ទឹងត្រែង ព្រះវិហារ')], ['ប្រទេស', words2('ថៃ ឡាវ វៀតណាម ជប៉ុន ចិន ឥណ្ឌា បារាំង ម៉ាឡេស៊ី កូរ៉េ អូស្ត្រាលី')]];
+const GEO = `ទន្លេធំជាងគេដែលហូរកាត់កម្ពុជាគឺទន្លេអ្វី? | ទន្លេមេគង្គ | ទន្លេសេសាន | ទន្លេសាប | ស្ទឹងសង្កែ
+បឹងទឹកសាបធំជាងគេនៅកម្ពុជាគឺអ្វី? | បឹងទន្លេសាប | បឹងយក្សឡោម | បឹងត្របែក | បឹងកក់
+ភ្នំខ្ពស់ជាងគេនៅកម្ពុជាគឺភ្នំអ្វី? | ភ្នំឱរ៉ាល់ | ភ្នំគូលែន | ភ្នំបូកគោ | ភ្នំសំពៅ
+ប្រទេសណានៅភាគខាងជើងកម្ពុជា? | ឡាវ | វៀតណាម | ម៉ាឡេស៊ី | មីយ៉ាន់ម៉ា
+ប្រទេសណានៅភាគខាងកើតកម្ពុជា? | វៀតណាម | ថៃ | មីយ៉ាន់ម៉ា | ចិន
+ប្រទេសណានៅភាគខាងលិចកម្ពុជា? | ថៃ | វៀតណាម | ចិន | ហ្វីលីពីន
+ភាគនិរតីកម្ពុជាជាប់នឹងអ្វី? | ឈូងសមុទ្រថៃ | មហាសមុទ្រអាត្លង់ទិក | សមុទ្រក្រហម | បឹងទន្លេសាប
+ខេត្តណាជាខេត្តជាប់មាត់សមុទ្រ? | កំពត | សៀមរាប | រតនគិរី | ព្រៃវែង
+ប្រាសាទអង្គរវត្តស្ថិតនៅខេត្តណា? | សៀមរាប | បាត់ដំបង | កំពង់ធំ | ព្រះវិហារ
+ប្រាសាទព្រះវិហារស្ថិតនៅខេត្តណា? | ព្រះវិហារ | សៀមរាប | កំពង់ចាម | តាកែវ
+ប្រាសាទសំបូរព្រៃគុកស្ថិតនៅខេត្តណា? | កំពង់ធំ | សៀមរាប | ក្រចេះ | កណ្ដាល
+ម្រេចល្បីឈ្មោះរបស់កម្ពុជាមកពីខេត្តណា? | កំពត | ស្វាយរៀង | ឧត្តរមានជ័យ | ស្ទឹងត្រែង
+ខេត្តណាល្បីខាងត្បូងពេជ្រ និងត្បូងទទឹម? | ប៉ៃលិន | ព្រៃវែង | តាកែវ | កណ្ដាល
+កំពង់ផែសមុទ្រអន្តរជាតិធំរបស់កម្ពុជានៅខេត្តណា? | ព្រះសីហនុ | កែប | កោះកុង | កំពត
+ខេត្តបាត់ដំបងល្បីខាងផលិតផលអ្វី? | ស្រូវ | អំបិល | ត្បូងពេជ្រ | ម្រេច
+វិមានឯករាជ្យស្ថិតនៅទីណា? | រាជធានីភ្នំពេញ | សៀមរាប | បាត់ដំបង | កំពត
+កម្ពុជាមានរាជធានី និងខេត្តសរុបប៉ុន្មាន? | ២៥ | ១៩ | ២០ | ៣០
+រាជធានីរបស់កម្ពុជាគឺអ្វី? | ភ្នំពេញ | សៀមរាប | បាត់ដំបង | ព្រះសីហនុ
+ទន្លេណាដែលប្ដូរទិសហូរតាមរដូវ? | ទន្លេសាប | ទន្លេសេសាន | ទន្លេស្រែពក | ទន្លេសេកុង
+នៅភ្នំពេញ ទន្លេជួបគ្នាកន្លែងហៅថាអ្វី? | ចតុមុខ | គូលែន | បូកគោ | អូរស្មាច់
+ភ្នំគូលែនស្ថិតនៅខេត្តណា? | សៀមរាប | កំពត | តាកែវ | ស្វាយរៀង
+ភ្នំបូកគោស្ថិតនៅខេត្តណា? | កំពត | រតនគិរី | កំពង់ចាម | បាត់ដំបង
+បឹងយក្សឡោមស្ថិតនៅខេត្តណា? | រតនគិរី | កំពត | ព្រៃវែង | កែប
+ផ្សោតទន្លេមេគង្គគេអាចមើលឃើញនៅខេត្តណា? | ក្រចេះ | ព្រះសីហនុ | កណ្ដាល | ប៉ៃលិន
+រដូវវស្សានៅកម្ពុជាជាទូទៅមានអ្វីច្រើន? | ភ្លៀង | ព្រិល | ខ្យល់ក្ដៅស្ងួត | ទឹកកក`;
+const RIGHTS = [['សិទ្ធិកុមារ', ['ទទួលបានការអប់រំ', 'ទទួលបានអាហារគ្រប់គ្រាន់', 'ទទួលបានការថែទាំសុខភាព', 'លេង និងសម្រាក', 'មានឈ្មោះ និងសញ្ជាតិ', 'បានការការពារពីគ្រោះថ្នាក់', 'បញ្ចេញមតិ', 'រស់នៅជាមួយគ្រួសារ']], ['ភារកិច្ចកុមារ', ['ខំប្រឹងរៀនសូត្រ', 'គោរពឪពុកម្ដាយ', 'ជួយការងារផ្ទះតាមកម្លាំង', 'គោរពវិន័យសាលា', 'រក្សាអនាម័យ', 'គោរពសិទ្ធិអ្នកដទៃ', 'ថែរក្សាទ្រព្យសាធារណៈ', 'គោរពច្បាប់ចរាចរណ៍']]];
+const HIST = `អ្នកណាសាងសង់ប្រាសាទអង្គរវត្ត? | ព្រះបាទសូរ្យវរ្ម័នទី២ | ព្រះបាទជ័យវរ្ម័នទី៧ | ព្រះបាទជ័យវរ្ម័នទី២ | ព្រះបាទយសោវរ្ម័នទី១
+អ្នកណាកសាងប្រាសាទបាយ័ន និងអង្គរធំ? | ព្រះបាទជ័យវរ្ម័នទី៧ | ព្រះបាទសូរ្យវរ្ម័នទី២ | ព្រះបាទជ័យវរ្ម័នទី២ | ព្រះបាទឥន្ទ្រវរ្ម័នទី១
+ក្នុងឆ្នាំ៨០២ ស្ដេចអង្គណាប្រកាសឯករាជ្យនៅភ្នំគូលែន? | ព្រះបាទជ័យវរ្ម័នទី២ | ព្រះបាទជ័យវរ្ម័នទី៧ | ព្រះបាទសូរ្យវរ្ម័នទី១ | ព្រះបាទរាជេន្ទ្រវរ្ម័ន
+ប្រាសាទអង្គរវត្តសាងសង់នៅសតវត្សទីប៉ុន្មាន? | ទី១២ | ទី៦ | ទី១៨ | ទី២០
+អាណាចក្រណាកើតមុនគេ? | ហ្វូណន | ចេនឡា | អង្គរ | សម័យលង្វែក
+បន្ទាប់ពីសម័យហ្វូណន គឺសម័យអ្វី? | ចេនឡា | អង្គរ | ឧដុង្គ | ចតុមុខ
+បន្ទាប់ពីសម័យចេនឡា គឺសម័យអ្វី? | អង្គរ | ហ្វូណន | ឧដុង្គ | អាណានិគម
+កម្ពុជាបានឯករាជ្យពីបារាំងនៅឆ្នាំណា? | ១៩៥៣ | ១៨៦៣ | ១៩៧៩ | ១៩៩៣
+កម្ពុជាចុះសន្ធិសញ្ញាអាណាព្យាបាលបារាំងនៅឆ្នាំណា? | ១៨៦៣ | ១៩៥៣ | ១៧៨៩ | ១៩៤៥
+ព្រះមហាក្សត្រដែលដឹកនាំទាមទារឯករាជ្យពីបារាំងគឺអង្គណា? | ព្រះបាទនរោត្តម សីហនុ | ព្រះបាទនរោត្តម | ព្រះបាទស៊ីសុវត្ថិ | ព្រះបាទអង្គឌួង
+ប្រាសាទភ្នំបាខែង និងទីក្រុងយសោធរបុរៈ កសាងក្នុងរជ្ជកាលណា? | ព្រះបាទយសោវរ្ម័នទី១ | ព្រះបាទជ័យវរ្ម័នទី៧ | ព្រះបាទសូរ្យវរ្ម័នទី២ | ព្រះបាទជ័យវរ្ម័នទី២
+ព្រះបាទជ័យវរ្ម័នទី៧ ល្បីខាងសាងសង់អ្វីសម្រាប់ប្រជាជន? | មន្ទីរពេទ្យ និងផ្ទះសំណាក់ | ផ្លូវដែក | ព្រលានយន្តហោះ | រោងចក្រអគ្គិសនី
+រដ្ឋធម្មនុញ្ញបច្ចុប្បន្នប្រកាសឱ្យប្រើនៅឆ្នាំណា? | ១៩៩៣ | ១៩៥៣ | ១៩៧៩ | ២០០៤
+ប្រាសាទតូចៗសម័យមុនអង្គរ នៅសំបូរព្រៃគុក ស្ថិតក្នុងសម័យអ្វី? | ចេនឡា | អង្គរ | ឧដុង្គ | លង្វែក
+រាជធានីសម័យអង្គរស្ថិតនៅក្បែរខេត្តណាបច្ចុប្បន្ន? | សៀមរាប | កំពត | ព្រៃវែង | ក្រចេះ
+ប្រាសាទអង្គរវត្តសាងសង់ឡើងដំបូងដើម្បីឧទ្ទិសដល់អ្វី? | ព្រះវិស្ណុ | ព្រះច័ន្ទ | ព្រះភូមិ | នាគ
+ប្រាសាទបាយ័នល្បីដោយសារអ្វី? | មុខធំៗលើកំពូលប្រាសាទ | ជញ្ជាំងមាស | ដំបូលក្បឿង | ស្ពានដែក
+បារាយណ៍សម័យអង្គរប្រើសម្រាប់អ្វីជាសំខាន់? | ស្តុកទឹក | ដាក់កប៉ាល់ចម្បាំង | ចិញ្ចឹមដំរី | លក់ដូរ
+ចម្លាក់ «កូរសមុទ្រទឹកដោះ» ដ៏ធំ និងល្បីជាងគេ នៅប្រាសាទណា? | អង្គរវត្ត | បាគង | តាព្រហ្ម | ភ្នំបាខែង`;
+const ASEAN = rows(`កម្ពុជា=ភ្នំពេញ; ថៃ=បាងកក; ឡាវ=វៀងចន្ទន៍; វៀតណាម=ហាណូយ; ម៉ាឡេស៊ី=គូឡាឡាំពួរ; ឥណ្ឌូណេស៊ី=ហ្សាកាតា; ហ្វីលីពីន=ម៉ានីល; មីយ៉ាន់ម៉ា=ណៃពិដោ; ព្រុយណេ=បន្ទាសេរីបេហ្គាវ៉ាន់; ទីម័រខាងកើត=ឌីលី; សិង្ហបុរី=ទីក្រុងសិង្ហបុរី`);
+const ASEANF = `សមាគមអាស៊ានបង្កើតឡើងនៅឆ្នាំណា? | ១៩៦៧ | ១៩៤៥ | ១៩៩៩ | ២០០៥
+កម្ពុជាចូលជាសមាជិកអាស៊ាននៅឆ្នាំណា? | ១៩៩៩ | ១៩៦៧ | ១៩៥៥ | ២០១២
+បច្ចុប្បន្នអាស៊ានមានសមាជិកប៉ុន្មានប្រទេស? | ១១ | ៥ | ៨ | ១៥
+កម្ពុជាចូលជាសមាជិកអង្គការសហប្រជាជាតិនៅឆ្នាំណា? | ១៩៥៥ | ១៩៦៧ | ១៩៩៩ | ១៩៤៥
+ប្រទេសណាមិនមែនជាសមាជិកអាស៊ាន? | ជប៉ុន | ឡាវ | ព្រុយណេ | មីយ៉ាន់ម៉ា
+និមិត្តសញ្ញាអាស៊ានមានបាច់អ្វី? | បាច់ស្រូវ | បាច់ផ្កា | បាច់ឫស្សី | បាច់ស្លឹកចេក`;
+const GOV = rows(`អំណាចនីតិប្បញ្ញត្តិ=ធ្វើច្បាប់; អំណាចនីតិប្រតិបត្តិ=អនុវត្តច្បាប់; អំណាចតុលាការ=កាត់ក្ដី; រដ្ឋសភា=ស្ថាប័នអនុម័តច្បាប់; រាជរដ្ឋាភិបាល=ស្ថាប័នដឹកនាំអនុវត្តគោលនយោបាយ; តុលាការ=ស្ថាប័នវិនិច្ឆ័យក្ដី; រដ្ឋធម្មនុញ្ញ=ច្បាប់កំពូលរបស់ប្រទេស; ការបោះឆ្នោត=របៀបដែលពលរដ្ឋជ្រើសតំណាង`);
+const CITIZEN = [['ពលរដ្ឋល្អ', ['គោរពច្បាប់', 'បង់ពន្ធ', 'ការពារបរិស្ថាន', 'គោរពសិទ្ធិអ្នកដទៃ', 'ចូលរួមបោះឆ្នោត', 'ថែរក្សាទ្រព្យសាធារណៈ', 'ជួយអ្នកជួបការលំបាក', 'ថែរក្សាបេតិកភណ្ឌជាតិ']], ['ទង្វើខុស', ['បំផ្លាញប្រាសាទបុរាណ', 'កាប់ព្រៃខុសច្បាប់', 'ស៊ីសំណូក', 'លួចទ្រព្យគេ', 'បំពានច្បាប់ចរាចរណ៍', 'រើសអើងអ្នកដទៃ', 'ក្លែងបន្លំឯកសារ', 'បោះសំរាមទីសាធារណៈ']]];
+const CONT_ = `ទ្វីបណាធំជាងគេលើពិភពលោក? | អាស៊ី | អាហ្វ្រិក | អឺរ៉ុប | អូសេអានី
+មហាសមុទ្រណាធំជាងគេ? | ប៉ាស៊ីហ្វិក | អាត្លង់ទិក | ឥណ្ឌា | អាកទិក
+ប្រទេសកម្ពុជាស្ថិតនៅទ្វីបណា? | អាស៊ី | អឺរ៉ុប | អាហ្វ្រិក | អាមេរិក
+ទ្វីបណាតូចជាងគេ? | អូសេអានី | អាស៊ី | អាហ្វ្រិក | អាមេរិកខាងជើង
+ទ្វីបណាត្រជាក់ជាងគេ និងគ្របដោយទឹកកក? | អង់តាក់ទិក | អាហ្វ្រិក | អាស៊ី | អាមេរិកខាងត្បូង
+វាលខ្សាច់សាហារ៉ានៅទ្វីបណា? | អាហ្វ្រិក | អឺរ៉ុប | អង់តាក់ទិក | អាមេរិកខាងជើង
+ទន្លេអាម៉ាហ្សូននៅទ្វីបណា? | អាមេរិកខាងត្បូង | អាស៊ី | អឺរ៉ុប | អាហ្វ្រិក
+ភ្នំអេវើរ៉េសនៅទ្វីបណា? | អាស៊ី | អាហ្វ្រិក | អឺរ៉ុប | អូសេអានី
+មហាសមុទ្រណាតូចជាងគេ? | អាកទិក | ប៉ាស៊ីហ្វិក | អាត្លង់ទិក | ឥណ្ឌា
+លើពិភពលោកមានមហាសមុទ្រឥណ្ឌា ប៉ាស៊ីហ្វិក អាកទិក និងមួយទៀតគឺអ្វី? (មិនរាប់មហាសមុទ្រខាងត្បូង) | អាត្លង់ទិក | សាហារ៉ា | មេគង្គ | ហិមាល័យ`;
+const COUNTRY = [['អាស៊ី', words2('កម្ពុជា ចិន ជប៉ុន ឥណ្ឌា ថៃ ឡាវ វៀតណាម')], ['អឺរ៉ុប', words2('បារាំង អាល្លឺម៉ង់ អ៊ីតាលី អេស្ប៉ាញ ព័រទុយហ្គាល់')], ['អាហ្វ្រិក', words2('អេហ្ស៊ីប កេនយ៉ា នីហ្សេរីយ៉ា អេត្យូពី')], ['អាមេរិក', words2('ប្រេស៊ីល កាណាដា ម៉ិកស៊ិក អាហ្សង់ទីន')]];
+const WCAP = rows(`ជប៉ុន=តូក្យូ; ចិន=ប៉េកាំង; កូរ៉េខាងត្បូង=សេអ៊ូល; ឥណ្ឌា=ញូវដេលី; បារាំង=ប៉ារីស; អង់គ្លេស=ឡុងដ៍; អាល្លឺម៉ង់=ប៊ែរឡាំង; អ៊ីតាលី=រ៉ូម; រុស្ស៊ី=ម៉ូស្គូ; អេហ្ស៊ីប=គែរ; សហរដ្ឋអាមេរិក=វ៉ាស៊ីនតោន; អូស្ត្រាលី=កង់បេរ៉ា; កាណាដា=អូតាវ៉ា`);
+const HERIT = `ប្រាសាទណាចុះក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោកនៅឆ្នាំ២០០៨? | ប្រាសាទព្រះវិហារ | អង្គរវត្ត | ប្រាសាទបាណន់ | ភ្នំជីសូរ
+រមណីយដ្ឋានអង្គរចុះក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោកនៅឆ្នាំណា? | ១៩៩២ | ១៩៥៣ | ២០០៨ | ២០១៧
+សំបូរព្រៃគុកចុះក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោកនៅឆ្នាំណា? | ២០១៧ | ១៩៩២ | ២០០៨ | ១៩៩៩
+អង្គការណាទទួលស្គាល់បេតិកភណ្ឌពិភពលោក? | យូណេស្កូ | អង្គការសុខភាពពិភពលោក | អាស៊ាន | ធនាគារពិភពលោក
+មួយណាជាបេតិកភណ្ឌអរូបីរបស់ខ្មែរ? | របាំព្រះរាជទ្រព្យ | អង្គរវត្ត | ប្រាសាទព្រះវិហារ | វិមានឯករាជ្យ
+មួយណាជាល្ខោនខ្មែរដែលចុះបញ្ជីបេតិកភណ្ឌអរូបី? | ល្ខោនខោល | ល្ខោនអូប៉េរ៉ា | ភាពយន្ត | ល្ខោនកាបូគី
+មួយណាជាបេតិកភណ្ឌរូបី? | ប្រាសាទបុរាណ | ចម្រៀង | របាំ | រឿងនិទាន
+យើងគួរធ្វើអ្វីចំពោះប្រាសាទបុរាណ? | ថែរក្សាការពារ | គូសសរសេរលើថ្ម | គាស់យកថ្ម | បោះសំរាម`;
+
+return {
+  1: [LS('👪', 'គ្រួសារ', ask(FAM, 0, 1, '?', { fig: e => figBig(e) }), ask(FAM, 1, 0, '@ ?'), facts(FAMF)),
+      LS('😊', 'ទម្លាប់ល្អ', ...cat(MANNER, ['👍 ល្អ ?', '👎 មិនល្អ ?'], '@ ?')),
+      LS('🚦', 'ចរាចរណ៍', lightQ, lightQ2, facts(ROADF)),
+      LS('👷', 'មុខរបរ', ask(JOBP, 0, 1, '?', { fig: e => figBig(e) }), ask(JOBP, 1, 0, '@ ?'), ask(TOOL, 0, 1, '➡ ?', { fig: e => figBig(e) })),
+      LS('🚗', 'យានជំនិះ', ...cat(VEHICLE, ['លើគោក ?', 'លើទឹក ?', 'លើអាកាស ?'], '?', { fig: m => figBig(m) })),
+      LS('🏫', 'ទីកន្លែង', ask(PLACEP, 0, 1, '?', { fig: e => figBig(e) }), ask(PLACEP, 1, 0, '@ ?'))],
+  2: [LS('🏫', 'វិន័យសាលា', ...cat(SCHOOLR, ['គួរធ្វើ ?', 'មិនគួរធ្វើ ?'], '«@» ?')),
+      LS('🧰', 'មុខរបរ និងឧបករណ៍', ...both(TOOL, '@ ➡ ?', '@ ➡ ?'), ask(JOBP, 0, 1, '?', { fig: e => figBig(e) })),
+      LS('⛵', 'យានជំនិះ', ...cat(VEHICLE, ['ធ្វើដំណើរលើគោក ?', 'ធ្វើដំណើរលើទឹក ?', 'ធ្វើដំណើរលើអាកាស ?'], '?', { fig: m => figBig(m) })),
+      LS('🚦', 'សុវត្ថិភាពផ្លូវ', lightQ, lightQ2, facts(ROADF), ...cat(MANNER, ['👍 ល្អ ?', '👎 មិនល្អ ?'])),
+      LS('🇰🇭', 'ប្រទេសខ្ញុំ', ...both(NATION, '«@» ?', '«@» ជាអ្វី?'), facts(NATF)),
+      LS('🛒', 'ចាំបាច់ ឬចង់បាន', ...cat(NEED, ['ចាំបាច់ ?', 'គ្រាន់តែចង់បាន ?'], '«@» ?'))],
+  3: [LS('🇰🇭', 'និមិត្តរូបជាតិ', ...both(nsym, '«@» របស់កម្ពុជាគឺអ្វី?', '«@» ជាអ្វី?'), facts(NATF)),
+      LS('🎊', 'បុណ្យ និងថ្ងៃសំខាន់', facts(FESTF), ...both(DAYS_IMP.slice(0, 9), '«@» ជាថ្ងៃអ្វី?', '«@» ត្រូវនឹងថ្ងៃណា?')),
+      LS('🧭', 'ទិស', compassQ, facts(DIRF)),
+      LS('💰', 'ការទិញ លក់ និងសន្សំ', ...cat(NEED, ['អ្វីជាតម្រូវការចាំបាច់?', 'អ្វីដែលគ្រាន់តែចង់បាន?'], '«@» ?'), facts(MONEYF)),
+      LS('👶', 'សិទ្ធិ និងភារកិច្ច', ...cat(RIGHTS, ['មួយណាជាសិទ្ធិកុមារ?', 'មួយណាជាភារកិច្ចកុមារ?'], '«@» ជាអ្វី?')),
+      LS('🗺️', 'ខេត្ត ឬប្រទេស', ...cat(PROVS, ['មួយណាជាខេត្តរបស់កម្ពុជា?', 'មួយណាជាប្រទេស?'], '«@» ជាអ្វី?'))],
+  4: [LS('🗺️', 'ខេត្ត និងទីរួមខេត្ត', ...both(CAPT, 'ទីរួមខេត្ត«@» គឺក្រុងអ្វី?', '«@» ជាទីរួមខេត្តរបស់ខេត្តណា?'), facts(GEO.split('\n').filter(l => l.includes('ខេត្ត') && !l.includes('សរុប')).join('\n'))),
+      LS('⛰️', 'ភូមិសាស្ត្រកម្ពុជា', facts(GEO)),
+      LS('🎊', 'ទិវាសំខាន់ៗ', ...both(DAYS_IMP, '«@» ជាថ្ងៃអ្វី?', '«@» ត្រូវនឹងថ្ងៃណា?'), facts(FESTF)),
+      LS('🛕', 'ប្រវត្តិសាស្ត្រខ្មែរ', facts(HIST.split('\n').slice(0, 8).join('\n') + '\n' + HERIT.split('\n').slice(0, 4).join('\n') + '\n' + GEO.split('\n').slice(8, 11).join('\n') + '\n' + NATF.split('\n').slice(0, 3).join('\n') + '\n' + FESTF)),
+      LS('👶', 'សិទ្ធិ និងភារកិច្ច', ...cat(RIGHTS, ['មួយណាជាសិទ្ធិកុមារ?', 'មួយណាជាភារកិច្ចកុមារ?'], '«@» ជាអ្វី?')),
+      LS('🇰🇭', 'និមិត្តរូបជាតិ', ...both(nsym.concat(NATION), '«@» របស់កម្ពុជាគឺអ្វី?', '«@» ជាអ្វី?'))],
+  5: [LS('🌏', 'ប្រទេសអាស៊ាន', ...both(ASEAN.slice(0, 10), 'រាជធានីនៃប្រទេស«@» គឺអ្វី?', '«@» ជារាជធានីរបស់ប្រទេសណា?'), facts(ASEANF)),
+      LS('🛕', 'សម័យអង្គរ', facts(HIST), facts(HERIT)),
+      LS('⛰️', 'ភូមិសាស្ត្រកម្ពុជា', facts(GEO), ...both(CAPT, 'ទីរួមខេត្ត«@» គឺក្រុងអ្វី?', '«@» ជាទីរួមខេត្តរបស់ខេត្តណា?')),
+      LS('⚖️', 'រដ្ឋ និងច្បាប់', ...both(GOV, '«@» មានន័យថាអ្វី?', '«@» ត្រូវនឹងពាក្យណា?'), ...cat(CITIZEN, ['ទង្វើណារបស់ពលរដ្ឋល្អ?', 'មួយណាជាទង្វើខុស?'])),
+      LS('🤝', 'ពលរដ្ឋល្អ', ...cat(CITIZEN, ['ទង្វើណារបស់ពលរដ្ឋល្អ?', 'មួយណាជាទង្វើខុស?'], '«@» ជាអ្វី?')),
+      LS('🧭', 'ទិស និងផែនទី', compassQ, facts(DIRF), facts(GEO.split('\n').slice(3, 8).join('\n')))],
+  6: [LS('🌍', 'ទ្វីប និងមហាសមុទ្រ', facts(CONT_), ...cat(COUNTRY, COUNTRY.map(c => `ប្រទេសណានៅទ្វីប${c[0]}?`), 'ប្រទេស«@» នៅទ្វីបណា?')),
+      LS('🏙️', 'រាជធានីលើពិភពលោក', ...both(WCAP, 'រាជធានីនៃប្រទេស«@» គឺអ្វី?', '«@» ជារាជធានីរបស់ប្រទេសណា?')),
+      LS('🛕', 'ប្រវត្តិសាស្ត្រខ្មែរ', facts(HIST), facts(HERIT)),
+      LS('⚖️', 'អំណាចរដ្ឋ', ...both(GOV, '«@» មានន័យថាអ្វី?', '«@» ត្រូវនឹងពាក្យណា?'), ...cat(CITIZEN, ['ទង្វើណារបស់ពលរដ្ឋល្អ?', 'មួយណាជាទង្វើខុស?'], '«@» ជាអ្វី?')),
+      LS('🌏', 'អាស៊ាន និងអង្គការ', facts(ASEANF), ...both(ASEAN.slice(0, 10), 'រាជធានីនៃប្រទេស«@» គឺអ្វី?', '«@» ជារាជធានីរបស់ប្រទេសណា?')),
+      LS('🏛️', 'បេតិកភណ្ឌ', facts(HERIT), facts(GEO.split('\n').slice(8, 11).join('\n') + '\n' + FESTF), ...both(DAYS_IMP, '«@» ជាថ្ងៃអ្វី?', '«@» ត្រូវនឹងថ្ងៃណា?'))]
+};
+
+})();
+/* ===================== គណិតវិទ្យា ថ្នាក់ទី២ ៖ ចំណោទជារូបភាព អក្សរតិច ===================== */
+const longWord = { add: wordAdd, sub: wordSub, mul: wordMul, div: wordDiv };
+const PICS2 = ['🍎', '🍌', '🐟', '⭐', '🎈', '🌸', '⚽', '✏️'];
+wordAdd = (a, b) => { if (CUR_GRADE !== 2) return longWord.add(a, b); const e = pick(PICS2); return NQ(`${e} ${N(a)} ➕ ${e} ${N(b)} = ?`, a + b, { t: 45, traps: [Math.abs(a - b), a + b - 10] }); };
+wordSub = (a, b) => { if (CUR_GRADE !== 2) return longWord.sub(a, b); const e = pick(PICS2); return NQ(`មាន ${e} ${N(a)} · ឱ្យគេ ${N(b)} · សល់ ?`, a - b, { t: 45, traps: [a + b, a - b + 10] }); };
+wordMul = (a, b) => { if (CUR_GRADE !== 2) return longWord.mul(a, b); const e = pick(PICS2); return NQ(`${N(a)} ប្រអប់ · ១ ប្រអប់ ${e} ${N(b)} · សរុប ?`, a * b, { t: 45, traps: [a + b, a * b + b] }); };
+wordDiv = (q, d) => { if (CUR_GRADE !== 2) return longWord.div(q, d); const e = pick(PICS2); return NQ(`${e} ${N(q * d)} ចែក ${N(d)} នាក់ · ម្នាក់ ?`, q, { t: 45, traps: [q * d - d, d] }); };
+
+/* ថ្នាក់ទី២ ៖ សម្រួលអក្សរសំណួរគណិតវិទ្យាឱ្យខ្លី */
+const SHORT2 = [
+  [/^លេខឥណ្ឌូ-អារ៉ាប់ «(.+?)» សរសេរជាលេខខ្មែរ.*$/, '$1 → លេខខ្មែរ ?'],
+  [/^លេខខ្មែរ «(.+?)» សរសេរជាលេខឥណ្ឌូ.*$/, '$1 → 123 ?'],
+  [/^រាប់ចំណុច រួចជ្រើសលេខឥណ្ឌូ.*$/, 'រាប់ → 123 ?'],
+  [/^បំពេញចំនួនដែលបាត់ ៖ /, ''],
+  [/ មានរាងដូចសូលីតអ្វី\?$/, ' ៖ រាងអ្វី?'],
+  [/^\S+ទីមួយ (.+?) \S+ទីពីរ (.+?)។ តើ(ខុសគ្នា|សរុប).*$/, '$1 និង $2 ៖ $3 ?'],
+  [/^ចែកចំណុចទាំង (.+?) ជា (.+?) ក្រុម.*$/, 'ចែក $1 ជា $2 ក្រុម ៖ ១ ក្រុម ?'],
+  [/^\S+ទិញ\S+?អស់ (.+?) ហើយឱ្យប្រាក់ (.+?)។.*$/, 'ថ្លៃ $1 · ឱ្យ $2 · អាប់ ?'],
+  [/^ទិញនំអស់ (.+?) និងទឹកអស់ (.+?)។.*$/, 'នំ $1 + ទឹក $2 = ?'],
+  [/^ក្រដាសប្រាក់ (.+?) ប៉ុន្មានសន្លឹក ស្មើនឹងប្រាក់ (.+?)\?$/, '$2 = $1 × ☐'],
+  [/^(ចំនួនសត្វក្នុងកសិដ្ឋាន|សិស្សចូលចិត្តផ្លែឈើ|សិស្សចូលចិត្តកីឡា) ៖ /, ''],
+  [/^«(.+?)» សរសេរជាលេខ.*$/, '«$1» = ?'],
+  [/^តើ/, '']
+];
+const shorten2 = text => SHORT2.reduce((s, [re, to]) => s.replace(re, to), text);
+
+/* ===================== មុខវិជ្ជា និងមេរៀនតាមថ្នាក់ ===================== */
+const GRADE_NUMS = [1, 2, 3, 4, 5, 6];
+const SUBJECTS = [
+  { id: 'math', icon: '🔢', name: 'គណិតវិទ្យា' },
+  { id: 'khm', icon: '📖', name: 'ភាសាខ្មែរ' },
+  { id: 'sci', icon: '🔬', name: 'វិទ្យាសាស្ត្រ' },
+  { id: 'soc', icon: '🌏', name: 'សិក្សាសង្គម' },
+  { id: 'eng', icon: '🔤', name: 'អង់គ្លេស' }
+];
+const MATH_ICONS = [[/បូក/, '➕'], [/ដក/, '➖'], [/គុណ/, '✖️'], [/ចែក/, '➗'], [/ប្រាក់/, '💵'], [/ប្រភាគ|ចម្រុះ/, '🍕'], [/ពេល|ល្បឿន/, '🕐'], [/ប្រវែង|ក្រឡាផ្ទៃ/, '📏'], [/ទម្ងន់/, '⚖️'], [/ចំណុះ|មាឌ/, '🥛'],
+  [/ធរណីមាត្រ|ត្រីកោណ|មុំ|បន្ទាត់|បរិមាត្រ/, '🔷'], [/ទិន្នន័យ|ស្ថិតិ|ឱកាស/, '📊'], [/លំនាំ/, '🔁'], [/./, '🔢']];
+const mathLessons = list => list.map(l => ({ ...l, icon: MATH_ICONS.find(m => m[0].test(l.title))[1] }));
+const BANKS = {
+  math: { 1: G1MATH, 2: mathLessons(G2), 3: mathLessons(G3), 4: mathLessons(G4), 5: mathLessons(G5), 6: mathLessons(G6) },
+  khm: KHM, sci: SCI, soc: SOC, eng: ENG
+};
+/* កូនសោថ្នាក់ = លេខថ្នាក់ + មុខវិជ្ជា ឧ. '3math' */
+const LESSONS = {};
+SUBJECTS.forEach(s => GRADE_NUMS.forEach(n => { LESSONS[n + s.id] = BANKS[s.id][n]; }));
+
 const usedQuestions = new Set();
-let bag = [], bagFor = '';
-function makeQuestion(grade, index) {
-  const L = LESSONS[grade][index], id = `${grade}-${index}`;
-  if (bagFor !== id || !bag.length) { bag = shuffle([...L.qs]); bagFor = id; }       // ប្រើគ្រប់ប្រភេទលំហាត់ក្នុងមេរៀន មុននឹងប្រើម្ដងទៀត
+let bag = [], planFor = '';
+function makeQuestion(key, index) {
+  const L = LESSONS[key][index], id = `${key}-${index}`;
+  CUR_GRADE = parseInt(key, 10);
+  if (planFor !== id || !bag.length) { bag = shuffle([...L.qs]); planFor = id; }   // ប្រើគ្រប់ប្រភេទសំណួរក្នុងមេរៀន មុននឹងប្រើម្ដងទៀត
   const type = bag.pop();
   let q = null;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 80; i++) {
     q = (i < 40 ? type : pick(L.qs))();
     if (!usedQuestions.has(q.key)) break;
   }
+  if (usedQuestions.has(q.key)) usedQuestions.clear();            // សួរអស់គ្រប់សំណួរហើយ ៖ ចាប់ផ្ដើមជុំថ្មី
   usedQuestions.add(q.key);
+  if (CUR_GRADE <= 2) q.time = Math.max(q.time, 40);              // ថ្នាក់ទី១-២ មានពេលអានច្រើនជាង
+  if (key === '2math') q.text = shorten2(q.text);
   return q;
 }
+
 
 /* ===================== សំឡេង ===================== */
 let audioCtx = null, musicGain = null, muted = false;
@@ -1189,14 +2359,14 @@ const GROUND = () => H - 62 - Math.max(0, H - 420) * .3;
 const heroX = () => Math.max(105, W * .17);
 const JUMP_TIME = .95, FAST = 250;
 
-/* គ្រូអាចមើលវគ្គណាមួយដោយបន្ថែម ?grade=3&preview=5 ក្រោយអាសយដ្ឋាន game (ថ្នាក់ទី៣ វគ្គទី៥)
+/* គ្រូអាចមើលមេរៀនណាមួយដោយបន្ថែម ?grade=3khm&preview=5 ក្រោយអាសយដ្ឋាន game (ភាសាខ្មែរ ថ្នាក់ទី៣ មេរៀនទី៥)
    (មិនកត់ពិន្ទុ ហើយមិនអាចទាញយកលិខិត) */
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = (() => {
   const n = Number(PARAMS.get('preview'));
   return Number.isInteger(n) && n >= 1 && n <= 50 ? n - 1 : -1;
 })();
-let settings = { name: '', klass: '', grade: 0 };
+let settings = { name: '', klass: '', grade: 0, lesson: -1 };   // lesson = លេខរៀងមេរៀន (ចាប់ពី ០)
 let G = newGame();
 
 /* នាមខ្លួន = ផ្នែកខាងក្រោយនាមត្រកូល (បើវាយតែមួយពាក្យ យកពាក្យនោះ) */
@@ -1220,18 +2390,22 @@ function newGame() {
   };
 }
 
-function startGame() {
-  usedQuestions.clear();
+/* power = true ៖ បន្តពីមេរៀនមុនដោយនៅមានថាមពល (មេរៀននេះនឹងគ្មានផ្សិត) */
+function startGame(power = false) {
+  usedQuestions.clear(); planFor = '';
   G = newGame(); G.mode = 'play';
-  if (PREVIEW >= 0) { G.stage = previewStage(); G.base = G.stage * STAGE_SIZE; }
+  G.stage = Math.max(0, settings.lesson); G.base = G.stage * STAGE_SIZE;
+  if (power) { G.power = true; G.grow = 1.4; }
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('show'));
-  idlePanel(`ត្រៀមខ្លួន! ${walkingText()}`);
+  idlePanel(young() ? `🚦 ${walkingText()}` : `ត្រៀមខ្លួន! ${walkingText()}`);
   updateHud();
 }
 
 function idlePanel(msg) {
   $('panel').classList.add('idle');
   $('panel').classList.remove('tall');
+  $('panel').classList.remove('xtall');
+  $('panel').classList.toggle('young', young());
   $('qHint').textContent = msg;
   $('choices').innerHTML = '';
   $('choices').className = '';
@@ -1244,7 +2418,9 @@ function idlePanel(msg) {
 function fitQuestion() {
   const el = $('question'), inner = el.firstElementChild;
   el.style.fontSize = '';
-  $('panel').classList.toggle('tall', $('choices').classList.contains('vlong'));
+  const kind = $('choices').className;
+  $('panel').classList.toggle('tall', /vlong/.test(kind) || /rows/.test(kind) || (/pic|emo/.test(kind) && $('choices').children.length > 3));
+  $('panel').classList.toggle('xtall', /xlong/.test(kind));
   if (!inner) return;
   const shrink = min => {
     el.style.fontSize = '';
@@ -1274,7 +2450,7 @@ function updateHud() {
   $('hudCorrect').textContent = G.correct;
   $('hudScore').textContent = G.score;
   const done = Math.max(0, Math.min(STAGE_SIZE, reached() - G.stage * STAGE_SIZE));
-  $('hudStage').textContent = `${toKh(G.stage + 1)}/${toKh(STAGE_COUNT)} · ${toKh(done)}/${toKh(STAGE_SIZE)}`;
+  $('hudStage').textContent = `${toKh(G.stage + 1)} · ${toKh(done)}/${toKh(STAGE_SIZE)}`;
   $('hudDist').textContent = Math.floor(G.scroll / 40);
   const p = $('powerStat');
   p.classList.toggle('on', G.power);
@@ -1324,11 +2500,16 @@ function setGrade(g) {
   settings.grade = g;
   LESSON_TITLES = LESSONS[g].map(l => l.title);
   STAGE_COUNT = LESSON_TITLES.length;
-  STAGES = [...ALL_STAGES.slice(0, STAGE_COUNT - 2), ALL_STAGES[48], ALL_STAGES[49]];
+  const first = SUBJECTS.findIndex(s => s.id === subjectId(g)) * 7;            // មុខវិជ្ជានីមួយៗចាប់ផ្ដើមពីឆាកផ្សេងគ្នា
+  STAGES = [...ALL_STAGES.slice(first, first + STAGE_COUNT - 2), ALL_STAGES[48], ALL_STAGES[49]];
   Object.keys(sceneCache).forEach(k => delete sceneCache[k]);
 }
 const previewStage = () => Math.min(PREVIEW, STAGE_COUNT - 1);
-const gradeName = (g = settings.grade) => `ថ្នាក់ទី${toKh(g)}`;
+const gradeNum = g => parseInt(g, 10) || 0;
+const subjectId = g => String(g || '').replace(/^\d+/, '');
+const subjectOf = g => SUBJECTS.find(s => s.id === subjectId(g));
+const gradeShort = (g = settings.grade) => g ? `ថ្នាក់ទី${toKh(gradeNum(g))}` : '';
+const gradeName = (g = settings.grade) => `${gradeShort(g)}${subjectOf(g) ? ' ' + subjectOf(g).name : ''}`;
 const ob = (name, w, moving = false, sink = false) => ({ name, w, moving, sink });
 const OBSTACLES = {
   spikes: ob('បន្លាស្រួច', 84), rat: ob('សត្វកណ្ដុររត់មក', 70, true), snake: ob('សត្វពស់', 78, true),
@@ -1350,13 +2531,14 @@ const OBSTACLES = {
   cactus: ob('ដើមដំបងយក្ស', 56), scorpion: ob('សត្វខ្ទួយ', 76, true), quicksand: ob('ខ្សាច់ស្រូប', 100, false, true),
   drone: ob('ដ្រូនហោះមក', 80, true)
 };
-const reached = () => G.correct + G.base;               // base ប្រើតែពេលគ្រូមើលសាកល្បង
+const reached = () => G.correct + G.base;               // base = ចំណុចចាប់ផ្ដើមនៃមេរៀនដែលបានជ្រើស
 const earnedFor = n => Math.min(STAGE_COUNT, Math.floor(n / STAGE_SIZE));       // ចំនួនវគ្គដែលបានបញ្ចប់
 const stageNow = () => STAGES[G.stage];
 function walkingText() {
   const left = (G.stage + 1) * STAGE_SIZE - reached();
+  if (young()) return left > 0 ? `➡️ 🏆 ${toKh(left)}` : '➡️';
   return `${heroName()} កំពុង${stageNow().verb}…` +
-    (left > 0 ? ` វគ្គទី ${toKh(G.stage + 1)} «${LESSON_TITLES[G.stage]}» ៖ ${toKh(left)} សំណួរទៀត បានពាន` : '');
+    (left > 0 ? ` មេរៀនទី ${toKh(G.stage + 1)} «${LESSON_TITLES[G.stage]}» ៖ ${toKh(left)} សំណួរទៀត បានពាន` : '');
 }
 
 /* ផ្សិតមាស ៖ បង្ហាញតែម្ដងក្នុងមួយវគ្គ បន្ទាប់ពីឆ្លើយត្រូវបាន ៣ ដល់ ១៤ សំណួរ (ចៃដន្យ)
@@ -1370,7 +2552,7 @@ function spawnEncounter() {
   let type;
   if (mushroomDue()) { type = 'mushroom'; G.shroom.shown = true; }
   else {
-    const kinds = G.count < 2 && G.stage === 0 ? ['spikes', 'rat'] : stageNow().obstacles;
+    const kinds = G.count < 2 && G.stage === 0 && stageNow().mode === 'walk' ? ['spikes', 'rat'] : stageNow().obstacles;
     do { type = pick(kinds); } while (type === G.lastType && kinds.length > 1);
     G.lastType = type;
   }
@@ -1390,29 +2572,46 @@ function spawnEncounter() {
   showQuestion();
 }
 
-/* សរសេរអក្សរលំហាត់ ដោយបង្ហាញ {a/b} ជាប្រភាគ a លើ b */
+/* អក្សរសំណួរ ឬចម្លើយ ៖ រូបភាព SVG (កម្មវិធីបង្កើតខ្លួនឯង) បញ្ចូលជា HTML ; ប្រភាគ {a/b} ; អក្សរផ្សេងជាអក្សរធម្មតា */
 function setMath(el, str) {
   el.textContent = '';
-  String(str).split(/(\{[^{}\/]*\/[^{}\/]*\})/).forEach(part => {
-    const m = part.match(/^\{([^\/]*)\/([^}]*)\}$/);
-    if (!m) { if (part) el.append(part); return; }
-    const frac = document.createElement('span'); frac.className = 'fr';
-    frac.setAttribute('aria-label', `${m[1]} លើ ${m[2]}`);
-    [m[1], m[2]].forEach(t => { const i = document.createElement('i'); i.textContent = t; frac.appendChild(i); });
-    el.appendChild(frac);
+  String(str).split(/(<svg[\s\S]*?<\/svg>)/).forEach(chunk => {
+    if (chunk.startsWith('<svg')) { el.insertAdjacentHTML('beforeend', chunk); return; }
+    chunk.split(/(\{[^{}\/]*\/[^{}\/]*\})/).forEach(part => {
+      const m = part.match(/^\{([^\/]*)\/([^}]*)\}$/);
+      if (!m) { if (part) el.append(part); return; }
+      const frac = document.createElement('span'); frac.className = 'fr';
+      frac.setAttribute('aria-label', `${m[1]} លើ ${m[2]}`);
+      [m[1], m[2]].forEach(t => { const i = document.createElement('i'); i.textContent = t; frac.appendChild(i); });
+      el.appendChild(frac);
+    });
   });
+}
+/* ប្រវែងអក្សរដែលមើលឃើញ (មិនរាប់រូបភាព ; ប្រភាគរាប់ពីរតួ) */
+const textLength = str => String(str).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/\{[^{}]*\}/g, '00').length;
+const EMOJI_ONLY = /^[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\s]+$/u;
+const young = (g = settings.grade) => { const n = parseInt(g, 10); return n === 1 || n === 2; };   // ថ្នាក់ទី១-២ ៖ អក្សរតិច
+function choiceClass(choices) {
+  const longest = Math.max(...choices.map(textLength)), few = choices.length < 4 ? ` c${choices.length}` : '';
+  if (choices.some(c => c.includes('data-row'))) return 'pic rows';
+  if (choices.some(c => c.includes('<svg'))) return 'pic' + few;
+  if (choices.every(c => EMOJI_ONLY.test(c)) && longest <= 8) return 'emo' + few;
+  if (longest > 40) return 'long vlong xlong';
+  if (longest > 24) return 'long vlong';
+  if (longest > 11) return 'long';
+  return ((young() && longest <= 5 ? 'huge' : '') + few).trim();
 }
 
 function showQuestion() {
   const e = G.ent, q = G.q;
   $('panel').classList.remove('idle');
-  $('qHint').textContent = e.type === 'mushroom'
+  $('panel').classList.toggle('young', young());
+  $('qHint').textContent = young() ? (e.type === 'mushroom' ? '🍄 👇' : '⚠️ 👇') : e.type === 'mushroom'
     ? `🍄 ផ្សិតមាស! ឆ្លើយត្រូវដើម្បី${stageNow().action}ទៅយកថាមពល`
     : `⚠️ ${OBSTACLES[e.type].name}! ឆ្លើយឱ្យត្រូវដើម្បី${stageNow().action}ឆ្លង`;
   const box = $('choices');
   box.innerHTML = '';
-  const longest = Math.max(...q.choices.map(c => c.replace(/\{[^}]*\}/g, '00').length));
-  box.className = longest > 24 ? 'long vlong' : longest > 11 ? 'long' : q.choices.length < 4 ? `c${q.choices.length}` : '';
+  box.className = choiceClass(q.choices);
   q.choices.forEach((v, i) => {
     const b = document.createElement('button');
     b.className = 'choice'; b.dataset.value = v;
@@ -1446,13 +2645,13 @@ function answer(value) {
     G.correct++;
     G.score += 10 + Math.ceil(10 * e.left / e.T);
     e.state = 'approach';
-    $('qHint').textContent = '✅ ត្រឹមត្រូវ!';
+    $('qHint').textContent = young() ? '✅ 👏' : '✅ ត្រឹមត្រូវ!';
     hideFigure();
     sfx.right();
   } else {
     G.wrong++;
     e.state = 'fail';
-    setMath($('qHint'), value === null
+    setMath($('qHint'), young() ? `${value === null ? '⏰' : '❌'} 👉 ${q.answer}` : value === null
       ? `⏰ អស់ពេល! ចម្លើយត្រូវគឺ ${q.answer}`
       : `❌ ខុសហើយ! ចម្លើយត្រូវគឺ ${q.answer}`);
     sfx.wrong();
@@ -1523,15 +2722,7 @@ function update(dt) {
   if (G.trans) {
     const tr = G.trans;
     tr.t += dt;
-    if (tr.t >= .7 && tr.to < STAGE_COUNT && G.stage !== tr.to) {
-      G.stage = tr.to; G.lastType = null; G.flying = [];
-      duckMusic(.3, .7); sfx.power(); updateHud();
-    }
-    if (tr.t >= 3.4) {
-      G.trans = null; G.gap = .8;
-      if (tr.to >= STAGE_COUNT) { endGame(); return; }     // បញ្ចប់គ្រប់វគ្គ ៖ ជ័យជម្នះ
-      idlePanel(walkingText());
-    }
+    if (tr.t >= 3.4) { G.trans = null; endGame(); return; }     // បញ្ចប់មេរៀន ៖ ជ័យជម្នះ
     G.scroll += 110 * dt; G.walk += dt * 9;
     return;
   }
@@ -1580,13 +2771,13 @@ function update(dt) {
       e.d -= FAST * dt;
       ground = e.moving ? FAST * .6 : FAST;
       if (e.d < -heroX() - 100) finishEncounter();
-      else if (e.d < -e.w && e.type !== 'mushroom') $('qHint').textContent = '🎉 ឆ្លងផុតហើយ!';
+      else if (e.d < -e.w && e.type !== 'mushroom') $('qHint').textContent = young() ? '🎉' : '🎉 ឆ្លងផុតហើយ!';
     }
   } else {
     G.gap -= dt;
     if (G.gap <= 0 && !G.jump) {
       const to = earnedFor(reached());
-      if (to > G.stage) { G.trans = { t: 0, to }; sfx.power(); idlePanel(`🏆 បញ្ចប់វគ្គទី ${toKh(to)}!`); }
+      if (to > G.stage) { G.trans = { t: 0, to }; sfx.power(); idlePanel(`🏆 បញ្ចប់មេរៀនទី ${toKh(to)}!`); }
       else spawnEncounter();
     }
   }
@@ -2528,9 +3719,9 @@ function draw() {
     box(0, 0, W, H, `rgba(8,20,45,${Math.max(0, Math.min(1, t / .6, (3.4 - t) / .6)) * .93})`);
     if (t > .5 && t < 3) {
       drawTrophy(ctx, W / 2, H * .36, to, .56);
-      label(`🏆 អ្នកបានពានវគ្គទី ${toKh(to)}`, H * .63, 30);
-      label(to < STAGE_COUNT ? `បន្ទាប់ ៖ វគ្គទី ${toKh(to + 1)} ${STAGES[to].name}` : `🎉 អ្នកបញ្ចប់ទាំង ${toKh(STAGE_COUNT)} វគ្គ!`, H * .76, 28);
-      if (to < STAGE_COUNT) label(`📘 ${LESSON_TITLES[to]}`, H * .87, 28);
+      label(`🏆 អ្នកបានពានមេរៀនទី ${toKh(to)}`, H * .63, 30);
+      label(`🎉 អ្នកបញ្ចប់មេរៀននេះហើយ!`, H * .76, 28);
+      label(`📘 ${LESSON_TITLES[to - 1]}`, H * .87, 28);
     }
   }
 }
@@ -2554,7 +3745,7 @@ function resize() {
 }
 
 /* ល្បឿនលេង ៖ ពន្លឿនទាំងចលនា និងនាឡិការាប់ពេលឆ្លើយ ; តន្ត្រីនៅល្បឿនដដែល */
-const SPEEDS = [1, 1.25, 1.5, 1.75, 2], SPEED_KEY = 'primaryRunnerSpeed';
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2], SPEED_KEY = 'knowRunnerSpeed';
 let gameSpeed = 1;
 function advance(dt) {                          // បែងចែកជាជំហានមិនលើស ០.០៥ វិនាទី ដើម្បីកុំឱ្យវត្ថុរំលង
   for (let rest = dt * gameSpeed; rest > 1e-6; rest -= .05) update(Math.min(.05, rest));
@@ -2596,29 +3787,18 @@ function loadLogo(i = 0) {
   img.src = LOGO_FILES[i];
 }
 
-/* ក្រុមកម្រិតទាំង ១១ ចែកស្មើគ្នាតាមចំនួនវគ្គរបស់ថ្នាក់ (វគ្គចុងក្រោយមានក្រុមពិសេស) ; cup = ពណ៌លោហៈពាន */
-const rank = (name, title, msg, light, dark) => ({ name, title, msg, cup: [light, dark] });
+/* លិខិតមាន ៣ កម្រិតតាមពិន្ទុក្នុងមេរៀន (ឆ្លើយកាន់តែលឿន ពិន្ទុកាន់តែខ្ពស់) ; cup = ពណ៌លោហៈពាន */
+const rank = (level, name, title, msg, light, dark) => ({ level, name, title, msg, cup: [light, dark] });
 const RANKS = [
-  rank('អ្នកចាប់ផ្ដើម', 'លិខិតលើកទឹកចិត្ត', 'ការចាប់ផ្ដើមល្អ! សូមបន្តទៅមុខទៀត', '#d6e6f5', '#55789c'),
-  rank('អ្នកព្យាយាម', 'លិខិតកោតសរសើរ', 'ខិតខំបានល្អ! សូមបន្តហ្វឹកហាត់ទៀត', '#c6edd6', '#2f8a5c'),
-  rank('អ្នកពូកែ', 'លិខិតសរសើរ', 'ពូកែណាស់! អ្នកកំពុងរីកចម្រើន', '#c4ecea', '#17737d'),
-  rank('កម្រិតសំរិទ្ធ', 'លិខិតសរសើរថ្នាក់សំរិទ្ធ', 'ល្អណាស់! ជំនាញគណនារបស់អ្នករឹងមាំ', '#f6c698', '#8a4c1c'),
-  rank('កម្រិតប្រាក់', 'លិខិតសរសើរថ្នាក់ប្រាក់', 'ល្អប្រសើរ! អ្នកគណនាបានស្ទាត់ជំនាញ', '#f7f9fc', '#76849b'),
-  rank('កម្រិតមាស', 'លិខិតសរសើរថ្នាក់មាស', 'អស្ចារ្យ! អ្នកមានសមត្ថភាពលេចធ្លោ', '#ffe796', '#a87306'),
-  rank('កម្រិតប្លាទីន', 'លិខិតកិត្តិយសថ្នាក់ប្លាទីន', 'អស្ចារ្យណាស់! អ្នកផ្ចង់អារម្មណ៍បានល្អ', '#eefcfc', '#46848e'),
-  rank('កម្រិតត្បូងទទឹម', 'លិខិតកិត្តិយសថ្នាក់ត្បូងទទឹម', 'គួរឱ្យកោតសរសើរ! អ្នកពូកែខ្លាំងណាស់', '#ffc2cd', '#a3122f'),
-  rank('កម្រិតពេជ្រ', 'លិខិតកិត្តិយសថ្នាក់ពេជ្រ', 'ឆ្នើមបំផុត! អ្នកជិតដល់កំពូលហើយ', '#dff6ff', '#2f6fd0'),
-  rank('កម្រិតកំពូល', 'លិខិតកិត្តិយសថ្នាក់កំពូល', 'កម្ររកណាស់! អ្នកនៅជិតជ័យជម្នះហើយ', '#ead8ff', '#6428ad'),
-  rank('ជើងឯកកំពូល', 'លិខិតកិត្តិយសកំពូលអ្នកគណិតវិទ្យា', 'សមិទ្ធផលដ៏កម្រ! អ្នកបញ្ចប់គ្រប់មេរៀនទាំងអស់', '#fff09a', '#b87c04')
+  rank(9, 'កម្រិតមាស', 'លិខិតសរសើរថ្នាក់មាស', 'អស្ចារ្យ! អ្នកស្ទាត់ជំនាញមេរៀននេះខ្លាំងណាស់', '#ffe796', '#a87306'),
+  rank(6, 'កម្រិតប្រាក់', 'លិខិតសរសើរថ្នាក់ប្រាក់', 'ល្អប្រសើរ! អ្នកឆ្លើយបានលឿន និងត្រឹមត្រូវ', '#f7f9fc', '#76849b'),
+  rank(3, 'កម្រិតសំរិទ្ធ', 'លិខិតសរសើរថ្នាក់សំរិទ្ធ', 'ល្អណាស់! អ្នកបានបញ្ចប់មេរៀននេះដោយជោគជ័យ', '#f6c698', '#8a4c1c')
 ];
-const rankOf = n => n === STAGE_COUNT ? 10 : Math.floor((n - 1) * 10 / (STAGE_COUNT - 1));   // n = លេខវគ្គ
-/* ពណ៌លិខិតនីមួយៗខុសគ្នា */
-function certStyle(n) {
-  const r = rankOf(n), h = (205 + (n - 1) * 47) % 360;
-  const colors = n === STAGE_COUNT
-    ? { main: '#76101f', accent: '#d9a62e', ink: '#9a1428', paper: '#fffaf0' }
-    : { main: `hsl(${h}, 58%, 23%)`, accent: `hsl(${(h + 28) % 360}, 60%, 46%)`, ink: `hsl(${h}, 66%, 29%)`, paper: `hsl(${h}, 75%, 98.6%)` };
-  return { ...RANKS[r], ...colors, level: r };
+const rankOf = score => score >= 340 ? RANKS[0] : score >= 290 ? RANKS[1] : RANKS[2];
+/* ពណ៌លិខិតខុសគ្នាតាមមេរៀន (n = លេខមេរៀន) */
+function certStyle(n, score = G.score) {
+  const h = (205 + (n - 1) * 47) % 360;
+  return { ...rankOf(score), main: `hsl(${h}, 58%, 23%)`, accent: `hsl(${(h + 28) % 360}, 60%, 46%)`, ink: `hsl(${h}, 66%, 29%)`, paper: `hsl(${h}, 75%, 98.6%)` };
 }
 
 const toKh = n => String(n).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d]);
@@ -2664,7 +3844,7 @@ function drawCertificate() {
   const cv = $('certPreview'), c = cv.getContext('2d'), CW = cv.width, CH = cv.height;
   const body = "'Battambang','Khmer OS Battambang','Noto Sans Khmer','Khmer UI',sans-serif";
   const head = "'Moul','Khmer OS Muol Light','Noto Serif Khmer','Khmer UI',serif";
-  const n = result.selected, stage = STAGES[n - 1], tier = certStyle(n), level = tier.level;
+  const n = result.selected, stage = STAGES[n - 1], tier = certStyle(n, result.score), level = tier.level;
   const text = (str, x, y, size, color, family = body, weight = 400, max = 1600, align = 'center') => {
     let s = size;
     do { c.font = `${weight} ${s}px ${family}`; s -= 2; } while (c.measureText(str).width > max && s > 18);
@@ -2720,8 +3900,8 @@ function drawCertificate() {
   }
   text(`សូមបញ្ជាក់ថា សិស្សថ្នាក់ទី${result.klass} ឈ្មោះ`, CW / 2, 668, 50, '#222', body, 700, 1080);
   text(result.name, CW / 2, 778, 86, tier.main, head, 400, 1080);
-  text(`បានបញ្ចប់មេរៀន «${LESSON_TITLES[n - 1]}» ${gradeName(result.grade)}`, CW / 2, 866, 46, tier.main, body, 700, 1040);
-  text(`(វគ្គទី ${toKh(n)}) ក្នុង Game «${GAME_NAME}» ដោយទទួលបានលទ្ធផល៖`, CW / 2, 938, 40, '#333', body, 400, 1020);
+  text(`បានបញ្ចប់មេរៀន «${LESSON_TITLES[n - 1]}» មុខវិជ្ជា${subjectOf(result.grade).name} ${gradeShort(result.grade)}`, CW / 2, 866, 46, tier.main, body, 700, 1040);
+  text(`(មេរៀនទី ${toKh(n)}) ក្នុង Game «${GAME_NAME}» ដោយទទួលបានលទ្ធផល៖`, CW / 2, 938, 40, '#333', body, 400, 1020);
 
   [
     ['ចម្លើយត្រឹមត្រូវ', `${result.correct} / ${result.total}`],
@@ -2737,22 +3917,22 @@ function drawCertificate() {
   });
 
   // ពានរបស់វគ្គនេះ នៅជ្រុងខាងលើស្ដាំ (ទល់មុខឡូហ្គោ)
-  drawTrophy(c, CW - lx, 292, n);
+  drawTrophy(c, CW - lx, 292, n, 0, result.score);
 
   // រង្វង់ឆ្វេង ៖ រូបភាពវគ្គ
   const cy = 700, cr = 116;
   c.save(); c.beginPath(); c.arc(300, cy, cr, 0, Math.PI * 2); c.clip();
   c.drawImage(stageScene(n), 300 - cr, cy - cr, cr * 2, cr * 2); c.restore();
   c.beginPath(); c.arc(300, cy, cr + 4, 0, Math.PI * 2); c.lineWidth = 9; c.strokeStyle = tier.accent; c.stroke();
-  text(`វគ្គទី ${toKh(n)}`, 300, 864, 36, tier.main, body, 700, 270);
+  text(`មេរៀនទី ${toKh(n)}`, 300, 864, 36, tier.main, body, 700, 270);
   text(stage.name, 300, 912, 34, '#333', body, 400, 340);
 
   // រង្វង់ស្ដាំ ៖ វឌ្ឍនភាពក្នុងចំណោមវគ្គរបស់ថ្នាក់
   c.lineWidth = 24; c.strokeStyle = '#e4e4e4'; c.beginPath(); c.arc(CW - 300, cy, cr - 8, 0, Math.PI * 2); c.stroke();
-  c.strokeStyle = tier.accent; c.beginPath(); c.arc(CW - 300, cy, cr - 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * n / STAGE_COUNT); c.stroke();
-  text(`${toKh(n)}/${toKh(STAGE_COUNT)}`, CW - 300, cy + 22, 60, tier.main, body, 700, 160);
-  text('វគ្គដែលបានបញ្ចប់', CW - 300, 864, 34, tier.main, body, 700, 300);
-  text(`${gradeName(result.grade)} មាន ${toKh(STAGE_COUNT)} វគ្គ`, CW - 300, 912, 32, '#333', body, 400, 300);
+  c.strokeStyle = tier.accent; c.beginPath(); c.arc(CW - 300, cy, cr - 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * result.done / STAGE_COUNT); c.stroke();
+  text(`${toKh(result.done)}/${toKh(STAGE_COUNT)}`, CW - 300, cy + 22, 60, tier.main, body, 700, 160);
+  text('មេរៀនដែលបានបញ្ចប់', CW - 300, 864, 34, tier.main, body, 700, 300);
+  text(`មុខវិជ្ជានេះមាន ${toKh(STAGE_COUNT)} មេរៀន`, CW - 300, 912, 32, '#333', body, 400, 300);
 
   drawBorderMotif(c, stage.mode, tier.accent, CW, 1311);
 
@@ -2817,8 +3997,8 @@ const CUP_SHAPES = [
   { rim: 62, side: 62, path: 'M-55-82H55C82-48 62 20 18 36H-18C-62 20-82-48-55-82Z' },
   { rim: 79, side: 62, path: 'M-72-82H72L62-10 26 34H-26L-62-10Z' }
 ];
-function drawTrophy(c, x, y, n, scale) {
-  const tier = certStyle(n), level = tier.level, [light, dark] = tier.cup, pos = (n - 1) % 5, shape = CUP_SHAPES[pos];
+function drawTrophy(c, x, y, n, scale, score) {
+  const tier = certStyle(n, score), level = tier.level, [light, dark] = tier.cup, pos = (n - 1) % 5, shape = CUP_SHAPES[pos];
   const metal = c.createLinearGradient(-80, 0, 80, 0);
   metal.addColorStop(0, dark); metal.addColorStop(.35, light); metal.addColorStop(.65, dark); metal.addColorStop(.85, light); metal.addColorStop(1, dark);
   const k = scale || .78 + level * .014;                 // ទំហំកើនតាមកម្រិត
@@ -2905,24 +4085,10 @@ async function ensureFonts() {
   } catch (err) { /* ប្រើ font ក្នុងម៉ាស៊ីនជំនួស */ }
 }
 
-/* ជ្រើសពានណាមួយ ដើម្បីមើល និងទាញយកលិខិតរបស់វគ្គនោះ */
 function selectCertificate(n) {
   result.selected = n;
-  document.querySelectorAll('#shelf button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.stage) === n));
-  $('downloadBtn').textContent = `⬇ ទាញយកលិខិតបញ្ជាក់វគ្គទី ${toKh(n)}`;
+  $('downloadBtn').textContent = `⬇ ទាញយកលិខិតបញ្ជាក់មេរៀនទី ${toKh(n)}`;
   drawCertificate();
-}
-function fillShelf(count) {
-  const shelf = $('shelf'); shelf.replaceChildren();
-  for (let n = count; n >= 1; n--) {
-    const b = document.createElement('button'), art = newCanvas(160, 196);
-    b.type = 'button'; b.dataset.stage = n;
-    drawTrophy(art.getContext('2d'), 80, 119, n, .52);
-    b.append(art, document.createTextNode(`វគ្គទី ${toKh(n)}`));
-    b.addEventListener('click', () => selectCertificate(n));
-    shelf.appendChild(b);
-  }
-  shelf.scrollTop = 0;
 }
 
 function endGame() {
@@ -2930,23 +4096,24 @@ function endGame() {
   G.mode = 'over';
   const total = G.correct + G.wrong;
   const percent = total ? Math.floor(G.correct / total * 100) : 0;   // មាន 100% លុះត្រាតែត្រូវទាំងអស់
-  const preview = PREVIEW >= 0, earned = earnedFor(reached());
-  const at = Math.min(STAGE_COUNT, earned + 1);            // វគ្គដែលបានដល់
-  const shown = preview ? G.stage + 1 : earned;            // ពានដែលបង្ហាញ (គ្រូមើលសាកល្បង ៖ ឃើញគំរូវគ្គបច្ចុប្បន្ន)
+  const preview = PREVIEW >= 0, n = G.stage + 1, won = G.correct >= STAGE_SIZE;
+  const shown = won || preview ? n : 0;                    // ពានដែលបង្ហាញ (គ្រូមើលសាកល្បង ៖ ឃើញគំរូ)
   result = {
-    name: settings.name, klass: settings.klass, grade: settings.grade, levelLabel: `វគ្គទី${toKh(at)}`,
+    name: settings.name, klass: settings.klass, grade: settings.grade, lesson: G.stage,
     correct: G.correct, wrong: G.wrong, total, percent, score: G.score,
-    earned: shown, selected: shown, preview, date: new Date()
+    earned: shown, selected: shown, preview, date: new Date(), done: 0
   };
-  const won = earned >= STAGE_COUNT;
+  const done = loadDone(result.name, result.klass, result.grade);
+  if (won && !preview) { done[n] = Math.max(done[n] || 0, G.score); storeDone(result.name, result.klass, result.grade, done); }
+  result.done = Math.max(won || preview ? 1 : 0, Object.keys(done).length);
   $('resultTitle').textContent = won ? '🎉 ជ័យជម្នះ!' : 'ចប់ការលេង';
   $('resultName').textContent = `${settings.name} · ថ្នាក់ទី${settings.klass}`;
   $('tierTitle').textContent = preview ? '👀 គំរូពាន និងលិខិតបញ្ជាក់'
-    : earned ? `🏆 អ្នកបានបញ្ចប់ ${toKh(earned)} វគ្គ ហើយទទួលបានពាន ${toKh(earned)}`
-    : 'មិនទាន់ទទួលបានពានទេ';
-  $('tierStage').textContent = `🗺 អ្នកបានដល់វគ្គទី ${toKh(at)} ៖ មេរៀន «${LESSON_TITLES[at - 1]}»`;
-  $('tierNext').textContent = won ? `អ្នកបានបញ្ចប់គ្រប់មេរៀន${gradeName()}ទាំង ${toKh(STAGE_COUNT)} វគ្គ! អស្ចារ្យបំផុត!`
-    : `ឆ្លើយត្រូវ ${(earned + 1) * STAGE_SIZE - reached()} សំណួរទៀត ដើម្បីបញ្ចប់វគ្គទី ${toKh(earned + 1)} និងទទួលបានពាន`;
+    : won ? '🏆 អ្នកបានបញ្ចប់មេរៀននេះ ហើយទទួលបានពាន' : 'មិនទាន់ទទួលបានពានទេ';
+  $('tierStage').textContent = `📘 ${gradeName()} មេរៀនទី ${toKh(n)} ៖ «${LESSON_TITLES[n - 1]}»`;
+  $('tierNext').textContent = !won ? `ឆ្លើយត្រូវ ${toKh(STAGE_SIZE - G.correct)} សំណួរទៀត ទើបបញ្ចប់មេរៀននេះ និងទទួលបានពាន`
+    : n < STAGE_COUNT ? `មេរៀនបន្ទាប់ ៖ «${LESSON_TITLES[n]}»` : 'នេះជាមេរៀនចុងក្រោយនៃមុខវិជ្ជានេះ!';
+  $('nextBtn').hidden = !won || preview || n >= STAGE_COUNT;
   $('rCorrect').textContent = `${G.correct}/${total}`;
   $('rWrong').textContent = G.wrong;
   $('rPercent').textContent = percent + '%';
@@ -2971,9 +4138,9 @@ function endGame() {
   idlePanel('ចប់ការលេង');
   $('certPreview').hidden = !shown;
   $('downloadBtn').hidden = !shown || preview;
-  fillShelf(shown);
   if (!preview) saveRecord(result);
-  showBoard(settings.grade);
+  renderLessons();
+  showBoard(currentBoard());
   if (shown) {
     selectCertificate(shown);
     ensureFonts().then(() => { drawCertificate(); });
@@ -2988,19 +4155,41 @@ function downloadCertificate() {
   $('certPreview').toBlob(blob => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `លិខិតបញ្ជាក់-ថ្នាក់ទី${toKh(result.grade)}-វគ្គ${n}-${safe}.png`;
+    a.download = `លិខិតបញ្ជាក់-${gradeName(result.grade).replace(/ /g, '-')}-មេរៀន${n}-${safe}.png`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }, 'image/png');
 }
 
 /* ===================== ការបញ្ជា ===================== */
-/* តារាងចំណាត់ថ្នាក់ខ្ពស់បំផុត ១០ នាក់ ដាច់ដោយឡែកពីគ្នាតាមថ្នាក់ទី ២ ដល់ ៦ ៖ ម្នាក់យកតែពិន្ទុល្អបំផុត
+/* Top 10 ដាច់ដោយឡែកពីគ្នាតាមមេរៀននីមួយៗ ៖ លេខ ID របស់តារាង = ថ្នាក់/lលេខមេរៀន ឧ. '3khm/l2'
+   តម្រៀបតាមចំនួនឆ្លើយត្រូវ រួចតាមពិន្ទុ (ឆ្លើយលឿន ពិន្ទុខ្ពស់) ; ម្នាក់យកតែលទ្ធផលល្អបំផុត
    រក្សាទុកលើឧបករណ៍ជាមុន រួចផ្ញើទៅ Firebase (បើគ្មាន internet នឹងផ្ញើនៅពេលក្រោយ)
-   ទាំងលើឧបករណ៍ និងក្នុង Firebase រក្សាតែ ១០ នាក់ក្នុងមួយថ្នាក់ ៖ ពិន្ទុដែលធ្លាក់ចេញពី Top 10 ត្រូវលុបចោលដោយស្វ័យប្រវត្តិ */
-const TOP_KEY = 'primaryRunnerTop';
+   រក្សាតែ ១០ នាក់ក្នុងមួយមេរៀន ៖ លទ្ធផលដែលធ្លាក់ចេញពី Top 10 ត្រូវលុបចោលដោយស្វ័យប្រវត្តិ */
+const TOP_KEY = 'knowRunnerTop';
 const TOP_SIZE = 10;
-const GRADES = [2, 3, 4, 5, 6];
+const GRADES = GRADE_NUMS.flatMap(n => SUBJECTS.map(s => n + s.id));      // '1math' … '6eng'
+const boardId = (g, lesson) => `${g}/l${lesson + 1}`;
+const currentBoard = () => settings.grade && settings.lesson >= 0 ? boardId(settings.grade, settings.lesson) : '';
+function boardParts(id) {                                     // ['3khm', 1] ឬ null បើ ID មិនត្រឹមត្រូវ
+  const m = /^(\w+)\/l([1-9]\d?)$/.exec(String(id));
+  return m && GRADES.includes(m[1]) && Number(m[2]) <= LESSONS[m[1]].length ? [m[1], Number(m[2]) - 1] : null;
+}
+const rankValue = r => r.correct * 1000 + r.score;
+
+/* មេរៀនដែលសិស្សម្នាក់ៗបានបញ្ចប់ (សម្រាប់សញ្ញា ✓) ៖ រក្សាទុកលើឧបករណ៍ */
+const DONE_KEY = 'knowRunnerDone';
+let memoryDone = {};
+const doneId = (name, klass, grade) => `${sameText(name)}__${sameText(klass)}__${grade}`;
+function allDone() {
+  try { const saved = JSON.parse(localStorage.getItem(DONE_KEY) || 'null'); if (saved && typeof saved === 'object') return saved; } catch (err) {}
+  return memoryDone;
+}
+const loadDone = (name, klass, grade) => ({ ...allDone()[doneId(name, klass, grade)] });
+function storeDone(name, klass, grade, done) {
+  memoryDone = { ...allDone(), [doneId(name, klass, grade)]: done };
+  try { localStorage.setItem(DONE_KEY, JSON.stringify(memoryDone)); } catch (err) {}
+}
 function loadTop(g) {
   try {
     const saved = JSON.parse(localStorage.getItem(TOP_KEY + g) || '[]');
@@ -3012,34 +4201,36 @@ const memoryTop = {};                              // ប្រើពេល brow
 const sameText = t => String(t || '').replace(/[\s\u200B]+/g, '').toLowerCase();
 function saveRecord(r) {
   if (r.score <= 0) return;
-  const g = r.grade, record = { name: r.name, klass: r.klass, score: r.score, correct: r.correct, level: r.levelLabel };
-  (playedNow[g] = playedNow[g] || []).push(record);
+  const g = boardId(r.grade, r.lesson), record = { name: r.name, klass: r.klass, score: r.score, correct: r.correct };
+  (playedNow[g] = playedNow[g] || []).push({ ...record, at: Date.now() });
   const list = loadTop(g);
-  const i = list.findIndex(o => sameText(o.name) === sameText(r.name) && sameText(o.klass) === sameText(r.klass));
+  const i = list.findIndex(o => playerKey(o) === playerKey(r));
   if (i >= 0) {
-    if (list[i].score >= r.score) return;
+    if (rankValue(list[i]) >= rankValue(r)) return;
     list.splice(i, 1);
   }
   list.push({ ...record, synced: false });
-  storeTop(g, list.sort((a, b) => b.score - a.score).slice(0, TOP_SIZE));
+  storeTop(g, list.sort((a, b) => rankValue(b) - rankValue(a)).slice(0, TOP_SIZE));
 }
 function storeTop(g, list) {
   memoryTop[g] = list;
   try { localStorage.setItem(TOP_KEY + g, JSON.stringify(list)); } catch (err) {}
 }
 function renderBoard(rows, status) {
+  const at = boardParts(boardShown);
   document.querySelectorAll('[data-board]').forEach(board => {
     const el = (tag, cls, str) => { const e = document.createElement(tag); if (cls) e.className = cls; if (str !== undefined) e.textContent = str; return e; };
-    const title = el('h3', '', `🏆 ចំណាត់ថ្នាក់ខ្ពស់បំផុត ១០ នាក់ ${boardGrade ? gradeName(boardGrade) : ''}`);
-    if (!boardGrade) { board.replaceChildren(title, el('div', 'status', 'សូមជ្រើសថ្នាក់ ដើម្បីមើលចំណាត់ថ្នាក់')); return; }
+    const title = el('h3', '', at ? `🏆 Top 10 ៖ ${gradeName(at[0])} មេរៀនទី ${toKh(at[1] + 1)}` : '🏆 Top 10 តាមមេរៀន');
+    if (!at) { board.replaceChildren(title, el('div', 'status', 'សូមជ្រើសថ្នាក់ និងមេរៀន ដើម្បីមើលចំណាត់ថ្នាក់')); return; }
+    const sub = el('div', 'status', `«${LESSONS[at[0]][at[1]].title}»`);
     const list = el('ol');
     Array.from({ length: TOP_SIZE }, (_, i) => ['🥇', '🥈', '🥉'][i] || toKh(i + 1)).forEach((medal, i) => {
       const r = rows[i], li = el('li'), who = el('span', 'who', r ? r.name : '—');
-      if (r) who.appendChild(el('small', '', [r.klass && `ថ្នាក់ទី${r.klass}`, `ត្រូវ ${r.correct} សំណួរ`, r.level].filter(Boolean).join(' · ')));
+      if (r) who.appendChild(el('small', '', [r.klass && `ថ្នាក់ទី${r.klass}`, `ត្រូវ ${r.correct} សំណួរ`].filter(Boolean).join(' · ')));
       li.append(el('span', 'medal', medal), who, el('span', 'pts', r ? `${r.score} ពិន្ទុ` : ''));
       list.appendChild(li);
     });
-    board.replaceChildren(title, list, el('div', 'status', status));
+    board.replaceChildren(title, sub, list, el('div', 'status', status));
   });
 }
 
@@ -3054,23 +4245,23 @@ async function firebase(path, options = {}) {
 }
 /* អ្នកលេងម្នាក់ = ឈ្មោះ + ថ្នាក់ */
 const playerKey = r => `${sameText(r.name)}__${sameText(r.klass)}`;
-/* ថ្នាក់នីមួយៗមានតែប្រអប់ ១០ (primary/g2/a ដល់ primary/g6/j) ដូច្នេះទិន្នន័យមិនកើនឡើងទេ
-   ពិន្ទុថ្មីដែលជាប់ Top 10 នឹងសរសេរជាន់លើពិន្ទុទាបជាងគេ */
+/* មេរៀននីមួយៗមានតែប្រអប់ ១០ (know/g1math/l1/a ដល់ know/g6eng/l6/j) ដូច្នេះទិន្នន័យមិនកើនឡើងឥតកំណត់ទេ
+   លទ្ធផលថ្មីដែលជាប់ Top 10 នឹងសរសេរជាន់លើលទ្ធផលទាបជាងគេ */
 const SLOTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
-const validRecord = r => r && typeof r.name === 'string' && Number.isFinite(r.score);
-const boardPath = g => `/primary/g${g}`;
+const validRecord = r => r && typeof r.name === 'string' && Number.isFinite(r.score) && Number.isFinite(r.correct);
+const boardPath = g => `/know/g${g}`;
 const readBoard = async g => (await firebase(`${boardPath(g)}.json`)) || {};
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
 function chooseSlot(board, r) {
   const own = SLOTS.filter(s => validRecord(board[s]) && playerKey(board[s]) === playerKey(r))
-    .sort((x, y) => board[y].score - board[x].score)[0];
-  if (own) return r.score > board[own].score ? own : null;      // អ្នកលេងចាស់ ៖ ជំនួសតែពេលពិន្ទុខ្ពស់ជាងមុន
+    .sort((x, y) => rankValue(board[y]) - rankValue(board[x]))[0];
+  if (own) return rankValue(r) > rankValue(board[own]) ? own : null;   // អ្នកលេងចាស់ ៖ ជំនួសតែពេលលទ្ធផលល្អជាងមុន
   const empty = SLOTS.filter(s => !board[s]);
   if (empty.length) return pick(empty);                         // ជ្រើសប្រអប់ទំនេរ random ដើម្បីកុំឱ្យជាន់គ្នា
   const filled = SLOTS.filter(s => validRecord(board[s]));
-  const low = Math.min(...filled.map(s => board[s].score));
-  return r.score > low ? pick(filled.filter(s => board[s].score === low)) : null;   // មិនជាប់ Top 10 ៖ មិនរក្សាទុក
+  const low = Math.min(...filled.map(s => rankValue(board[s])));
+  return rankValue(r) > low ? pick(filled.filter(s => rankValue(board[s]) === low)) : null;   // មិនជាប់ Top 10 ៖ មិនរក្សាទុក
 }
 /* សរសេររួច អានម្ដងទៀតដើម្បីបញ្ជាក់ ក្រែងសិស្សផ្សេងសរសេរជាន់ក្នុងពេលតែមួយ */
 async function submitScore(g, r, board) {
@@ -3080,7 +4271,7 @@ async function submitScore(g, r, board) {
     if (!slot) return;                                          // បានរក្សាទុកហើយ ឬមិនជាប់ Top 10
     try {
       await firebase(`${boardPath(g)}/${slot}.json`, { method: 'PUT', body: JSON.stringify({
-        name: r.name.slice(0, 40), klass: String(r.klass || '').slice(0, 12), level: r.level || '',
+        name: r.name.slice(0, 40), klass: String(r.klass || '').slice(0, 12),
         score: r.score, correct: r.correct, time: { '.sv': 'timestamp' }
       }) });
     } catch (err) {       // អ្នកផ្សេងទើបសរសេរពិន្ទុខ្ពស់ជាងចូលប្រអប់នេះ ៖ សាកម្ដងទៀត
@@ -3097,12 +4288,12 @@ async function uploadPending(g) {
   if (!waiting.length) return null;
   const board = await readBoard(g);
   const done = new Set();
-  for (const r of waiting.sort((a, b) => b.score - a.score)) {
+  for (const r of waiting.sort((a, b) => rankValue(b) - rankValue(a))) {
     if (done.has(playerKey(r))) continue;
     done.add(playerKey(r));
     try {
       if (chooseSlot(board, r)) await submitScore(g, r);
-      const list = loadTop(g), same = list.find(o => playerKey(o) === playerKey(r) && o.score === r.score);
+      const list = loadTop(g), same = list.find(o => playerKey(o) === playerKey(r) && rankValue(o) === rankValue(r));
       if (same) { same.synced = true; storeTop(g, list); }
     } catch (err) { problem = err; }
   }
@@ -3112,7 +4303,7 @@ async function fetchTop(g) {
   const seen = new Set();
   return Object.values(await readBoard(g))
     .filter(validRecord)
-    .sort((a, b) => b.score - a.score || a.time - b.time)
+    .sort((a, b) => rankValue(b) - rankValue(a) || a.time - b.time)
     .filter(r => !seen.has(playerKey(r)) && seen.add(playerKey(r)))
     .slice(0, TOP_SIZE);
 }
@@ -3122,28 +4313,40 @@ function problemText(err) {
   return '⚠️ ភ្ជាប់ Firebase មិនបាន សូមពិនិត្យ internet';
 }
 
-let boardGrade = 0, boardRun = 0, boardQueue = Promise.resolve();
+/* មេរៀនដែលនៅមានលទ្ធផលរង់ចាំផ្ញើ */
+function pendingBoards() {
+  for (const id of Object.keys(playedNow)) {
+    playedNow[id] = playedNow[id].filter(r => Date.now() - r.at < 90000);
+    if (!playedNow[id].length) delete playedNow[id];
+  }
+  const ids = new Set([...Object.keys(playedNow), ...Object.keys(memoryTop)]);
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(TOP_KEY)) ids.add(k.slice(TOP_KEY.length)); } } catch (err) {}
+  return [...ids].filter(id => boardParts(id) && (playedNow[id] || loadTop(id).some(o => !o.synced)));
+}
+
+let boardShown = '', boardRun = 0, boardQueue = Promise.resolve();
 const onlineRows = {};
-function showBoard(g) {
-  if (GRADES.includes(g)) boardGrade = g;
-  const grade = boardGrade, run = ++boardRun;
-  if (!grade) { renderBoard([], ''); return; }
+/* showBoard(id) បង្ហាញតារាងនៃមេរៀននោះ ; showBoard() បង្ហាញតារាងដដែលម្ដងទៀត ; showBoard('') លាក់ */
+function showBoard(id) {
+  if (id !== undefined) boardShown = boardParts(id) ? id : '';
+  const board = boardShown, run = ++boardRun;
   if (!FIREBASE_URL.trim()) {
-    renderBoard(loadTop(grade), '📱 ពិន្ទុលើឧបករណ៍នេះ (មិនទាន់ភ្ជាប់ Firebase)');
+    renderBoard(board ? loadTop(board) : [], '📱 ពិន្ទុលើឧបករណ៍នេះ (មិនទាន់ភ្ជាប់ Firebase)');
     return;
   }
-  renderBoard(onlineRows[grade] || [], '⏳ កំពុងទាញចំណាត់ថ្នាក់…');
+  renderBoard(onlineRows[board] || [], '⏳ កំពុងទាញចំណាត់ថ្នាក់…');
   boardQueue = boardQueue.then(async () => {
-    if (run !== boardRun) return;                       // សិស្សប្ដូរថ្នាក់រួចហើយ
+    if (run !== boardRun) return;                       // សិស្សប្ដូរមេរៀនរួចហើយ
     try {
       let problem = null;
-      for (const other of [grade, ...GRADES.filter(x => x !== grade)]) problem = (await uploadPending(other)) || problem;
-      onlineRows[grade] = await fetchTop(grade);
-      if (run === boardRun) renderBoard(onlineRows[grade], problem
+      for (const other of new Set([...(board ? [board] : []), ...pendingBoards()])) problem = (await uploadPending(other)) || problem;
+      if (!board) return;
+      onlineRows[board] = await fetchTop(board);
+      if (run === boardRun) renderBoard(onlineRows[board], problem
         ? `${problemText(problem)} (ពិន្ទុខ្លះមិនទាន់បានផ្ញើ)`
         : '🌐 ចំណាត់ថ្នាក់រួមពីគ្រប់ឧបករណ៍');
     } catch (err) {
-      if (run === boardRun) renderBoard(loadTop(grade), `${problemText(err)} · កំពុងបង្ហាញពិន្ទុលើឧបករណ៍នេះ`);
+      if (run === boardRun && board) renderBoard(loadTop(board), `${problemText(err)} · កំពុងបង្ហាញពិន្ទុលើឧបករណ៍នេះ`);
     }
   });
 }
@@ -3158,44 +4361,102 @@ function resume() {
 
 /* ជ្រើសថ្នាក់នៅផ្ទាំងចាប់ផ្ដើម */
 function chooseGrade(g) {
-  setGrade(g);
-  [...$('grades').children].forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.grade) === g));
-  $('gradeInfo').textContent = `${gradeName()} ៖ មាន ${toKh(STAGE_COUNT)} មេរៀន = ${toKh(STAGE_COUNT)} វគ្គ`;
+  setGrade(g); settings.lesson = -1;
+  pickedNum = gradeNum(g); pickedSubject = subjectId(g);
+  markGrade(pickedNum, pickedSubject);
+  $('gradeInfo').textContent = `${gradeName()} ៖ មាន ${toKh(STAGE_COUNT)} មេរៀន`;
   $('lessonBox').hidden = false;
-  $('lessonList').replaceChildren(...LESSON_TITLES.map((title, i) => Object.assign(document.createElement('li'), { textContent: `${toKh(i + 1)}. ${title}` })));
-  if (PREVIEW >= 0) {
-    $('previewNote').hidden = false;
-    const n = previewStage();
-    $('previewNote').textContent = `👀 របៀបមើលសាកល្បង ៖ ${gradeName()} វគ្គទី ${toKh(n + 1)} «${LESSON_TITLES[n]}» (មិនកត់ពិន្ទុ)`;
-  }
+  renderLessons(); $('lessonList').scrollTop = 0;
+  $('previewNote').hidden = true;
+  $('startBtn').textContent = '▶ ចាប់ផ្ដើមលេង';
   G = newGame(); updateHud();
   $('error').textContent = '';
 }
-GRADES.forEach(g => {
+/* ឈ្មោះថ្នាក់ដូចដែលរក្សាទុកក្នុងលទ្ធផល ឧ. ១២ក */
+const klassFor = g => toKh(gradeNum(g)) + $('classInput').value.replace(/ថ្នាក់|ទី|បន្ទប់|[0-9០-៩\s]/g, '');      // ទុកតែអក្សរបន្ទប់ (ក ខ គ…)
+function renderLessons() {
+  if (!settings.grade) return;
+  const done = loadDone($('nameInput').value.trim(), klassFor(settings.grade), settings.grade);
+  const box = $('lessonList'), top = box.scrollTop;
+  box.classList.toggle('young', young());
+  box.replaceChildren(...LESSON_TITLES.map((title, i) => {
+    const b = document.createElement('button');
+    const span = (cls, str) => Object.assign(document.createElement('span'), { className: cls, textContent: str });
+    b.type = 'button'; b.className = 'lesson'; b.dataset.lesson = i; b.setAttribute('aria-pressed', i === settings.lesson);
+    b.append(span('no', toKh(i + 1)), span('ico', LESSONS[settings.grade][i].icon), span('name', title));
+    if (done[i + 1]) { const d = span('done', `✓ ${done[i + 1]}`); d.title = 'បានបញ្ចប់ ; ពិន្ទុល្អបំផុត'; b.appendChild(d); }
+    b.addEventListener('click', () => { chooseLesson(i); showBoard(currentBoard()); });
+    return b;
+  }));
+  box.scrollTop = top;
+}
+function chooseLesson(i) {
+  settings.lesson = i;
+  [...$('lessonList').children].forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.lesson) === i));
+  $('startBtn').textContent = `▶ ចាប់ផ្ដើមមេរៀនទី ${toKh(i + 1)}`;
+  G = newGame(); G.stage = i; G.base = i * STAGE_SIZE; updateHud();
+  if (PREVIEW >= 0) {
+    $('previewNote').hidden = false;
+    $('previewNote').textContent = `👀 របៀបមើលសាកល្បង ៖ ${gradeName()} មេរៀនទី ${toKh(i + 1)} «${LESSON_TITLES[i]}» (មិនកត់ពិន្ទុ)`;
+  }
+  $('error').textContent = '';
+}
+function markGrade(num, subject) {
+  [...$('grades').children].forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.grade) === num));
+  $('subjectBox').hidden = !num;
+  [...$('subjects').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.subject === subject));
+}
+let pickedNum = 0, pickedSubject = '';
+function chooseNumber(num) {
+  pickedNum = num;
+  if (pickedSubject) { chooseGrade(num + pickedSubject); showBoard(''); return; }
+  settings.grade = 0; settings.lesson = -1; markGrade(num, '');
+  $('gradeInfo').textContent = `ថ្នាក់ទី${toKh(num)} 👉 សូមជ្រើសមុខវិជ្ជា`;
+  $('lessonBox').hidden = true; $('previewNote').hidden = true; $('error').textContent = '';
+  G = newGame(); updateHud();
+  showBoard('');
+}
+GRADE_NUMS.forEach(num => {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.dataset.grade = g; b.textContent = `ទី${toKh(g)}`; b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('click', () => { chooseGrade(g); showBoard(g); });
+  b.type = 'button'; b.className = 'chip'; b.dataset.grade = num; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `ថ្នាក់ទី${toKh(num)}`);
+  b.append('ទី', Object.assign(document.createElement('b'), { textContent: toKh(num) }));
+  b.addEventListener('click', () => chooseNumber(num));
   $('grades').appendChild(b);
+});
+SUBJECTS.forEach(s => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.dataset.subject = s.id; b.setAttribute('aria-pressed', 'false');
+  b.append(Object.assign(document.createElement('i'), { textContent: s.icon }), s.name);
+  b.addEventListener('click', () => { chooseGrade(pickedNum + s.id); showBoard(''); });
+  $('subjects').appendChild(b);
 });
 
 $('startBtn').addEventListener('click', () => {
   const name = $('nameInput').value.trim();
-  const picked = $('grades').querySelector('[aria-pressed="true"]');
-  if (!picked) { $('error').textContent = 'សូមជ្រើសថ្នាក់របស់អ្នកជាមុនសិន'; $('grades').scrollIntoView({ block: 'center' }); return; }
+  if (!settings.grade) { $('error').textContent = pickedNum ? 'សូមជ្រើសមុខវិជ្ជាជាមុនសិន' : 'សូមជ្រើសថ្នាក់របស់អ្នកជាមុនសិន'; $('grades').scrollIntoView({ block: 'center' }); return; }
+  if (settings.lesson < 0) { $('error').textContent = 'សូមជ្រើសមេរៀនដែលចង់លេងជាមុនសិន'; $('lessonBox').scrollIntoView({ block: 'center' }); return; }
   if (!name) { $('error').textContent = 'សូមវាយឈ្មោះជាមុនសិន (ដើម្បីដាក់ក្នុងលិខិតបញ្ជាក់)'; $('nameInput').focus(); return; }
   $('error').textContent = '';
-  const section = $('classInput').value.replace(/ថ្នាក់|ទី|បន្ទប់|[0-9០-៩\s]/g, '');      // ទុកតែអក្សរបន្ទប់ (ក ខ គ…)
-  settings.name = name; settings.klass = toKh(settings.grade) + section;
+  settings.name = name; settings.klass = klassFor(settings.grade);
   initAudio();
-  try { localStorage.setItem('primaryRunnerPlayer', JSON.stringify([name, section, settings.grade])); } catch (err) {}
+  savePlayer();
   document.activeElement.blur();
   ensureFonts();
   startGame(); resize();
 });
+function savePlayer() {
+  const section = settings.klass.replace(/[0-9០-៩]/g, '');
+  try { localStorage.setItem('knowRunnerPlayer', JSON.stringify([settings.name, section, settings.grade, settings.lesson])); } catch (err) {}
+}
 $('replayBtn').addEventListener('click', () => { startGame(); });
+$('nextBtn').addEventListener('click', () => {
+  const power = G.power;
+  chooseLesson(settings.lesson + 1); showBoard(currentBoard()); renderLessons();
+  savePlayer(); startGame(power);
+});
 $('homeBtn').addEventListener('click', () => {
-  G = newGame(); updateHud(); idlePanel('ត្រៀមខ្លួន!');
-  showBoard(settings.grade);
+  chooseLesson(settings.lesson); renderLessons(); idlePanel('ត្រៀមខ្លួន!');
+  showBoard(currentBoard());
   $('resultScreen').classList.remove('show'); $('startScreen').classList.add('show');
 });
 $('downloadBtn').addEventListener('click', downloadCertificate);
@@ -3235,19 +4496,27 @@ document.addEventListener('visibilitychange', () => {
 });
 
 document.querySelectorAll('[data-school]').forEach(el => el.textContent = SCHOOL_NAME);
-document.querySelectorAll('[data-game]').forEach(el => el.textContent = GAME_NAME);
-let savedGrade = 0;
+document.querySelectorAll('[data-game]').forEach(el => el.innerHTML = GAME_NAME.replace(/^(អ្នកផ្សងព្រេង)(.+)$/, '<span style="white-space:nowrap">$1</span><wbr><span style="white-space:nowrap">$2</span>'));
+let savedGrade = 0, savedLesson = -1;
 try {
-  const saved = JSON.parse(localStorage.getItem('primaryRunnerPlayer') || 'null');
-  if (saved) { $('nameInput').value = saved[0]; $('classInput').value = saved[1]; savedGrade = saved[2]; }
+  const saved = JSON.parse(localStorage.getItem('knowRunnerPlayer') || 'null');
+  if (saved) { $('nameInput').value = saved[0]; $('classInput').value = saved[1]; savedGrade = saved[2]; savedLesson = saved[3]; }
 } catch (err) {}
-$('nameInput').addEventListener('input', ev => showHeroName(ev.target.value));
+$('nameInput').addEventListener('input', ev => { showHeroName(ev.target.value); renderLessons(); });
+$('classInput').addEventListener('input', renderLessons);
 showHeroName($('nameInput').value);
-const urlGrade = Number(PARAMS.get('grade'));
-const firstGrade = GRADES.includes(urlGrade) ? urlGrade : GRADES.includes(savedGrade) ? savedGrade : PREVIEW >= 0 ? 2 : 0;
-if (firstGrade) chooseGrade(firstGrade);
-else { setGrade(2); settings.grade = 0; updateHud(); }        // ឆាកផ្ទៃខាងក្រោយ មុនពេលជ្រើសថ្នាក់
-showBoard(firstGrade);
+const urlGrade = PARAMS.get('grade');
+const firstGrade = GRADES.includes(urlGrade) ? urlGrade : GRADES.includes(savedGrade) ? savedGrade : PREVIEW >= 0 ? '1math' : 0;
+if (firstGrade) {
+  chooseGrade(firstGrade);
+  const first = PREVIEW >= 0 ? previewStage() : firstGrade === savedGrade ? savedLesson : -1;
+  if (Number.isInteger(first) && first >= 0 && first < STAGE_COUNT) {
+    chooseLesson(first);
+    const b = $('lessonList').children[first];
+    $('lessonList').scrollTop = Math.max(0, b.offsetTop - $('lessonList').offsetTop - 60);
+  }
+} else { setGrade('1math'); settings.grade = 0; updateHud(); }        // ឆាកផ្ទៃខាងក្រោយ មុនពេលជ្រើសថ្នាក់
+showBoard(currentBoard());
 loadLogo();
 new ResizeObserver(resize).observe($('stage'));
 requestAnimationFrame(loop);
